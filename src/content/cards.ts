@@ -14,6 +14,8 @@ export interface ToolCard {
   level2: string;
   level3: string;
   watchOut: string;
+  useWhen: string;
+  example: string;
 }
 
 export interface FakeCard {

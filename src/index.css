@@ -289,7 +289,10 @@ body {
 }
 
 .game-card-rule {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   width: 100%;
   max-width: 100%;
   padding: 14px 10px;
@@ -298,14 +301,31 @@ body {
   border: 1px solid #e5e7eb;
   color: #111827;
   font-size: 0.95rem;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 
-.game-card-rule .katex-display {
+.rule-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.fit-tex-line {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+}
+
+.fit-tex-inner {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.fit-tex-inner .katex-display {
   margin: 0;
-  width: max-content;
-  min-width: 100%;
 }
 
 /* Back face */
@@ -727,8 +747,14 @@ body {
 
 .hand-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  grid-template-columns: 1fr;
   gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .hand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .mini-card {
@@ -1223,4 +1249,202 @@ body {
   font-weight: 500;
   line-height: 1.45;
   text-align: left;
+}
+
+/* Mistake card front & truth-first back */
+.game-card-front--mistake {
+  border: 2px solid #dc2626;
+  background: #fffafa;
+}
+
+.game-card-back--mistake {
+  border: 2px solid #fca5a5;
+}
+
+.mistake-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 2px solid #dc2626;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mistake-rule-strike {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.game-card-rule--mistake {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.mistake-strike-line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 2.5px;
+  background: rgba(220, 38, 38, 0.85);
+  border-radius: 999px;
+  transform: translateY(-50%) rotate(-5deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mistake-back-body {
+  padding: 12px 14px 14px;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.mistake-section-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #4b5563;
+}
+
+.mistake-section-label--right {
+  color: #166534;
+}
+
+.mistake-section-label--wrong {
+  color: #991b1b;
+}
+
+.mistake-right-way {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.mistake-right-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mistake-right-tool-name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.mistake-right-rule {
+  display: block;
+  width: 100%;
+  font-size: 0.98rem;
+  color: #111827;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.mistake-right-rule .katex-display {
+  margin: 2px 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+.mistake-wrong-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mistake-wrong-rule {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #7f1d1d;
+  font-size: 0.78rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.mistake-wrong-rule .katex-display {
+  margin: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+.mistake-why-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mistake-why-value {
+  display: block;
+  color: #111827;
+  overflow-x: auto;
+}
+
+.mistake-note {
+  display: block;
+  font-size: 0.82rem;
+  color: #374151;
+}
+
+/* Tool back: When to use it */
+.tool-use-when {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.tool-use-when .tool-row-label {
+  color: #1d4ed8;
+}
+
+/* PlayScreen noEffect cue line */
+.play-feedback-cue {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* Mini-card example and lets line */
+.mini-card-example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  font-size: 0.88rem;
+  color: #111827;
+  overflow: hidden;
+}
+
+.mini-card-example .fit-tex-line {
+  text-align: left;
+}
+
+.mini-card-lets {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: #4b5563;
 }

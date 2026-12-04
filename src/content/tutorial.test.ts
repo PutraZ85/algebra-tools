@@ -28,4 +28,10 @@ describe("tutorial content", () => {
       }
     }
   });
+
+  it("contains no fake cards in hand, no fake moves, and no trap nodes", () => {
+    expect(TUTORIAL_PUZZLE.hand.filter((id) => id.startsWith("F"))).toEqual([]);
+    expect(TUTORIAL_PUZZLE.moves.filter((m) => m.card.startsWith("F"))).toEqual([]);
+    expect(TUTORIAL_PUZZLE.nodes.filter((n) => n.trap === true)).toEqual([]);
+  });
 });

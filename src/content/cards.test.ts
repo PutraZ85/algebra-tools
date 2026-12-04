@@ -54,6 +54,13 @@ describe("cards content", () => {
       assertValidMixedField(`${tool.id}.level2`, tool.level2);
       assertValidMixedField(`${tool.id}.level3`, tool.level3);
       assertValidMixedField(`${tool.id}.watchOut`, tool.watchOut);
+      expect(tool.useWhen.trim().length, `${tool.id}.useWhen must be non-empty`).toBeGreaterThan(0);
+      assertValidMixedField(`${tool.id}.useWhen`, tool.useWhen);
+      expect(tool.example.trim().length, `${tool.id}.example must be non-empty`).toBeGreaterThan(0);
+      expect(
+        () => katex.renderToString(tool.example, { throwOnError: true, displayMode: true }),
+        `${tool.id}.example failed KaTeX render`,
+      ).not.toThrow();
     }
 
     for (const fake of FAKES) {

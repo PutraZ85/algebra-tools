@@ -13,7 +13,7 @@ import {
 import type { Puzzle } from "../engine/types";
 import { en } from "../i18n/en";
 import { GameCard } from "../ui/GameCard";
-import { MathText, Tex } from "../ui/MathText";
+import { MathText, RuleLines, Tex } from "../ui/MathText";
 import { Modal } from "../ui/Modal";
 
 const FAKE_BY_ID = new Map<string, FakeCard>(FAKES.map((f) => [f.id, f]));
@@ -50,6 +50,7 @@ interface PlayReducerState {
   engine: GameState;
   trail: TrailEntry[];
   feedback: string;
+  feedbackCue: string;
   highlightTick: number;
   fakeModal: FakeModalData | null;
   solvedStars: 1 | 2 | 3 | null;
@@ -69,6 +70,7 @@ function initState(puzzle: Puzzle): PlayReducerState {
     engine: newGame(puzzle).state,
     trail: [],
     feedback: "",
+    feedbackCue: "",
     highlightTick: 0,
     fakeModal: null,
     solvedStars: null,
@@ -82,6 +84,7 @@ function applyEvents(
 ): PlayReducerState {
   let trail = prev.trail;
   let feedback = prev.feedback;
+  let feedbackCue = prev.feedbackCue;
   let highlightTick = prev.highlightTick;
   let fakeModal = prev.fakeModal;
   let solvedStars = prev.solvedStars;
@@ -91,28 +94,35 @@ function applyEvents(
       case "moved":
         trail = [...trail, { from: ev.from, card: ev.card }];
         feedback = en.play.movedBy(getCardLabel(ev.card));
+        feedbackCue = "";
         highlightTick += 1;
         break;
       case "noEffect":
         feedback = en.play.noEffect(getCardLabel(ev.card));
+        feedbackCue = getTool(ev.card)?.useWhen ?? "";
         break;
       case "noCalc":
         feedback = en.play.noCalc;
+        feedbackCue = "";
         break;
       case "fake":
         fakeModal = { fakeId: ev.fakeId, trapNode: ev.trapNode };
         feedback = `${getCardLabel(ev.fakeId)}: ${en.card.fakeStamp} (${en.play.fakePenalty})`;
+        feedbackCue = "";
         break;
       case "undone":
         trail = trail.slice(0, -1);
         feedback = en.play.undoButton;
+        feedbackCue = "";
         break;
       case "solved":
         solvedStars = ev.stars;
         feedback = en.play.solvedTitle;
+        feedbackCue = "";
         break;
       case "choose":
         feedback = en.play.chooseTitle(getCardLabel(ev.card));
+        feedbackCue = "";
         break;
       case "rejected":
         break;
@@ -123,6 +133,7 @@ function applyEvents(
     engine: nextEngine,
     trail,
     feedback,
+    feedbackCue,
     highlightTick,
     fakeModal,
     solvedStars,
@@ -142,7 +153,7 @@ function createReducer(puzzle: Puzzle) {
       }
       case "cancelChoice": {
         const step = cancelChoice(state.engine);
-        return { ...state, engine: step.state, feedback: "" };
+        return { ...state, engine: step.state, feedback: "", feedbackCue: "" };
       }
       case "calculate": {
         const step = calculate(puzzle, state.engine);
@@ -253,7 +264,13 @@ export function PlayScreen({
         </div>
 
         <div className="play-feedback" role="status" aria-live="polite">
-          {state.feedback}
+          {state.feedback && <div>{state.feedback}</div>}
+          {state.feedbackCue && (
+            <div className="play-feedback-cue">
+              <strong>{en.play.lookForPrefix}</strong>
+              <MathText text={state.feedbackCue} />
+            </div>
+          )}
         </div>
       </section>
 
@@ -331,21 +348,30 @@ export function PlayScreen({
             </div>
           )}
           <div className="hand-grid">
-            {sortedHand.map(({ card }) => (
-              <div key={card.id} className="mini-card">
+            {sortedHand.map((entry) => (
+              <div key={entry.card.id} className="mini-card">
                 <button
                   type="button"
                   className="mini-card-play"
-                  onClick={() => dispatch({ type: "playCard", cardId: card.id })}
+                  onClick={() => dispatch({ type: "playCard", cardId: entry.card.id })}
                 >
-                  <span className="mini-card-name">{card.name}</span>
-                  <Tex tex={card.rule} className="mini-card-rule" />
+                  <span className="mini-card-name">{entry.card.name}</span>
+                  {entry.kind === "tool" ? (
+                    <>
+                      <RuleLines tex={entry.card.example} className="mini-card-example" />
+                      <span className="mini-card-lets">
+                        <MathText text={entry.card.lets} />
+                      </span>
+                    </>
+                  ) : (
+                    <RuleLines tex={entry.card.rule} className="mini-card-example" />
+                  )}
                 </button>
                 <button
                   type="button"
                   className="mini-card-info"
-                  aria-label={en.play.cardInfoLabel(card.name)}
-                  onClick={() => setInspectCardId(card.id)}
+                  aria-label={en.play.cardInfoLabel(entry.card.name)}
+                  onClick={() => setInspectCardId(entry.card.id)}
                 >
                   {en.play.cardInfoShort}
                 </button>

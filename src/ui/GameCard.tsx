@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { getTool, type FakeCard, type ToolCard } from "../content/cards";
 import { en } from "../i18n/en";
-import { MathText, Tex } from "./MathText";
+import { MathText, RuleLines } from "./MathText";
 
 type GameCardProps =
   | { kind: "tool"; card: ToolCard }
   | { kind: "fake"; card: FakeCard };
 
-function resolveToolNames(ids: string[]): string[] {
+function resolveRealTools(ids: string[]): ToolCard[] {
   return ids.map((id) => {
     const tool = getTool(id);
     if (!tool) {
-      throw new Error(`Unknown tool id referenced on fake card: ${id}`);
+      throw new Error(`Unknown tool id referenced on mistake card: ${id}`);
     }
-    return tool.name;
+    return tool;
   });
 }
 
@@ -24,6 +24,8 @@ export function GameCard(props: GameCardProps) {
     setFlipped((prev) => !prev);
   };
 
+  const isFake = props.kind === "fake";
+
   return (
     <button
       type="button"
@@ -32,12 +34,26 @@ export function GameCard(props: GameCardProps) {
       onClick={toggleFlip}
     >
       <span className="game-card-inner">
-        <span className="game-card-face game-card-front" aria-hidden={flipped}>
+        <span
+          className={`game-card-face game-card-front${isFake ? " game-card-front--mistake" : ""}`}
+          aria-hidden={flipped}
+        >
+          {isFake && <span className="mistake-badge">{en.card.mistakeLabel}</span>}
           <span className="game-card-name">{props.card.name}</span>
-          <Tex tex={props.card.rule} className="game-card-rule" />
+          {isFake ? (
+            <span className="mistake-rule-strike">
+              <RuleLines tex={props.card.rule} className="game-card-rule game-card-rule--mistake" />
+              <span className="mistake-strike-line" aria-hidden="true" />
+            </span>
+          ) : (
+            <RuleLines tex={props.card.rule} className="game-card-rule" />
+          )}
         </span>
 
-        <span className="game-card-face game-card-back" aria-hidden={!flipped}>
+        <span
+          className={`game-card-face game-card-back${isFake ? " game-card-back--mistake" : ""}`}
+          aria-hidden={!flipped}
+        >
           {props.kind === "tool" ? (
             <ToolCardBack card={props.card} />
           ) : (
@@ -59,6 +75,12 @@ function ToolCardBack({ card }: { card: ToolCard }) {
           <span className="tool-formal-bm">{card.formalBm}</span>
           <span className="tool-lets">
             <MathText text={card.lets} />
+          </span>
+          <span className="tool-use-when">
+            <span className="tool-row-label">{en.card.useWhenLabel}</span>
+            <span className="tool-row-value">
+              <MathText text={card.useWhen} />
+            </span>
           </span>
         </span>
 
@@ -95,22 +117,41 @@ function ToolCardBack({ card }: { card: ToolCard }) {
 }
 
 function FakeCardBack({ card }: { card: FakeCard }) {
-  const realToolNames = resolveToolNames(card.realTools);
+  const realTools = resolveRealTools(card.realTools);
 
   return (
-    <span className="game-card-back-body fake-back-body">
-      <span className="fake-stamp">{en.card.fakeStamp}</span>
-
-      <span className="fake-counter">
-        <MathText text={card.counter} />
+    <span className="game-card-back-body mistake-back-body">
+      <span className="mistake-right-way">
+        <span className="mistake-section-label mistake-section-label--right">
+          {en.card.rightWayLabel}
+        </span>
+        {realTools.map((tool) => (
+          <span key={tool.id} className="mistake-right-tool">
+            <span className="mistake-right-tool-name">{tool.name}</span>
+            <RuleLines tex={tool.rule} className="mistake-right-rule" />
+          </span>
+        ))}
       </span>
 
-      <span className="fake-instead">
-        <span className="fake-instead-label">{en.card.useInsteadLabel}</span>
-        <span className="fake-instead-tools">{realToolNames.join(", ")}</span>
-        <span className="fake-instead-note">
-          <MathText text={card.realNote} />
+      <span className="mistake-wrong-block">
+        <span className="mistake-section-label mistake-section-label--wrong">
+          {en.card.theMistakeLabel}
         </span>
+        <span className="mistake-rule-strike mistake-rule-strike--small">
+          <RuleLines tex={card.rule} className="mistake-wrong-rule" />
+          <span className="mistake-strike-line" aria-hidden="true" />
+        </span>
+      </span>
+
+      <span className="mistake-why-block">
+        <span className="mistake-section-label">{en.card.whyItFailsLabel}</span>
+        <span className="mistake-why-value">
+          <MathText text={card.counter} />
+        </span>
+      </span>
+
+      <span className="mistake-note">
+        <MathText text={card.realNote} />
       </span>
     </span>
   );

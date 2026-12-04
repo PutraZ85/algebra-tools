@@ -1,41 +1,887 @@
 {
-  "version": "0.1",
-  "puzzles": [
-    {"id":"P1-01","tier":1,"kind":"simplify","goal":"Work out $27 + 38 + 73$ without a calculator","start":"n1","targets":["n4"],"par":1,"hand":["T01","T02","F10"],
-     "nodes":[{"id":"n1","tex":"27 + 38 + 73","js":"27+38+73"},{"id":"n2","tex":"27 + 73 + 38","js":"27+73+38"},{"id":"n3","tex":"100 + 38","js":"100+38"},{"id":"n4","tex":"138","js":"138"}],
-     "moves":[{"from":"n1","to":"n2","card":"T01"},{"from":"n2","to":"n3","card":"CALC"},{"from":"n3","to":"n4","card":"CALC"}]},
-    {"id":"P1-02","tier":1,"kind":"simplify","goal":"Work out $7 \\times 98$ without a calculator","start":"n1","targets":["n5"],"par":2,"hand":["T03","T04","T05","F05"],
-     "nodes":[{"id":"n1","tex":"7 \\times 98","js":"7*98"},{"id":"n2","tex":"7 \\times (100 - 2)","js":"7*(100-2)"},{"id":"n3","tex":"7 \\times 100 - 7 \\times 2","js":"7*100-7*2"},{"id":"n4","tex":"700 - 14","js":"700-14"},{"id":"n5","tex":"686","js":"686"},{"id":"t1","tex":"7 \\times 100 - 2","js":"7*100-2","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T05"},{"from":"n2","to":"n3","card":"T03"},{"from":"n3","to":"n4","card":"CALC"},{"from":"n4","to":"n5","card":"CALC"},{"from":"n2","to":"t1","card":"F05"}]},
-    {"id":"P1-03","tier":1,"kind":"simplify","goal":"Work out $17 \\times 36 + 17 \\times 64$","start":"n1","targets":["n4"],"par":1,"hand":["T01","T03","T04","F08"],
-     "nodes":[{"id":"n1","tex":"17 \\times 36 + 17 \\times 64","js":"17*36+17*64"},{"id":"n2","tex":"17 \\times (36 + 64)","js":"17*(36+64)"},{"id":"n3","tex":"17 \\times 100","js":"17*100"},{"id":"n4","tex":"1700","js":"1700"}],
-     "moves":[{"from":"n1","to":"n2","card":"T04"},{"from":"n2","to":"n3","card":"CALC"},{"from":"n3","to":"n4","card":"CALC"}]},
-    {"id":"P1-04","tier":1,"kind":"simplify","goal":"Work out $51 \\times 49$","start":"n1","targets":["n5"],"par":2,"hand":["T03","T05","T07","T18","F01"],
-     "nodes":[{"id":"n1","tex":"51 \\times 49","js":"51*49"},{"id":"n2","tex":"(50 + 1)(50 - 1)","js":"(50+1)*(50-1)"},{"id":"n3","tex":"50^2 - 1^2","js":"50**2-1**2"},{"id":"n4","tex":"2500 - 1","js":"2500-1"},{"id":"n5","tex":"2499","js":"2499"},{"id":"n6","tex":"50 \\times 50 - 50 + 50 - 1","js":"50*50-50+50-1"},{"id":"n7","tex":"50 \\times 50 - 1","js":"50*50-1"}],
-     "moves":[{"from":"n1","to":"n2","card":"T05"},{"from":"n2","to":"n3","card":"T18"},{"from":"n3","to":"n4","card":"CALC"},{"from":"n4","to":"n5","card":"CALC"},{"from":"n2","to":"n6","card":"T03"},{"from":"n6","to":"n7","card":"T07"},{"from":"n7","to":"n4","card":"CALC"}]},
-    {"id":"P1-05","tier":1,"kind":"simplify","goal":"Work out $2^3 \\times 2^4$","start":"n1","targets":["n4"],"par":1,"hand":["T11","T12","T13","F08"],
-     "nodes":[{"id":"n1","tex":"2^3 \\times 2^4","js":"2**3*2**4"},{"id":"n2","tex":"2^{3+4}","js":"2**(3+4)"},{"id":"n3","tex":"2^7","js":"2**7"},{"id":"n4","tex":"128","js":"128"},{"id":"t1","tex":"2^{3 \\times 4} = 2^{12}","js":"2**12","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T11"},{"from":"n2","to":"n3","card":"CALC"},{"from":"n3","to":"n4","card":"CALC"},{"from":"n1","to":"t1","card":"F08"}]},
-    {"id":"P1-06","tier":1,"kind":"simplify","goal":"Work out $\\frac{1}{3} + \\frac{1}{4}$","start":"n1","targets":["n5"],"par":2,"hand":["T06","T19","T20","F04"],
-     "nodes":[{"id":"n1","tex":"\\frac{1}{3} + \\frac{1}{4}","js":"1/3+1/4"},{"id":"n2","tex":"\\frac{1 \\times 4}{3 \\times 4} + \\frac{1 \\times 3}{4 \\times 3}","js":"(1*4)/(3*4)+(1*3)/(4*3)"},{"id":"n3","tex":"\\frac{4}{12} + \\frac{3}{12}","js":"4/12+3/12"},{"id":"n4","tex":"\\frac{4 + 3}{12}","js":"(4+3)/12"},{"id":"n5","tex":"\\frac{7}{12}","js":"7/12"},{"id":"t1","tex":"\\frac{1}{3 + 4} = \\frac{1}{7}","js":"1/(3+4)","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T06"},{"from":"n2","to":"n3","card":"CALC"},{"from":"n3","to":"n4","card":"T19"},{"from":"n4","to":"n5","card":"CALC"},{"from":"n1","to":"t1","card":"F04"}]},
-    {"id":"P2-01","tier":2,"kind":"simplify","goal":"Expand and simplify $5(x + 2) - 3x$","start":"n1","targets":["n5"],"par":3,"hand":["T01","T02","T03","T04","F05"],
-     "nodes":[{"id":"n1","tex":"5(x + 2) - 3x","js":"5*(x+2)-3*x"},{"id":"n2","tex":"5x + 10 - 3x","js":"5*x+10-3*x"},{"id":"n3","tex":"5x - 3x + 10","js":"5*x-3*x+10"},{"id":"n4","tex":"(5 - 3)x + 10","js":"(5-3)*x+10"},{"id":"n5","tex":"2x + 10","js":"2*x+10"},{"id":"t1","tex":"5x + 2 - 3x","js":"5*x+2-3*x","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T03"},{"from":"n2","to":"n3","card":"T01"},{"from":"n3","to":"n4","card":"T04"},{"from":"n4","to":"n5","card":"CALC"},{"from":"n1","to":"t1","card":"F05"}]},
-    {"id":"P2-02","tier":2,"kind":"simplify","goal":"Expand and simplify $3(x + 5) + 7(x + 5)$","start":"n1","targets":["n6"],"par":2,"hand":["T01","T03","T04","F05"],
-     "nodes":[{"id":"n1","tex":"3(x + 5) + 7(x + 5)","js":"3*(x+5)+7*(x+5)"},{"id":"n2","tex":"3x + 15 + 7(x + 5)","js":"3*x+15+7*(x+5)"},{"id":"n3","tex":"3(x + 5) + 7x + 35","js":"3*(x+5)+7*x+35"},{"id":"n4","tex":"(3 + 7)(x + 5)","js":"(3+7)*(x+5)"},{"id":"n5","tex":"10(x + 5)","js":"10*(x+5)"},{"id":"n6","tex":"10x + 50","js":"10*x+50"},{"id":"n7","tex":"3x + 15 + 7x + 35","js":"3*x+15+7*x+35"},{"id":"n8","tex":"3x + 7x + 15 + 35","js":"3*x+7*x+15+35"},{"id":"n9","tex":"(3 + 7)x + 15 + 35","js":"(3+7)*x+15+35"},{"id":"t1","tex":"3x + 5 + 7(x + 5)","js":"3*x+5+7*(x+5)","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T03"},{"from":"n1","to":"n3","card":"T03"},{"from":"n1","to":"n4","card":"T04"},{"from":"n4","to":"n5","card":"CALC"},{"from":"n5","to":"n6","card":"T03"},{"from":"n2","to":"n7","card":"T03"},{"from":"n3","to":"n7","card":"T03"},{"from":"n7","to":"n8","card":"T01"},{"from":"n8","to":"n9","card":"T04"},{"from":"n9","to":"n6","card":"CALC"},{"from":"n1","to":"t1","card":"F05"}]},
-    {"id":"P2-03","tier":2,"kind":"solve","goal":"Solve $5x - 7 = 18$","start":"n1","targets":["n7"],"par":3,"solutions":[5],"hand":["T07","T08","T09","T20","F10"],
-     "nodes":[{"id":"n1","tex":"5x - 7 = 18","lhs":"5*x-7","rhs":"18"},{"id":"n2","tex":"5x - 7 + 7 = 18 + 7","lhs":"5*x-7+7","rhs":"18+7"},{"id":"n3","tex":"5x = 18 + 7","lhs":"5*x","rhs":"18+7"},{"id":"n4","tex":"5x = 25","lhs":"5*x","rhs":"25"},{"id":"n5","tex":"\\frac{5x}{5} = \\frac{25}{5}","lhs":"5*x/5","rhs":"25/5"},{"id":"n6","tex":"x = \\frac{25}{5}","lhs":"x","rhs":"25/5"},{"id":"n7","tex":"x = 5","lhs":"x","rhs":"5"}],
-     "moves":[{"from":"n1","to":"n2","card":"T09"},{"from":"n2","to":"n3","card":"T07"},{"from":"n3","to":"n4","card":"CALC"},{"from":"n4","to":"n6","card":"T08"},{"from":"n4","to":"n5","card":"T09"},{"from":"n5","to":"n6","card":"T20"},{"from":"n6","to":"n7","card":"CALC"}]},
-    {"id":"P2-04","tier":2,"kind":"simplify","goal":"Simplify $\\frac{x^2 - 9}{x + 3}$","start":"n1","targets":["n3"],"par":2,"hand":["T17","T18","T20","F03"],
-     "nodes":[{"id":"n1","tex":"\\frac{x^2 - 9}{x + 3}","js":"(x*x-9)/(x+3)"},{"id":"n2","tex":"\\frac{(x + 3)(x - 3)}{x + 3}","js":"(x+3)*(x-3)/(x+3)"},{"id":"n3","tex":"x - 3","js":"x-3"},{"id":"t1","tex":"\\frac{x - 9}{3}","js":"(x-9)/3","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T18"},{"from":"n2","to":"n3","card":"T20"},{"from":"n1","to":"t1","card":"F03"}]},
-    {"id":"P2-05","tier":2,"kind":"simplify","goal":"Simplify $\\frac{x^5 \\times x^3}{x^2}$","start":"n1","targets":["n5"],"par":2,"hand":["T11","T12","T13","F08"],
-     "nodes":[{"id":"n1","tex":"\\frac{x^5 \\times x^3}{x^2}","js":"x**5*x**3/x**2"},{"id":"n2","tex":"\\frac{x^{5+3}}{x^2}","js":"x**(5+3)/x**2"},{"id":"n3","tex":"\\frac{x^8}{x^2}","js":"x**8/x**2"},{"id":"n4","tex":"x^{8-2}","js":"x**(8-2)"},{"id":"n5","tex":"x^6","js":"x**6"},{"id":"n6","tex":"x^5 \\times x^{3-2}","js":"x**5*x**(3-2)"},{"id":"n7","tex":"x^5 \\times x","js":"x**5*x"},{"id":"n8","tex":"x^{5+1}","js":"x**(5+1)"},{"id":"t1","tex":"\\frac{x^{15}}{x^2}","js":"x**15/x**2","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T11"},{"from":"n2","to":"n3","card":"CALC"},{"from":"n3","to":"n4","card":"T12"},{"from":"n4","to":"n5","card":"CALC"},{"from":"n1","to":"n6","card":"T12"},{"from":"n6","to":"n7","card":"CALC"},{"from":"n7","to":"n8","card":"T11"},{"from":"n8","to":"n5","card":"CALC"},{"from":"n1","to":"t1","card":"F08"}]},
-    {"id":"P2-06","tier":2,"kind":"simplify","goal":"Expand and simplify $(x + 4)^2 - 16$","start":"n1","targets":["n3"],"par":2,"hand":["T03","T07","T17","T18","F01"],
-     "nodes":[{"id":"n1","tex":"(x + 4)^2 - 16","js":"(x+4)**2-16"},{"id":"n2","tex":"x^2 + 8x + 16 - 16","js":"x*x+8*x+16-16"},{"id":"n3","tex":"x^2 + 8x","js":"x*x+8*x"},{"id":"n5","tex":"(x + 4 + 4)(x + 4 - 4)","js":"(x+4+4)*(x+4-4)"},{"id":"n6","tex":"(x + 8)x","js":"(x+8)*x"},{"id":"t1","tex":"x^2 + 16 - 16","js":"x*x+16-16","trap":true}],
-     "moves":[{"from":"n1","to":"n2","card":"T17"},{"from":"n2","to":"n3","card":"T07"},{"from":"n1","to":"n5","card":"T18"},{"from":"n5","to":"n6","card":"CALC"},{"from":"n6","to":"n3","card":"T03"},{"from":"n1","to":"t1","card":"F01"}]}
-  ]
+ "version": "0.2",
+ "puzzles": [
+  {
+   "id": "P1-01",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $27 + 38 + 73$ without a calculator",
+   "start": "n1",
+   "targets": [
+    "n4"
+   ],
+   "par": 1,
+   "hand": [
+    "T01",
+    "T02"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "27 + 38 + 73",
+     "js": "27+38+73"
+    },
+    {
+     "id": "n2",
+     "tex": "27 + 73 + 38",
+     "js": "27+73+38"
+    },
+    {
+     "id": "n3",
+     "tex": "100 + 38",
+     "js": "100+38"
+    },
+    {
+     "id": "n4",
+     "tex": "138",
+     "js": "138"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T01"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P1-02",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $7 \\times 98$ without a calculator",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T04",
+    "T05"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "7 \\times 98",
+     "js": "7*98"
+    },
+    {
+     "id": "n2",
+     "tex": "7 \\times (100 - 2)",
+     "js": "7*(100-2)"
+    },
+    {
+     "id": "n3",
+     "tex": "7 \\times 100 - 7 \\times 2",
+     "js": "7*100-7*2"
+    },
+    {
+     "id": "n4",
+     "tex": "700 - 14",
+     "js": "700-14"
+    },
+    {
+     "id": "n5",
+     "tex": "686",
+     "js": "686"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T05"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T03"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC"
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P1-03",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $17 \\times 36 + 17 \\times 64$",
+   "start": "n1",
+   "targets": [
+    "n4"
+   ],
+   "par": 1,
+   "hand": [
+    "T01",
+    "T03",
+    "T04"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "17 \\times 36 + 17 \\times 64",
+     "js": "17*36+17*64"
+    },
+    {
+     "id": "n2",
+     "tex": "17 \\times (36 + 64)",
+     "js": "17*(36+64)"
+    },
+    {
+     "id": "n3",
+     "tex": "17 \\times 100",
+     "js": "17*100"
+    },
+    {
+     "id": "n4",
+     "tex": "1700",
+     "js": "1700"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T04"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P1-04",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $51 \\times 49$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T05",
+    "T07",
+    "T18"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "51 \\times 49",
+     "js": "51*49"
+    },
+    {
+     "id": "n2",
+     "tex": "(50 + 1)(50 - 1)",
+     "js": "(50+1)*(50-1)"
+    },
+    {
+     "id": "n3",
+     "tex": "50^2 - 1^2",
+     "js": "50**2-1**2"
+    },
+    {
+     "id": "n4",
+     "tex": "2500 - 1",
+     "js": "2500-1"
+    },
+    {
+     "id": "n5",
+     "tex": "2499",
+     "js": "2499"
+    },
+    {
+     "id": "n6",
+     "tex": "50 \\times 50 - 50 + 50 - 1",
+     "js": "50*50-50+50-1"
+    },
+    {
+     "id": "n7",
+     "tex": "50 \\times 50 - 1",
+     "js": "50*50-1"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T05"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T18"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC"
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC"
+    },
+    {
+     "from": "n2",
+     "to": "n6",
+     "card": "T03"
+    },
+    {
+     "from": "n6",
+     "to": "n7",
+     "card": "T07"
+    },
+    {
+     "from": "n7",
+     "to": "n4",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P1-05",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $2^3 \\times 2^4$",
+   "start": "n1",
+   "targets": [
+    "n4"
+   ],
+   "par": 1,
+   "hand": [
+    "T11",
+    "T12",
+    "T13"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "2^3 \\times 2^4",
+     "js": "2**3*2**4"
+    },
+    {
+     "id": "n2",
+     "tex": "2^{3+4}",
+     "js": "2**(3+4)"
+    },
+    {
+     "id": "n3",
+     "tex": "2^7",
+     "js": "2**7"
+    },
+    {
+     "id": "n4",
+     "tex": "128",
+     "js": "128"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T11"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P1-06",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $\\frac{1}{3} + \\frac{1}{4}$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T06",
+    "T19",
+    "T20"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{1}{3} + \\frac{1}{4}",
+     "js": "1/3+1/4"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{1 \\times 4}{3 \\times 4} + \\frac{1 \\times 3}{4 \\times 3}",
+     "js": "(1*4)/(3*4)+(1*3)/(4*3)"
+    },
+    {
+     "id": "n3",
+     "tex": "\\frac{4}{12} + \\frac{3}{12}",
+     "js": "4/12+3/12"
+    },
+    {
+     "id": "n4",
+     "tex": "\\frac{4 + 3}{12}",
+     "js": "(4+3)/12"
+    },
+    {
+     "id": "n5",
+     "tex": "\\frac{7}{12}",
+     "js": "7/12"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T06"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T19"
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P2-01",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Expand and simplify $5(x + 2) - 3x$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 3,
+   "hand": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "5(x + 2) - 3x",
+     "js": "5*(x+2)-3*x"
+    },
+    {
+     "id": "n2",
+     "tex": "5x + 10 - 3x",
+     "js": "5*x+10-3*x"
+    },
+    {
+     "id": "n3",
+     "tex": "5x - 3x + 10",
+     "js": "5*x-3*x+10"
+    },
+    {
+     "id": "n4",
+     "tex": "(5 - 3)x + 10",
+     "js": "(5-3)*x+10"
+    },
+    {
+     "id": "n5",
+     "tex": "2x + 10",
+     "js": "2*x+10"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T03"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T01"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T04"
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P2-02",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Expand and simplify $3(x + 5) + 7(x + 5)$",
+   "start": "n1",
+   "targets": [
+    "n6"
+   ],
+   "par": 2,
+   "hand": [
+    "T01",
+    "T03",
+    "T04"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "3(x + 5) + 7(x + 5)",
+     "js": "3*(x+5)+7*(x+5)"
+    },
+    {
+     "id": "n2",
+     "tex": "3x + 15 + 7(x + 5)",
+     "js": "3*x+15+7*(x+5)"
+    },
+    {
+     "id": "n3",
+     "tex": "3(x + 5) + 7x + 35",
+     "js": "3*(x+5)+7*x+35"
+    },
+    {
+     "id": "n4",
+     "tex": "(3 + 7)(x + 5)",
+     "js": "(3+7)*(x+5)"
+    },
+    {
+     "id": "n5",
+     "tex": "10(x + 5)",
+     "js": "10*(x+5)"
+    },
+    {
+     "id": "n6",
+     "tex": "10x + 50",
+     "js": "10*x+50"
+    },
+    {
+     "id": "n7",
+     "tex": "3x + 15 + 7x + 35",
+     "js": "3*x+15+7*x+35"
+    },
+    {
+     "id": "n8",
+     "tex": "3x + 7x + 15 + 35",
+     "js": "3*x+7*x+15+35"
+    },
+    {
+     "id": "n9",
+     "tex": "(3 + 7)x + 15 + 35",
+     "js": "(3+7)*x+15+35"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T03"
+    },
+    {
+     "from": "n1",
+     "to": "n3",
+     "card": "T03"
+    },
+    {
+     "from": "n1",
+     "to": "n4",
+     "card": "T04"
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC"
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "card": "T03"
+    },
+    {
+     "from": "n2",
+     "to": "n7",
+     "card": "T03"
+    },
+    {
+     "from": "n3",
+     "to": "n7",
+     "card": "T03"
+    },
+    {
+     "from": "n7",
+     "to": "n8",
+     "card": "T01"
+    },
+    {
+     "from": "n8",
+     "to": "n9",
+     "card": "T04"
+    },
+    {
+     "from": "n9",
+     "to": "n6",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P2-03",
+   "tier": 2,
+   "kind": "solve",
+   "goal": "Solve $5x - 7 = 18$",
+   "start": "n1",
+   "targets": [
+    "n7"
+   ],
+   "par": 3,
+   "solutions": [
+    5
+   ],
+   "hand": [
+    "T07",
+    "T08",
+    "T09"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "5x - 7 = 18",
+     "lhs": "5*x-7",
+     "rhs": "18"
+    },
+    {
+     "id": "n2",
+     "tex": "5x - 7 + 7 = 18 + 7",
+     "lhs": "5*x-7+7",
+     "rhs": "18+7"
+    },
+    {
+     "id": "n3",
+     "tex": "5x = 18 + 7",
+     "lhs": "5*x",
+     "rhs": "18+7"
+    },
+    {
+     "id": "n4",
+     "tex": "5x = 25",
+     "lhs": "5*x",
+     "rhs": "25"
+    },
+    {
+     "id": "n5",
+     "tex": "\\frac{5x}{5} = \\frac{25}{5}",
+     "lhs": "5*x/5",
+     "rhs": "25/5"
+    },
+    {
+     "id": "n6",
+     "tex": "x = \\frac{25}{5}",
+     "lhs": "x",
+     "rhs": "25/5"
+    },
+    {
+     "id": "n7",
+     "tex": "x = 5",
+     "lhs": "x",
+     "rhs": "5"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T09"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T07"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC"
+    },
+    {
+     "from": "n4",
+     "to": "n6",
+     "card": "T08"
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "T09"
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "card": "T08"
+    },
+    {
+     "from": "n6",
+     "to": "n7",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P2-04",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Simplify $\\frac{x^2 - 9}{x + 3}$",
+   "start": "n1",
+   "targets": [
+    "n3"
+   ],
+   "par": 2,
+   "hand": [
+    "T17",
+    "T18",
+    "T20"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{x^2 - 9}{x + 3}",
+     "js": "(x*x-9)/(x+3)"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{(x + 3)(x - 3)}{x + 3}",
+     "js": "(x+3)*(x-3)/(x+3)"
+    },
+    {
+     "id": "n3",
+     "tex": "x - 3",
+     "js": "x-3"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T18"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T20"
+    }
+   ]
+  },
+  {
+   "id": "P2-05",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Simplify $\\frac{x^5 \\times x^3}{x^2}$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T11",
+    "T12",
+    "T13"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{x^5 \\times x^3}{x^2}",
+     "js": "x**5*x**3/x**2"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{x^{5+3}}{x^2}",
+     "js": "x**(5+3)/x**2"
+    },
+    {
+     "id": "n3",
+     "tex": "\\frac{x^8}{x^2}",
+     "js": "x**8/x**2"
+    },
+    {
+     "id": "n4",
+     "tex": "x^{8-2}",
+     "js": "x**(8-2)"
+    },
+    {
+     "id": "n5",
+     "tex": "x^6",
+     "js": "x**6"
+    },
+    {
+     "id": "n6",
+     "tex": "x^5 \\times x^{3-2}",
+     "js": "x**5*x**(3-2)"
+    },
+    {
+     "id": "n7",
+     "tex": "x^5 \\times x",
+     "js": "x**5*x"
+    },
+    {
+     "id": "n8",
+     "tex": "x^{5+1}",
+     "js": "x**(5+1)"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T11"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T12"
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC"
+    },
+    {
+     "from": "n1",
+     "to": "n6",
+     "card": "T12"
+    },
+    {
+     "from": "n6",
+     "to": "n7",
+     "card": "CALC"
+    },
+    {
+     "from": "n7",
+     "to": "n8",
+     "card": "T11"
+    },
+    {
+     "from": "n8",
+     "to": "n5",
+     "card": "CALC"
+    }
+   ]
+  },
+  {
+   "id": "P2-06",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Expand and simplify $(x + 4)^2 - 16$",
+   "start": "n1",
+   "targets": [
+    "n3"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T07",
+    "T17",
+    "T18"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "(x + 4)^2 - 16",
+     "js": "(x+4)**2-16"
+    },
+    {
+     "id": "n2",
+     "tex": "x^2 + 8x + 16 - 16",
+     "js": "x*x+8*x+16-16"
+    },
+    {
+     "id": "n3",
+     "tex": "x^2 + 8x",
+     "js": "x*x+8*x"
+    },
+    {
+     "id": "n5",
+     "tex": "(x + 4 + 4)(x + 4 - 4)",
+     "js": "(x+4+4)*(x+4-4)"
+    },
+    {
+     "id": "n6",
+     "tex": "(x + 8)x",
+     "js": "(x+8)*x"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T17"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T07"
+    },
+    {
+     "from": "n1",
+     "to": "n5",
+     "card": "T18"
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "card": "CALC"
+    },
+    {
+     "from": "n6",
+     "to": "n3",
+     "card": "T03"
+    }
+   ]
+  }
+ ]
 }
