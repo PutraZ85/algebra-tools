@@ -6,6 +6,7 @@ import { MathText } from "../ui/MathText";
 interface PuzzleListScreenProps {
   onBack: () => void;
   onSelectPuzzle: (puzzleId: string) => void;
+  onStartTutorial: () => void;
 }
 
 const TIERS: readonly { tier: 1 | 2 | 3; label: string }[] = [
@@ -14,7 +15,11 @@ const TIERS: readonly { tier: 1 | 2 | 3; label: string }[] = [
   { tier: 3, label: en.list.tier3 },
 ];
 
-export function PuzzleListScreen({ onBack, onSelectPuzzle }: PuzzleListScreenProps) {
+export function PuzzleListScreen({
+  onBack,
+  onSelectPuzzle,
+  onStartTutorial,
+}: PuzzleListScreenProps) {
   const grouped = TIERS.map(({ tier, label }) => ({
     tier,
     label,
@@ -33,6 +38,14 @@ export function PuzzleListScreen({ onBack, onSelectPuzzle }: PuzzleListScreenPro
           <p className="list-subtitle">{en.list.calcHint}</p>
         </div>
       </header>
+
+      <button
+        type="button"
+        className="list-tutorial-btn"
+        onClick={onStartTutorial}
+      >
+        {en.list.tutorialPrompt}
+      </button>
 
       <div className="tier-sections">
         {grouped.map((group) => (

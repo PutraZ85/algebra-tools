@@ -163,15 +163,19 @@ function createReducer(puzzle: Puzzle) {
 interface PlayScreenProps {
   puzzle: Puzzle;
   hasNext: boolean;
+  coach?: Record<string, string>;
   onBackToList: () => void;
   onNextPuzzle: () => void;
+  onStartPuzzles?: () => void;
 }
 
 export function PlayScreen({
   puzzle,
   hasNext,
+  coach,
   onBackToList,
   onNextPuzzle,
+  onStartPuzzles,
 }: PlayScreenProps) {
   const reducer = useMemo(() => createReducer(puzzle), [puzzle]);
   const [state, dispatch] = useReducer(reducer, puzzle, initState);
@@ -202,6 +206,8 @@ export function PlayScreen({
 
   const starCount = state.solvedStars ?? 1;
   const starsDisplay = "★".repeat(starCount) + "☆".repeat(3 - starCount);
+  const currentCoachText = coach?.[state.engine.node];
+  const isTutorial = Boolean(coach);
 
   return (
     <main className="play-screen">
@@ -264,6 +270,12 @@ export function PlayScreen({
             <p className="solved-shortcut">{en.play.foundShortcut}</p>
           )}
 
+          {isTutorial && currentCoachText && (
+            <div className="coach-box" aria-label={en.play.coachLabel}>
+              <MathText text={currentCoachText} />
+            </div>
+          )}
+
           <div className="solved-route">
             <div className="solved-route-label">{en.play.yourRouteLabel}</div>
             <ol className="solved-route-list">
@@ -281,26 +293,43 @@ export function PlayScreen({
             >
               {en.play.retryButton}
             </button>
-            {hasNext && (
+            {isTutorial ? (
               <button
                 type="button"
                 className="solved-btn solved-btn--primary"
-                onClick={onNextPuzzle}
+                onClick={onStartPuzzles ?? onBackToList}
               >
-                {en.play.nextPuzzleButton}
+                {en.play.startPuzzlesButton}
               </button>
+            ) : (
+              <>
+                {hasNext && (
+                  <button
+                    type="button"
+                    className="solved-btn solved-btn--primary"
+                    onClick={onNextPuzzle}
+                  >
+                    {en.play.nextPuzzleButton}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="solved-btn solved-btn--secondary"
+                  onClick={onBackToList}
+                >
+                  {en.play.puzzleListButton}
+                </button>
+              </>
             )}
-            <button
-              type="button"
-              className="solved-btn solved-btn--secondary"
-              onClick={onBackToList}
-            >
-              {en.play.puzzleListButton}
-            </button>
           </div>
         </section>
       ) : (
         <section className="play-controls">
+          {currentCoachText && (
+            <div className="coach-box" aria-label={en.play.coachLabel}>
+              <MathText text={currentCoachText} />
+            </div>
+          )}
           <div className="hand-grid">
             {sortedHand.map(({ card }) => (
               <div key={card.id} className="mini-card">

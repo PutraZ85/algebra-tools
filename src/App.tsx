@@ -2,16 +2,20 @@ import { useState } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { PUZZLES } from "./content/puzzles";
+import { TUTORIAL_COACH, TUTORIAL_PUZZLE } from "./content/tutorial";
 import { en } from "./i18n/en";
 import { GalleryScreen } from "./screens/GalleryScreen";
+import { HowToPlayScreen } from "./screens/HowToPlayScreen";
 import { PlayScreen } from "./screens/PlayScreen";
 import { PuzzleListScreen } from "./screens/PuzzleListScreen";
 
 type Screen =
   | { kind: "title" }
+  | { kind: "howToPlay" }
   | { kind: "gallery" }
   | { kind: "list" }
-  | { kind: "play"; puzzleId: string };
+  | { kind: "play"; puzzleId: string }
+  | { kind: "tutorial"; returnTo: "howToPlay" | "list" };
 
 const SAMPLE_TEX = "a(b+c) = ab + ac";
 
@@ -22,11 +26,39 @@ export function App() {
     return <GalleryScreen onBack={() => setScreen({ kind: "title" })} />;
   }
 
+  if (screen.kind === "howToPlay") {
+    return (
+      <HowToPlayScreen
+        onBack={() => setScreen({ kind: "title" })}
+        onStartTutorial={() =>
+          setScreen({ kind: "tutorial", returnTo: "howToPlay" })
+        }
+      />
+    );
+  }
+
   if (screen.kind === "list") {
     return (
       <PuzzleListScreen
         onBack={() => setScreen({ kind: "title" })}
         onSelectPuzzle={(puzzleId) => setScreen({ kind: "play", puzzleId })}
+        onStartTutorial={() =>
+          setScreen({ kind: "tutorial", returnTo: "list" })
+        }
+      />
+    );
+  }
+
+  if (screen.kind === "tutorial") {
+    return (
+      <PlayScreen
+        key={TUTORIAL_PUZZLE.id}
+        puzzle={TUTORIAL_PUZZLE}
+        coach={TUTORIAL_COACH}
+        hasNext={false}
+        onBackToList={() => setScreen({ kind: screen.returnTo })}
+        onNextPuzzle={() => {}}
+        onStartPuzzles={() => setScreen({ kind: "list" })}
       />
     );
   }
@@ -76,6 +108,13 @@ export function App() {
             onClick={() => setScreen({ kind: "list" })}
           >
             {en.playButton}
+          </button>
+          <button
+            type="button"
+            className="howto-button"
+            onClick={() => setScreen({ kind: "howToPlay" })}
+          >
+            {en.howToPlayButton}
           </button>
           <button
             type="button"

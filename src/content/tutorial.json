@@ -1,0 +1,12 @@
+{
+  "puzzle": {"id":"TUT-1","tier":1,"kind":"simplify","goal":"Work out $7 \\times 98$ without a calculator","start":"n1","targets":["n5"],"par":2,"hand":["T03","T05","F05"],
+    "nodes":[{"id":"n1","tex":"7 \\times 98","js":"7*98"},{"id":"n2","tex":"7 \\times (100 - 2)","js":"7*(100-2)"},{"id":"n3","tex":"7 \\times 100 - 7 \\times 2","js":"7*100-7*2"},{"id":"n4","tex":"700 - 14","js":"700-14"},{"id":"n5","tex":"686","js":"686"},{"id":"t1","tex":"7 \\times 100 - 2","js":"7*100-2","trap":true}],
+    "moves":[{"from":"n1","to":"n2","card":"T05"},{"from":"n2","to":"n3","card":"T03"},{"from":"n3","to":"n4","card":"CALC"},{"from":"n4","to":"n5","card":"CALC"},{"from":"n2","to":"t1","card":"F05"}]},
+  "coach": {
+    "n1": "$98$ is awkward, but $100$ is friendly. Tap Ghost Zero to rewrite $98$ as $100 - 2$.",
+    "n2": "Now tap The Distributor to multiply $7$ into the bracket. One card in your hand is a fake: try it if you are curious, but it costs 2 moves.",
+    "n3": "These numbers are friendly now. Tap Calculate. It is free.",
+    "n4": "Tap Calculate once more.",
+    "n5": "That is the whole game: reach the answer using as few property cards as you can. Every card you played was a property you now know by name."
+  }
+}

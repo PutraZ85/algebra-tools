@@ -4,6 +4,7 @@ export const en = {
   title: APP_TITLE,
   subtitle: "Every step is a property.",
   playButton: "Play",
+  howToPlayButton: "How to play",
   cardGalleryButton: "Card Gallery",
   credit: "Technical help: Hafiz Zakaria · JSM, FKC, UniMAP",
   sampleLabel: "Sample property",
@@ -26,6 +27,7 @@ export const en = {
     title: "Shortcut Hunt",
     subtitle: "Reach the answer using as few property cards as you can.",
     calcHint: "Calculate is free, but only works on friendly numbers.",
+    tutorialPrompt: "New here? Try the tutorial",
     backButton: "Back",
     tier1: "Tier 1: numbers",
     tier2: "Tier 2: algebra",
@@ -54,6 +56,31 @@ export const en = {
     yourRouteLabel: "Your route",
     retryButton: "Retry",
     nextPuzzleButton: "Next puzzle",
+    startPuzzlesButton: "Start the puzzles",
     puzzleListButton: "Puzzle list",
+    coachLabel: "Coach",
+  },
+  howToPlay: {
+    title: "How to play",
+    backButton: "Back",
+    tryTutorialButton: "Try the tutorial",
+    panels: [
+      {
+        title: "Every step is a property",
+        body: "You get a calculation and a hand of property cards. Tap a card to use that property.",
+      },
+      {
+        title: "Fewest moves wins",
+        body: "Each card you play is 1 move. Match the Best number of moves for 3 stars.",
+      },
+      {
+        title: "Calculate is free",
+        body: "Plain arithmetic costs nothing, but only on friendly numbers. Use property cards to make the numbers friendly.",
+      },
+      {
+        title: "Watch for fakes",
+        body: "Some cards look real but are common mistakes. Playing one shows why it is wrong and costs 2 moves.",
+      },
+    ],
   },
 } as const;
