@@ -25,6 +25,7 @@ export const en = {
   list: {
     title: "Shortcut Hunt",
     subtitle: "Reach the answer using as few property cards as you can.",
+    calcHint: "Calculate is free, but only works on friendly numbers.",
     backButton: "Back",
     tier1: "Tier 1: numbers",
     tier2: "Tier 2: algebra",
@@ -43,8 +44,8 @@ export const en = {
     cancelButton: "Cancel",
     okButton: "OK",
     movedBy: (name: string) => `Moved with ${name}.`,
-    noEffect: (name: string) => `${name} can't act here. +1 move`,
-    noCalc: "Nothing to calculate here.",
+    noEffect: (name: string) => `${name} doesn't help here. +1 move`,
+    noCalc: "No friendly calculation here yet. Try a property card first.",
     chooseTitle: (name: string) => `Where should ${name} act?`,
     fakePenalty: "+2 moves",
     wrongResultLabel: "Wrong result:",

@@ -1,4 +1,12 @@
-import { FIX_1, FIX_2, FIX_3 } from "../engine/fixtures";
+import puzzlesData from "./puzzles.json";
 import type { Puzzle } from "../engine/types";
 
-export const PUZZLES: Puzzle[] = [FIX_1, FIX_2, FIX_3];
+interface PuzzlesFile {
+  version: string;
+  puzzles: Puzzle[];
+}
+
+const data = puzzlesData as PuzzlesFile;
+
+export const PUZZLES_VERSION: string = data.version;
+export const PUZZLES: Puzzle[] = data.puzzles;

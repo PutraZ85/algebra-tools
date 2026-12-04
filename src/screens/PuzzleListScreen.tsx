@@ -30,6 +30,7 @@ export function PuzzleListScreen({ onBack, onSelectPuzzle }: PuzzleListScreenPro
         <div className="list-title-group">
           <h1 className="list-heading">{en.list.title}</h1>
           <p className="list-subtitle">{en.list.subtitle}</p>
+          <p className="list-subtitle">{en.list.calcHint}</p>
         </div>
       </header>
 
