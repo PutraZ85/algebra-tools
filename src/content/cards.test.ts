@@ -1,0 +1,69 @@
+import katex from "katex";
+import { describe, expect, it } from "vitest";
+import { FAKES, TOOLS, getTool } from "./cards";
+
+function assertValidMixedField(label: string, value: string): void {
+  const dollarCount = (value.match(/\$/g) ?? []).length;
+  expect(dollarCount % 2, `${label} must have an even number of "$"`).toBe(0);
+
+  const segments = value.split("$");
+  for (let i = 1; i < segments.length; i += 2) {
+    expect(
+      () => katex.renderToString(segments[i], { throwOnError: true, displayMode: false }),
+      `${label} segment ${i} failed KaTeX render`,
+    ).not.toThrow();
+  }
+}
+
+describe("cards content", () => {
+  it("has exactly 20 unique tools T01..T20 and 12 unique fakes F01..F12", () => {
+    expect(TOOLS).toHaveLength(20);
+    expect(FAKES).toHaveLength(12);
+
+    const expectedToolIds = Array.from({ length: 20 }, (_, i) => `T${String(i + 1).padStart(2, "0")}`);
+    const expectedFakeIds = Array.from({ length: 12 }, (_, i) => `F${String(i + 1).padStart(2, "0")}`);
+
+    const toolIds = TOOLS.map((t) => t.id);
+    const fakeIds = FAKES.map((f) => f.id);
+
+    expect(new Set(toolIds).size).toBe(20);
+    expect(new Set(fakeIds).size).toBe(12);
+    expect(toolIds).toEqual(expectedToolIds);
+    expect(fakeIds).toEqual(expectedFakeIds);
+  });
+
+  it("resolves every fake card's realTools ids to existing tools", () => {
+    for (const fake of FAKES) {
+      expect(fake.realTools.length, `${fake.id} should reference at least one real tool`).toBeGreaterThan(0);
+      for (const toolId of fake.realTools) {
+        const tool = getTool(toolId);
+        expect(tool, `${fake.id} references missing tool ${toolId}`).toBeDefined();
+      }
+    }
+  });
+
+  it("renders every TeX rule and every mixed-field $...$ segment with KaTeX", () => {
+    for (const tool of TOOLS) {
+      expect(
+        () => katex.renderToString(tool.rule, { throwOnError: true, displayMode: true }),
+        `${tool.id}.rule failed KaTeX render`,
+      ).not.toThrow();
+
+      assertValidMixedField(`${tool.id}.lets`, tool.lets);
+      assertValidMixedField(`${tool.id}.level1`, tool.level1);
+      assertValidMixedField(`${tool.id}.level2`, tool.level2);
+      assertValidMixedField(`${tool.id}.level3`, tool.level3);
+      assertValidMixedField(`${tool.id}.watchOut`, tool.watchOut);
+    }
+
+    for (const fake of FAKES) {
+      expect(
+        () => katex.renderToString(fake.rule, { throwOnError: true, displayMode: true }),
+        `${fake.id}.rule failed KaTeX render`,
+      ).not.toThrow();
+
+      assertValidMixedField(`${fake.id}.counter`, fake.counter);
+      assertValidMixedField(`${fake.id}.realNote`, fake.realNote);
+    }
+  });
+});
