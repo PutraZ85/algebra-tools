@@ -1,4 +1,4 @@
-import { useMemo, useReducer, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { FAKES, getTool, type FakeCard, type ToolCard } from "../content/cards";
 import {
   calculate,
@@ -188,6 +188,7 @@ interface PlayScreenProps {
   onBackToList: () => void;
   onNextPuzzle: () => void;
   onStartPuzzles?: () => void;
+  onSolved?: (stars: 1 | 2 | 3) => void;
 }
 
 export function PlayScreen({
@@ -197,10 +198,21 @@ export function PlayScreen({
   onBackToList,
   onNextPuzzle,
   onStartPuzzles,
+  onSolved,
 }: PlayScreenProps) {
   const reducer = useMemo(() => createReducer(puzzle), [puzzle]);
   const [state, dispatch] = useReducer(reducer, puzzle, initState);
   const [inspectCardId, setInspectCardId] = useState<string | null>(null);
+  const reportedSolveRef = useRef(false);
+
+  useEffect(() => {
+    if (state.engine.solved && state.solvedStars && !reportedSolveRef.current) {
+      reportedSolveRef.current = true;
+      onSolved?.(state.solvedStars);
+    } else if (!state.engine.solved) {
+      reportedSolveRef.current = false;
+    }
+  }, [state.engine.solved, state.solvedStars, onSolved]);
 
   const nodeById = useMemo(
     () => new Map(puzzle.nodes.map((n) => [n.id, n])),
@@ -328,25 +340,31 @@ export function PlayScreen({
               >
                 {en.play.startPuzzlesButton}
               </button>
-            ) : (
+            ) : hasNext ? (
               <>
-                {hasNext && (
-                  <button
-                    type="button"
-                    className="solved-btn solved-btn--primary"
-                    onClick={onNextPuzzle}
-                  >
-                    {en.play.nextPuzzleButton}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="solved-btn solved-btn--primary"
+                  onClick={onNextPuzzle}
+                >
+                  {en.play.nextPuzzleButton}
+                </button>
                 <button
                   type="button"
                   className="solved-btn solved-btn--secondary"
                   onClick={onBackToList}
                 >
-                  {en.play.puzzleListButton}
+                  {en.play.backToChapterButton}
                 </button>
               </>
+            ) : (
+              <button
+                type="button"
+                className="solved-btn solved-btn--primary"
+                onClick={onBackToList}
+              >
+                {en.play.backToChapterButton}
+              </button>
             )}
           </div>
         </section>

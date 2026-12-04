@@ -1,26 +1,62 @@
 import { useState } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
+import {
+  MAP_ENTRIES,
+  getChapter,
+  type MapEntry,
+  type MixedEntry,
+} from "./content/chapters";
 import { PUZZLES } from "./content/puzzles";
 import { TUTORIAL_COACH, TUTORIAL_PUZZLE } from "./content/tutorial";
+import {
+  loadProgress,
+  markMixedDone,
+  markWarmupDone,
+  recordStars,
+  saveProgress,
+  setUnlockAll,
+  type Progress,
+  type StarRating,
+} from "./game/progress";
+import { createMixedRound, createWarmupRound } from "./game/warmup";
 import { en } from "./i18n/en";
+import { ChapterMapScreen } from "./screens/ChapterMapScreen";
+import { ChapterScreen } from "./screens/ChapterScreen";
 import { GalleryScreen } from "./screens/GalleryScreen";
 import { HowToPlayScreen } from "./screens/HowToPlayScreen";
 import { PlayScreen } from "./screens/PlayScreen";
-import { PuzzleListScreen } from "./screens/PuzzleListScreen";
+import { WarmupScreen } from "./screens/WarmupScreen";
 
 type Screen =
   | { kind: "title" }
   | { kind: "howToPlay" }
   | { kind: "gallery" }
-  | { kind: "list" }
-  | { kind: "play"; puzzleId: string }
-  | { kind: "tutorial"; returnTo: "howToPlay" | "list" };
+  | { kind: "map" }
+  | { kind: "chapter"; chapterId: string }
+  | { kind: "warmup"; chapterId: string; runKey: number }
+  | { kind: "mixed"; mixedId: string; runKey: number }
+  | { kind: "play"; chapterId: string; puzzleId: string }
+  | { kind: "tutorial"; returnTo: "howToPlay" | "map" };
 
 const SAMPLE_TEX = "a(b+c) = ab + ac";
+const PUZZLE_BY_ID = new Map(PUZZLES.map((p) => [p.id, p]));
+const MIXED_BY_ID = new Map<string, MixedEntry>(
+  MAP_ENTRIES.filter((e): e is MixedEntry => e.kind === "mixed").map((m) => [m.id, m]),
+);
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ kind: "title" });
+  const [progress, setProgress] = useState<Progress>(() => loadProgress());
+  const [roundCounter, setRoundCounter] = useState(0);
+
+  const updateProgress = (updater: (prev: Progress) => Progress) => {
+    setProgress((prev) => {
+      const next = updater(prev);
+      saveProgress(next);
+      return next;
+    });
+  };
 
   if (screen.kind === "gallery") {
     return <GalleryScreen onBack={() => setScreen({ kind: "title" })} />;
@@ -37,13 +73,86 @@ export function App() {
     );
   }
 
-  if (screen.kind === "list") {
+  if (screen.kind === "map") {
     return (
-      <PuzzleListScreen
+      <ChapterMapScreen
+        progress={progress}
         onBack={() => setScreen({ kind: "title" })}
-        onSelectPuzzle={(puzzleId) => setScreen({ kind: "play", puzzleId })}
-        onStartTutorial={() =>
-          setScreen({ kind: "tutorial", returnTo: "list" })
+        onStartTutorial={() => setScreen({ kind: "tutorial", returnTo: "map" })}
+        onSelectEntry={(entry: MapEntry) => {
+          if (entry.kind === "chapter") {
+            setScreen({ kind: "chapter", chapterId: entry.id });
+          } else {
+            const nextKey = roundCounter + 1;
+            setRoundCounter(nextKey);
+            setScreen({ kind: "mixed", mixedId: entry.id, runKey: nextKey });
+          }
+        }}
+        onToggleUnlockAll={(next) =>
+          updateProgress((prev) => setUnlockAll(prev, next))
+        }
+      />
+    );
+  }
+
+  if (screen.kind === "chapter") {
+    const chapter = getChapter(screen.chapterId);
+    if (!chapter) {
+      setScreen({ kind: "map" });
+      return null;
+    }
+    return (
+      <ChapterScreen
+        chapter={chapter}
+        progress={progress}
+        onBack={() => setScreen({ kind: "map" })}
+        onStartWarmup={() => {
+          const nextKey = roundCounter + 1;
+          setRoundCounter(nextKey);
+          setScreen({ kind: "warmup", chapterId: chapter.id, runKey: nextKey });
+        }}
+        onSelectPuzzle={(puzzleId) =>
+          setScreen({ kind: "play", chapterId: chapter.id, puzzleId })
+        }
+      />
+    );
+  }
+
+  if (screen.kind === "warmup") {
+    const chapter = getChapter(screen.chapterId);
+    if (!chapter) {
+      setScreen({ kind: "map" });
+      return null;
+    }
+    return (
+      <WarmupScreen
+        key={`warmup-${chapter.id}-${screen.runKey}`}
+        title={chapter.title}
+        initialRound={() => createWarmupRound(chapter.warmups)}
+        backLabel={en.warmup.backToChapterButton}
+        onBack={() => setScreen({ kind: "chapter", chapterId: chapter.id })}
+        onComplete={() =>
+          updateProgress((prev) => markWarmupDone(prev, chapter.id))
+        }
+      />
+    );
+  }
+
+  if (screen.kind === "mixed") {
+    const mixed = MIXED_BY_ID.get(screen.mixedId);
+    if (!mixed) {
+      setScreen({ kind: "map" });
+      return null;
+    }
+    return (
+      <WarmupScreen
+        key={`mixed-${mixed.id}-${screen.runKey}`}
+        title={mixed.title}
+        initialRound={() => createMixedRound(mixed, MAP_ENTRIES)}
+        backLabel={en.warmup.backToMapButton}
+        onBack={() => setScreen({ kind: "map" })}
+        onComplete={() =>
+          updateProgress((prev) => markMixedDone(prev, mixed.id))
         }
       />
     );
@@ -58,28 +167,41 @@ export function App() {
         hasNext={false}
         onBackToList={() => setScreen({ kind: screen.returnTo })}
         onNextPuzzle={() => {}}
-        onStartPuzzles={() => setScreen({ kind: "list" })}
+        onStartPuzzles={() => setScreen({ kind: "map" })}
       />
     );
   }
 
   if (screen.kind === "play") {
-    const idx = PUZZLES.findIndex((p) => p.id === screen.puzzleId);
-    const puzzle = idx >= 0 ? PUZZLES[idx] : PUZZLES[0];
-    const hasNext = idx >= 0 && idx < PUZZLES.length - 1;
-    const nextPuzzle = hasNext ? PUZZLES[idx + 1] : undefined;
+    const chapter = getChapter(screen.chapterId);
+    const puzzle = PUZZLE_BY_ID.get(screen.puzzleId) ?? PUZZLES[0];
+    const chapterPuzzles = chapter?.puzzles ?? [];
+    const idx = chapterPuzzles.indexOf(puzzle.id);
+    const hasNext = idx >= 0 && idx < chapterPuzzles.length - 1;
+    const nextPuzzleId = hasNext ? chapterPuzzles[idx + 1] : undefined;
 
     return (
       <PlayScreen
-        key={puzzle.id}
+        key={`${screen.chapterId}-${puzzle.id}`}
         puzzle={puzzle}
         hasNext={hasNext}
-        onBackToList={() => setScreen({ kind: "list" })}
+        onBackToList={() =>
+          chapter
+            ? setScreen({ kind: "chapter", chapterId: chapter.id })
+            : setScreen({ kind: "map" })
+        }
         onNextPuzzle={() => {
-          if (nextPuzzle) {
-            setScreen({ kind: "play", puzzleId: nextPuzzle.id });
+          if (chapter && nextPuzzleId) {
+            setScreen({
+              kind: "play",
+              chapterId: chapter.id,
+              puzzleId: nextPuzzleId,
+            });
           }
         }}
+        onSolved={(earnedStars: StarRating) =>
+          updateProgress((prev) => recordStars(prev, puzzle.id, earnedStars))
+        }
       />
     );
   }
@@ -105,7 +227,7 @@ export function App() {
           <button
             type="button"
             className="play-button"
-            onClick={() => setScreen({ kind: "list" })}
+            onClick={() => setScreen({ kind: "map" })}
           >
             {en.playButton}
           </button>
