@@ -3,7 +3,7 @@ import { getTool } from "../content/cards";
 import { WARMUP_QUESTION } from "../content/chapters";
 import { answerWarmup, type WarmupRoundState } from "../game/warmup";
 import { en } from "../i18n/en";
-import { MathText, RuleLines, Tex } from "../ui/MathText";
+import { FitTexLine, MathText, RuleLines } from "../ui/MathText";
 
 interface RevealState {
   chosenId: string;
@@ -84,7 +84,7 @@ export function WarmupScreen({
             <section className="warmup-stage">
               <p className="warmup-question">{WARMUP_QUESTION}</p>
               <div className="current-expr-card">
-                <Tex tex={current.item.tex} className="current-expr-tex" />
+                <FitTexLine tex={current.item.tex} className="current-expr-tex" />
               </div>
 
               {reveal && (

@@ -13,7 +13,7 @@ import {
 import type { Puzzle } from "../engine/types";
 import { en } from "../i18n/en";
 import { GameCard } from "../ui/GameCard";
-import { MathText, RuleLines, Tex } from "../ui/MathText";
+import { MathText, RuleLines, Tex, FitTexLine } from "../ui/MathText";
 import { Modal } from "../ui/Modal";
 
 const FAKE_BY_ID = new Map<string, FakeCard>(FAKES.map((f) => [f.id, f]));
@@ -282,7 +282,7 @@ export function PlayScreen({
           key={state.highlightTick}
           className={`current-expr-card${state.highlightTick > 0 ? " is-highlighted" : ""}`}
         >
-          {currentNode && <Tex tex={currentNode.tex} className="current-expr-tex" />}
+          {currentNode && <FitTexLine tex={currentNode.tex} className="current-expr-tex" />}
         </div>
 
         <div className="play-feedback" role="status" aria-live="polite">
@@ -446,7 +446,7 @@ export function PlayScreen({
                   className="choose-option-btn"
                   onClick={() => dispatch({ type: "choose", toNodeId: nodeId })}
                 >
-                  {optNode && <Tex tex={optNode.tex} className="choose-option-tex" />}
+                  {optNode && <FitTexLine tex={optNode.tex} className="choose-option-tex" />}
                 </button>
               );
             })}

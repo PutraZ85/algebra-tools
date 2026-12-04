@@ -40,7 +40,7 @@ export function Tex({ tex, className }: TexProps) {
   return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-function FitTexLine({ tex }: { tex: string }) {
+export function FitTexLine({ tex, className }: { tex: string; className?: string }) {
   const boxRef = useRef<HTMLSpanElement>(null);
   const innerRef = useRef<HTMLSpanElement>(null);
   const [scalePct, setScalePct] = useState(100);
@@ -73,7 +73,7 @@ function FitTexLine({ tex }: { tex: string }) {
   }, [tex]);
 
   return (
-    <span ref={boxRef} className="fit-tex-line">
+    <span ref={boxRef} className={`fit-tex-line${className ? ` ${className}` : ""}`}>
       <span
         ref={innerRef}
         className="fit-tex-inner"
