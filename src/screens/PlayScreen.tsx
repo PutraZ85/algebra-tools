@@ -15,6 +15,7 @@ import { en } from "../i18n/en";
 import { GameCard } from "../ui/GameCard";
 import { MathText, RuleLines, Tex, FitTexLine } from "../ui/MathText";
 import { Modal } from "../ui/Modal";
+import { ToolMiniCard } from "../ui/ToolMiniCard";
 
 const FAKE_BY_ID = new Map<string, FakeCard>(FAKES.map((f) => [f.id, f]));
 
@@ -376,36 +377,38 @@ export function PlayScreen({
             </div>
           )}
           <div className="hand-grid">
-            {sortedHand.map((entry) => (
-              <div key={entry.card.id} className="mini-card">
-                <button
-                  type="button"
-                  className="mini-card-play"
+            {sortedHand.map((entry) =>
+              entry.kind === "tool" ? (
+                <ToolMiniCard
+                  key={entry.card.id}
+                  tool={entry.card}
+                  showLets
                   onClick={() => dispatch({ type: "playCard", cardId: entry.card.id })}
-                >
-                  <span className="mini-card-name">{entry.card.name}</span>
-                  {entry.kind === "tool" ? (
-                    <>
-                      <span className="mini-card-formal">{entry.card.formalEn}</span>
-                      <RuleLines tex={entry.card.example} className="mini-card-example" />
-                      <span className="mini-card-lets">
-                        <MathText text={entry.card.lets} />
-                      </span>
-                    </>
-                  ) : (
+                  onInfo={() => setInspectCardId(entry.card.id)}
+                  infoLabel={en.play.cardInfoLabel(entry.card.name)}
+                  infoShort={en.play.cardInfoShort}
+                />
+              ) : (
+                <div key={entry.card.id} className="mini-card">
+                  <button
+                    type="button"
+                    className="mini-card-play"
+                    onClick={() => dispatch({ type: "playCard", cardId: entry.card.id })}
+                  >
+                    <span className="mini-card-name">{entry.card.name}</span>
                     <RuleLines tex={entry.card.rule} className="mini-card-example" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  className="mini-card-info"
-                  aria-label={en.play.cardInfoLabel(entry.card.name)}
-                  onClick={() => setInspectCardId(entry.card.id)}
-                >
-                  {en.play.cardInfoShort}
-                </button>
-              </div>
-            ))}
+                  </button>
+                  <button
+                    type="button"
+                    className="mini-card-info"
+                    aria-label={en.play.cardInfoLabel(entry.card.name)}
+                    onClick={() => setInspectCardId(entry.card.id)}
+                  >
+                    {en.play.cardInfoShort}
+                  </button>
+                </div>
+              ),
+            )}
           </div>
 
           <div className="action-bar">

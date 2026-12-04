@@ -3,7 +3,8 @@ import { getTool } from "../content/cards";
 import { WARMUP_QUESTION } from "../content/chapters";
 import { answerWarmup, type WarmupRoundState } from "../game/warmup";
 import { en } from "../i18n/en";
-import { FitTexLine, MathText, RuleLines } from "../ui/MathText";
+import { FitTexLine, MathText } from "../ui/MathText";
+import { ToolMiniCard } from "../ui/ToolMiniCard";
 
 interface RevealState {
   chosenId: string;
@@ -114,24 +115,20 @@ export function WarmupScreen({
                   let stateClass = "";
                   if (reveal) {
                     if (optId === reveal.answerId) {
-                      stateClass = " warmup-option--correct";
+                      stateClass = "warmup-option--correct";
                     } else if (!reveal.correct && optId === reveal.chosenId) {
-                      stateClass = " warmup-option--wrong";
+                      stateClass = "warmup-option--wrong";
                     }
                   }
 
                   return (
-                    <button
+                    <ToolMiniCard
                       key={optId}
-                      type="button"
-                      className={`warmup-option${stateClass}`}
+                      tool={tool}
+                      className={stateClass}
                       disabled={reveal !== null}
                       onClick={() => handleChoose(optId)}
-                    >
-                      <span className="mini-card-name">{tool.name}</span>
-                      <span className="mini-card-formal">{tool.formalEn}</span>
-                      <RuleLines tex={tool.example} className="mini-card-example" />
-                    </button>
+                    />
                   );
                 })}
               </div>

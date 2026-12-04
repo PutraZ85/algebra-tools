@@ -91,23 +91,13 @@ export const en = {
     title: "How to play",
     backButton: "Back",
     tryTutorialButton: "Try the tutorial",
-    panels: [
-      {
-        title: "Every step is a property",
-        body: "You get a calculation and a hand of property cards. Tap a card to use that property.",
-      },
-      {
-        title: "Fewest moves wins",
-        body: "Each card you play is 1 move. Match the Best number of moves for 3 stars.",
-      },
-      {
-        title: "Calculate is free",
-        body: "Plain arithmetic costs nothing, but only on friendly numbers. Use property cards to make the numbers friendly.",
-      },
-      {
-        title: "Watch for fakes",
-        body: "Some cards look real but are common mistakes. Playing one shows why it is wrong and costs 2 moves.",
-      },
-    ],
+    flowHeading: "How a chapter works",
+    examplesHeading: "Watch it work",
+    warmupHeading: "Try a warm-up",
+    scoringHeading: "Scoring",
+    stepBackButton: "Back",
+    stepNextButton: "Next",
+    stepCounter: (current: number, total: number) => `Step ${current} of ${total}`,
+    tryAgainButton: "Try again",
   },
 } as const;
