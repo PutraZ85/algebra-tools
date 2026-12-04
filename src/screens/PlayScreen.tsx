@@ -36,6 +36,16 @@ function getCardLabel(cardId: string): string {
   return entry ? entry.card.name : cardId;
 }
 
+function getCardWithFormalLabel(cardId: string): string {
+  if (cardId === "CALC") return en.play.calculateButton;
+  const entry = getCardEntry(cardId);
+  if (!entry) return cardId;
+  if (entry.kind === "tool") {
+    return `${entry.card.name} (${entry.card.formalEn})`;
+  }
+  return entry.card.name;
+}
+
 interface TrailEntry {
   from: string;
   card: string;
@@ -98,7 +108,7 @@ function applyEvents(
         highlightTick += 1;
         break;
       case "noEffect":
-        feedback = en.play.noEffect(getCardLabel(ev.card));
+        feedback = en.play.noEffect(getCardWithFormalLabel(ev.card));
         feedbackCue = getTool(ev.card)?.useWhen ?? "";
         break;
       case "noCalc":
@@ -249,7 +259,7 @@ export function PlayScreen({
               return (
                 <div key={`${entry.from}-${idx}`} className="step-trail-item">
                   {fromNode && <Tex tex={fromNode.tex} className="step-trail-expr" />}
-                  <span className="step-trail-card">{getCardLabel(entry.card)}</span>
+                  <span className="step-trail-card">{getCardWithFormalLabel(entry.card)}</span>
                 </div>
               );
             })}
@@ -297,7 +307,7 @@ export function PlayScreen({
             <div className="solved-route-label">{en.play.yourRouteLabel}</div>
             <ol className="solved-route-list">
               {state.trail.map((entry, idx) => (
-                <li key={`${entry.from}-${idx}`}>{getCardLabel(entry.card)}</li>
+                <li key={`${entry.from}-${idx}`}>{getCardWithFormalLabel(entry.card)}</li>
               ))}
             </ol>
           </div>
@@ -358,6 +368,7 @@ export function PlayScreen({
                   <span className="mini-card-name">{entry.card.name}</span>
                   {entry.kind === "tool" ? (
                     <>
+                      <span className="mini-card-formal">{entry.card.formalEn}</span>
                       <RuleLines tex={entry.card.example} className="mini-card-example" />
                       <span className="mini-card-lets">
                         <MathText text={entry.card.lets} />

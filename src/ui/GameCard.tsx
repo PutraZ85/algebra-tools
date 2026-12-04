@@ -40,6 +40,12 @@ export function GameCard(props: GameCardProps) {
         >
           {isFake && <span className="mistake-badge">{en.card.mistakeLabel}</span>}
           <span className="game-card-name">{props.card.name}</span>
+          {props.kind === "tool" && (
+            <span className="tool-front-formals">
+              <span className="tool-front-formal-en">{props.card.formalEn}</span>
+              <span className="tool-front-formal-bm">{props.card.formalBm}</span>
+            </span>
+          )}
           {isFake ? (
             <span className="mistake-rule-strike">
               <RuleLines tex={props.card.rule} className="game-card-rule game-card-rule--mistake" />
@@ -71,8 +77,6 @@ function ToolCardBack({ card }: { card: ToolCard }) {
       <span className={`game-card-stripe game-card-stripe--${card.group}`} />
       <span className="game-card-back-body">
         <span className="tool-back-header">
-          <span className="tool-formal-en">{card.formalEn}</span>
-          <span className="tool-formal-bm">{card.formalBm}</span>
           <span className="tool-lets">
             <MathText text={card.lets} />
           </span>
