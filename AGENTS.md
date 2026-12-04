@@ -20,4 +20,5 @@ A browser game where algebraic properties are playable "tool cards". A player ch
 8. No npm packages beyond react, react-dom, katex, vitest and their types without saying why in the plan.
 
 ## Report at the end
-Files changed, build result, test totals line, what you saw in the browser, anything unsure. One commit per task; ask before pushing.
+Files changed, build result, test totals line, what you saw in the browser, anything unsure. One commit per task.
+NEVER run git push yourself, even in Auto mode. Stop after committing and tell the user "Ready to push"; the user pushes after Claude has reviewed the commit.
