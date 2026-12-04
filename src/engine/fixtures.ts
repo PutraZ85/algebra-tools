@@ -54,3 +54,37 @@ export const FIX_2: Puzzle = {
     { from: "n6", to: "n7", card: "CALC" },
   ],
 };
+
+export const FIX_3: Puzzle = {
+  id: "FIX-3",
+  tier: 2,
+  kind: "simplify",
+  goal: "Simplify $2(x + 3) + 4(x + 3)$",
+  start: "n1",
+  targets: ["n6"],
+  par: 2,
+  hand: ["T03", "T04", "T01"],
+  nodes: [
+    { id: "n1", tex: "2(x + 3) + 4(x + 3)", js: "2*(x+3)+4*(x+3)" },
+    { id: "n2", tex: "2x + 6 + 4(x + 3)", js: "2*x+6+4*(x+3)" },
+    { id: "n3", tex: "2(x + 3) + 4x + 12", js: "2*(x+3)+4*x+12" },
+    { id: "n4", tex: "(2 + 4)(x + 3)", js: "(2+4)*(x+3)" },
+    { id: "n5", tex: "6(x + 3)", js: "6*(x+3)" },
+    { id: "n6", tex: "6x + 18", js: "6*x+18" },
+    { id: "n7", tex: "2x + 6 + 4x + 12", js: "2*x+6+4*x+12" },
+    { id: "n8", tex: "2x + 4x + 6 + 12", js: "2*x+4*x+6+12" },
+    { id: "n9", tex: "(2 + 4)x + 6 + 12", js: "(2+4)*x+6+12" },
+  ],
+  moves: [
+    { from: "n1", to: "n2", card: "T03" },
+    { from: "n1", to: "n3", card: "T03" },
+    { from: "n1", to: "n4", card: "T04" },
+    { from: "n4", to: "n5", card: "CALC" },
+    { from: "n5", to: "n6", card: "T03" },
+    { from: "n2", to: "n7", card: "T03" },
+    { from: "n3", to: "n7", card: "T03" },
+    { from: "n7", to: "n8", card: "T01" },
+    { from: "n8", to: "n9", card: "T04" },
+    { from: "n9", to: "n6", card: "CALC" },
+  ],
+};

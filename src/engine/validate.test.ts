@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { FIX_1, FIX_2 } from "./fixtures";
+import { FIX_1, FIX_2, FIX_3 } from "./fixtures";
 import { validateAll, validatePuzzle } from "./validate";
 
 describe("puzzle validator", () => {
-  it("validates FIX-1, FIX-2, and validateAll with zero errors", () => {
+  it("validates FIX-1, FIX-2, FIX-3, and validateAll with zero errors", () => {
     expect(validatePuzzle(FIX_1)).toEqual([]);
     expect(validatePuzzle(FIX_2)).toEqual([]);
-    expect(validateAll([FIX_1, FIX_2])).toEqual([]);
+    expect(validatePuzzle(FIX_3)).toEqual([]);
+    expect(validateAll([FIX_1, FIX_2, FIX_3])).toEqual([]);
   });
 
   it("rejects par set too low (2) on FIX-1", () => {
@@ -113,5 +114,12 @@ describe("puzzle validator", () => {
       errors = validatePuzzle(p);
     }).not.toThrow();
     expect(errors.some((e) => e.startsWith("FIX-1: node n2 js failed:"))).toBe(true);
+  });
+
+  it("rejects a trap node with no fake move leading to it", () => {
+    const p = structuredClone(FIX_1);
+    p.nodes.push({ id: "t2", tex: "3x - 8 + 2x", trap: true, js: "3*x-8+2*x" });
+    const errors = validatePuzzle(p);
+    expect(errors).toContain("FIX-1: trap node t2 has no fake move leading to it");
   });
 });

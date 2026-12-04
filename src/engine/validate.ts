@@ -113,6 +113,12 @@ export function validatePuzzle(p: Puzzle): string[] {
     }
   }
 
+  for (const node of p.nodes) {
+    if (node.trap && (trapSources.get(node.id)?.length ?? 0) === 0) {
+      addError(`trap node ${node.id} has no fake move leading to it`);
+    }
+  }
+
   // (d) Hand checks
   const handSet = new Set<string>();
   for (const cardId of p.hand) {
