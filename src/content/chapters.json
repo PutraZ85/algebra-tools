@@ -1,0 +1,47 @@
+{
+ "version": "0.1",
+ "question": "Which property could help here?",
+ "chapters": [
+  {"id":"C1","kind":"chapter","title":"Moving and grouping","intro":"Numbers can swap places, change partners, or cancel out. Spotting friendly pairs makes sums easy.","tools":["T01","T02","T07"],"puzzles":["P1-01"],
+   "warmups":[
+    {"id":"W1-1","tex":"46 + 19 + 54","answer":"T01","options":["T01","T02","T07"],"why":"$46$ and $54$ make $100$. Swap them so they sit side by side."},
+    {"id":"W1-2","tex":"(38 + 25) + 75","answer":"T02","options":["T02","T01","T07"],"why":"$25 + 75 = 100$. Regroup so that pair is worked out first."},
+    {"id":"W1-3","tex":"83 + 29 - 29","answer":"T07","options":["T07","T01","T02"],"why":"$+29$ and $-29$ cancel to zero."},
+    {"id":"W1-4","tex":"5 \\times 13 \\times 2","answer":"T01","options":["T01","T02","T07"],"why":"$5 \\times 2 = 10$. Swap $13$ and $2$ to bring the friendly pair together."},
+    {"id":"W1-5","tex":"x + 7 - 7","answer":"T07","options":["T07","T01","T02"],"why":"$+7$ and $-7$ cancel, leaving $x$."}]},
+  {"id":"C2","kind":"chapter","title":"Brackets and friendly numbers","intro":"Open a bracket, pull out a common factor, or rewrite an awkward number next to a friendly one.","tools":["T03","T04","T05"],"puzzles":["P1-02","P1-03","P2-01","P2-02"],
+   "warmups":[
+    {"id":"W2-1","tex":"4(x + 5)","answer":"T03","options":["T03","T04","T01","T07"],"why":"A number sits in front of a bracket: multiply it into the bracket."},
+    {"id":"W2-2","tex":"8x + 12","answer":"T04","options":["T04","T03","T05","T02"],"why":"$8x$ and $12$ share the factor $4$."},
+    {"id":"W2-3","tex":"6 \\times 99","answer":"T05","options":["T05","T04","T01","T07"],"why":"$99$ is next to the friendly $100$: rewrite it as $100 - 1$."},
+    {"id":"W2-4","tex":"23 \\times 7 + 23 \\times 3","answer":"T04","options":["T04","T03","T05","T01"],"why":"Both terms share the factor $23$, and $7 + 3 = 10$."},
+    {"id":"W2-5","tex":"5(2x - 3)","answer":"T03","options":["T03","T04","T07","T02"],"why":"A number sits in front of a bracket: multiply it into both terms."}]},
+  {"id":"M1","kind":"mixed","title":"Mixed round 1","from":["C1","C2"],"count":6},
+  {"id":"C3","kind":"chapter","title":"Balancing equations","intro":"An equation is a balance. Do the same to both sides, and undo a multiplication with its reciprocal.","tools":["T08","T09"],"puzzles":["P2-03"],
+   "warmups":[
+    {"id":"W3-1","tex":"x + 9 = 15","answer":"T09","options":["T09","T08","T03","T04"],"why":"It is an equation: subtract $9$ from both sides."},
+    {"id":"W3-2","tex":"\\frac{1}{4} \\times 4x","answer":"T08","options":["T08","T09","T04","T01"],"why":"$\\frac{1}{4}$ and $4$ are reciprocals: their product is $1$."},
+    {"id":"W3-3","tex":"x - 4 + 4","answer":"T07","options":["T07","T08","T09","T03"],"why":"$-4$ and $+4$ cancel to zero."},
+    {"id":"W3-4","tex":"2x - 5 = 9","answer":"T09","options":["T09","T08","T04","T05"],"why":"First undo the $-5$: add $5$ to both sides."}]},
+  {"id":"C4","kind":"chapter","title":"Powers","intro":"When the base is the same, the indices do the work: add, subtract or multiply them.","tools":["T11","T12","T13"],"puzzles":["P1-05","P2-05"],
+   "warmups":[
+    {"id":"W4-1","tex":"a^4 \\times a^6","answer":"T11","options":["T11","T12","T13","T04"],"why":"Same base multiplied: add the indices."},
+    {"id":"W4-2","tex":"\\frac{y^9}{y^4}","answer":"T12","options":["T12","T11","T13","T08"],"why":"Same base divided: subtract the indices."},
+    {"id":"W4-3","tex":"(x^3)^4","answer":"T13","options":["T13","T11","T12","T03"],"why":"A power raised to a power: multiply the indices."},
+    {"id":"W4-4","tex":"5^2 \\times 5^3","answer":"T11","options":["T11","T13","T12","T01"],"why":"Same base $5$ multiplied: add the indices."}]},
+  {"id":"M2","kind":"mixed","title":"Mixed round 2","from":["C1","C2","C3","C4"],"count":6},
+  {"id":"C5","kind":"chapter","title":"Squares","intro":"Two patterns appear everywhere: a squared bracket, and one square minus another.","tools":["T17","T18"],"puzzles":["P1-04","P2-06"],
+   "warmups":[
+    {"id":"W5-1","tex":"x^2 - 25","answer":"T18","options":["T18","T17","T04","T03"],"why":"A square minus a square: $x^2 - 5^2$."},
+    {"id":"W5-2","tex":"(x + 5)^2","answer":"T17","options":["T17","T18","T13","T04"],"why":"A squared bracket: expand it with the perfect square pattern."},
+    {"id":"W5-3","tex":"4x^2 - 9","answer":"T18","options":["T18","T17","T04","T12"],"why":"$4x^2 = (2x)^2$ and $9 = 3^2$, so it is a square minus a square."},
+    {"id":"W5-4","tex":"x^2 + 6x + 9","answer":"T17","options":["T17","T18","T04","T03"],"why":"It is $(x + 3)^2$ written out: $x^2 + 2(3)x + 3^2$."}]},
+  {"id":"C6","kind":"chapter","title":"Fractions","intro":"Match the denominators, add the tops, and cancel what top and bottom share.","tools":["T06","T19","T20"],"puzzles":["P1-06","P2-04"],
+   "warmups":[
+    {"id":"W6-1","tex":"\\frac{3}{8} + \\frac{1}{8}","answer":"T19","options":["T19","T06","T20","T04"],"why":"The denominators already match: add the numerators."},
+    {"id":"W6-2","tex":"\\frac{1}{2} + \\frac{1}{6}","answer":"T06","options":["T06","T19","T20","T08"],"why":"The denominators differ: rewrite $\\frac{1}{2}$ as $\\frac{3}{6}$ first."},
+    {"id":"W6-3","tex":"\\frac{5(x + 1)}{5}","answer":"T20","options":["T20","T19","T06","T03"],"why":"Top and bottom share the factor $5$."},
+    {"id":"W6-4","tex":"\\frac{6x}{8}","answer":"T20","options":["T20","T19","T06","T12"],"why":"Top and bottom share the factor $2$."}]},
+  {"id":"M3","kind":"mixed","title":"Mixed round 3","from":["C1","C2","C3","C4","C5","C6"],"count":6}
+ ]
+}
