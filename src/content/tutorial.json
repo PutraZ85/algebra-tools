@@ -1,5 +1,5 @@
 {
- "version": "0.5",
+ "version": "0.6",
  "tutorials": [
   {
    "id": "TUT-1",
@@ -50,22 +50,26 @@
      {
       "from": "n1",
       "to": "n2",
-      "card": "T05"
+      "card": "T05",
+      "say": "Write $98$ as $100 - 2$."
      },
      {
       "from": "n2",
       "to": "n3",
-      "card": "T03"
+      "card": "T03",
+      "say": "Multiply $7$ into both terms of the bracket."
      },
      {
       "from": "n3",
       "to": "n4",
-      "card": "CALC"
+      "card": "CALC",
+      "say": "$7 \\times 100 = 700$ and $7 \\times 2 = 14$."
      },
      {
       "from": "n4",
       "to": "n5",
-      "card": "CALC"
+      "card": "CALC",
+      "say": "$700 - 14 = 686$."
      }
     ]
    },
@@ -116,12 +120,14 @@
      {
       "from": "n1",
       "to": "n2",
-      "card": "T03"
+      "card": "T03",
+      "say": "Open both brackets."
      },
      {
       "from": "n2",
       "to": "n3",
-      "card": "CALC"
+      "card": "CALC",
+      "say": "Collect like terms: $2x + 3x = 5x$ and $2 + 15 = 17$."
      }
     ]
    },
@@ -185,22 +191,26 @@
      {
       "from": "n1",
       "to": "n2",
-      "card": "T09"
+      "card": "T09",
+      "say": "Subtract $3$ from both sides."
      },
      {
       "from": "n2",
       "to": "n3",
-      "card": "CALC"
+      "card": "CALC",
+      "say": "On the left $+3 - 3 = 0$; on the right $23 - 3 = 20$."
      },
      {
       "from": "n3",
       "to": "n4",
-      "card": "T09"
+      "card": "T09",
+      "say": "Divide both sides by $4$."
      },
      {
       "from": "n4",
       "to": "n5",
-      "card": "CALC"
+      "card": "CALC",
+      "say": "On the left $\\frac{4x}{4} = x$; on the right $\\frac{20}{4} = 5$."
      }
     ],
     "solutions": [
@@ -265,22 +275,26 @@
      {
       "from": "n1",
       "to": "n2",
-      "card": "T05"
+      "card": "T05",
+      "say": "Write $21$ as $20 + 1$."
      },
      {
       "from": "n2",
       "to": "n3",
-      "card": "T03"
+      "card": "T03",
+      "say": "Multiply $6$ into both terms of the bracket."
      },
      {
       "from": "n3",
       "to": "n4",
-      "card": "CALC"
+      "card": "CALC",
+      "say": "$6 \\times 20 = 120$ and $6 \\times 1 = 6$."
      },
      {
       "from": "n4",
       "to": "n5",
-      "card": "CALC"
+      "card": "CALC",
+      "say": "$120 + 6 = 126$."
      }
     ]
    },

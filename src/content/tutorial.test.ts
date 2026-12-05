@@ -52,4 +52,25 @@ describe("tutorial content", () => {
       expect(tut.puzzle.nodes.filter((n) => n.trap === true)).toEqual([]);
     }
   });
+
+  it("has a non-empty KaTeX-valid say field on every move", () => {
+    for (const tut of TUTORIALS) {
+      for (const [idx, move] of tut.puzzle.moves.entries()) {
+        const say = move.say ?? "";
+        expect(
+          say.trim().length,
+          `${tut.id}.moves[${idx}] (${move.from}->${move.to} ${move.card}) must have non-empty say`,
+        ).toBeGreaterThan(0);
+        const dollarCount = (say.match(/\$/g) ?? []).length;
+        expect(dollarCount % 2, `${tut.id}.moves[${idx}].say must have even "$"`).toBe(0);
+        const segments = say.split("$");
+        for (let i = 1; i < segments.length; i += 2) {
+          expect(
+            () => katex.renderToString(segments[i], { throwOnError: true, displayMode: false }),
+            `${tut.id}.moves[${idx}].say segment ${i} failed KaTeX render`,
+          ).not.toThrow();
+        }
+      }
+    }
+  });
 });

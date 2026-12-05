@@ -106,4 +106,11 @@ export const en = {
     tryAgainButton: "Try again",
     anotherQuestionButton: "Another question",
   },
+  balancing: {
+    openButton: "Balancing equations: two ways",
+    closeButton: "Close",
+    worksHeading: "Where moving across works",
+    breaksHeading: "Where it breaks",
+    seeMistakeButton: "See the mistake card",
+  },
 } as const;

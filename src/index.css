@@ -2221,3 +2221,239 @@ body {
 .play-screen {
   overflow-x: hidden;
 }
+
+/* Task 13a: Balancing equations overlay & How to Play link */
+.howto-balancing-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #93c5fd;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.howto-balancing-btn:hover {
+  background: #dbeafe;
+}
+
+.balancing-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #f6f7fb;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 14px 40px;
+}
+
+.balancing-container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.balancing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.balancing-heading {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.balancing-close-btn {
+  flex-shrink: 0;
+}
+
+.balancing-intro,
+.balancing-same,
+.balancing-closing {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #1f2937;
+  line-height: 1.55;
+}
+
+.balancing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.balancing-section-heading {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.balancing-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .balancing-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.balancing-column {
+  background: #ffffff;
+  border: 1px solid #d7dde8;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.balancing-column-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.balancing-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.balancing-step {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
+.balancing-step-tex {
+  font-size: 1rem;
+  color: #111827;
+}
+
+.balancing-step-note {
+  font-size: 0.84rem;
+  color: #4b5563;
+  text-align: center;
+}
+
+.balancing-works-list {
+  margin: 0;
+  padding: 16px 16px 16px 34px;
+  background: #ffffff;
+  border: 1px solid #d7dde8;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.94rem;
+  color: #1f2937;
+}
+
+.balancing-breaks-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .balancing-breaks-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.balancing-break-card {
+  background: #ffffff;
+  border: 1px solid #d7dde8;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.balancing-break-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.balancing-wrong-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.balancing-wrong-tex {
+  font-size: 0.96rem;
+  color: #7f1d1d;
+}
+
+.balancing-wrong-note {
+  font-size: 0.84rem;
+  color: #991b1b;
+  text-align: center;
+}
+
+.balancing-right-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.balancing-mistake-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #dc2626;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.balancing-mistake-btn:hover {
+  background: #fee2e2;
+}
+
+.balancing-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.balancing-footer-close {
+  max-width: 280px;
+}

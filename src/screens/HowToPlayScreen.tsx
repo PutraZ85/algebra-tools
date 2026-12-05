@@ -12,9 +12,14 @@ import { ToolMiniCard } from "../ui/ToolMiniCard";
 interface HowToPlayScreenProps {
   onBack: () => void;
   onStartTutorial: (index?: number) => void;
+  onOpenBalancing: () => void;
 }
 
-export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProps) {
+export function HowToPlayScreen({
+  onBack,
+  onStartTutorial,
+  onOpenBalancing,
+}: HowToPlayScreenProps) {
   const [exampleIdx, setExampleIdx] = useState(0);
   const [stepIdx, setStepIdx] = useState(0);
   const [warmupIdx, setWarmupIdx] = useState(0);
@@ -96,6 +101,14 @@ export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProp
             </button>
           ))}
         </div>
+
+        <button
+          type="button"
+          className="howto-balancing-btn"
+          onClick={onOpenBalancing}
+        >
+          {en.balancing.openButton}
+        </button>
       </section>
 
       <section className="howto-section">

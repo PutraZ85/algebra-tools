@@ -18,6 +18,7 @@ export interface Move {
   from: string;
   to: string;
   card: string;
+  say?: string;
 }
 
 export interface Puzzle {

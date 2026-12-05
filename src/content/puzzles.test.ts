@@ -1,3 +1,4 @@
+import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { validateAll } from "../engine/validate";
 import { PUZZLES } from "./puzzles";
@@ -55,6 +56,27 @@ describe("puzzles content", () => {
         puzzle.nodes.filter((n) => n.trap === true),
         `${puzzle.id} must not contain trap nodes`,
       ).toEqual([]);
+    }
+  });
+
+  it("has a non-empty KaTeX-valid say field on every move", () => {
+    for (const puzzle of PUZZLES) {
+      for (const [idx, move] of puzzle.moves.entries()) {
+        const say = move.say ?? "";
+        expect(
+          say.trim().length,
+          `${puzzle.id}.moves[${idx}] (${move.from}->${move.to} ${move.card}) must have non-empty say`,
+        ).toBeGreaterThan(0);
+        const dollarCount = (say.match(/\$/g) ?? []).length;
+        expect(dollarCount % 2, `${puzzle.id}.moves[${idx}].say must have even "$"`).toBe(0);
+        const segments = say.split("$");
+        for (let i = 1; i < segments.length; i += 2) {
+          expect(
+            () => katex.renderToString(segments[i], { throwOnError: true, displayMode: false }),
+            `${puzzle.id}.moves[${idx}].say segment ${i} failed KaTeX render`,
+          ).not.toThrow();
+        }
+      }
     }
   });
 });

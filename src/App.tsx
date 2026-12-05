@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import {
@@ -27,6 +27,7 @@ import { GalleryScreen } from "./screens/GalleryScreen";
 import { HowToPlayScreen } from "./screens/HowToPlayScreen";
 import { PlayScreen } from "./screens/PlayScreen";
 import { WarmupScreen } from "./screens/WarmupScreen";
+import { BalancingView } from "./ui/BalancingView";
 
 type Screen =
   | { kind: "title" }
@@ -49,6 +50,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>({ kind: "title" });
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   const [roundCounter, setRoundCounter] = useState(0);
+  const [showBalancing, setShowBalancing] = useState(false);
 
   const updateProgress = (updater: (prev: Progress) => Progress) => {
     setProgress((prev) => {
@@ -58,23 +60,22 @@ export function App() {
     });
   };
 
-  if (screen.kind === "gallery") {
-    return <GalleryScreen onBack={() => setScreen({ kind: "title" })} />;
-  }
+  let screenElement: ReactNode = null;
 
-  if (screen.kind === "howToPlay") {
-    return (
+  if (screen.kind === "gallery") {
+    screenElement = <GalleryScreen onBack={() => setScreen({ kind: "title" })} />;
+  } else if (screen.kind === "howToPlay") {
+    screenElement = (
       <HowToPlayScreen
         onBack={() => setScreen({ kind: "title" })}
         onStartTutorial={(index = 0) =>
           setScreen({ kind: "tutorial", index, returnTo: "howToPlay" })
         }
+        onOpenBalancing={() => setShowBalancing(true)}
       />
     );
-  }
-
-  if (screen.kind === "map") {
-    return (
+  } else if (screen.kind === "map") {
+    screenElement = (
       <ChapterMapScreen
         progress={progress}
         onBack={() => setScreen({ kind: "title" })}
@@ -95,75 +96,61 @@ export function App() {
         }
       />
     );
-  }
-
-  if (screen.kind === "chapter") {
+  } else if (screen.kind === "chapter") {
     const chapter = getChapter(screen.chapterId);
-    if (!chapter) {
-      setScreen({ kind: "map" });
-      return null;
+    if (chapter) {
+      screenElement = (
+        <ChapterScreen
+          chapter={chapter}
+          progress={progress}
+          onBack={() => setScreen({ kind: "map" })}
+          onStartWarmup={() => {
+            const nextKey = roundCounter + 1;
+            setRoundCounter(nextKey);
+            setScreen({ kind: "warmup", chapterId: chapter.id, runKey: nextKey });
+          }}
+          onSelectPuzzle={(puzzleId) =>
+            setScreen({ kind: "play", chapterId: chapter.id, puzzleId })
+          }
+        />
+      );
     }
-    return (
-      <ChapterScreen
-        chapter={chapter}
-        progress={progress}
-        onBack={() => setScreen({ kind: "map" })}
-        onStartWarmup={() => {
-          const nextKey = roundCounter + 1;
-          setRoundCounter(nextKey);
-          setScreen({ kind: "warmup", chapterId: chapter.id, runKey: nextKey });
-        }}
-        onSelectPuzzle={(puzzleId) =>
-          setScreen({ kind: "play", chapterId: chapter.id, puzzleId })
-        }
-      />
-    );
-  }
-
-  if (screen.kind === "warmup") {
+  } else if (screen.kind === "warmup") {
     const chapter = getChapter(screen.chapterId);
-    if (!chapter) {
-      setScreen({ kind: "map" });
-      return null;
+    if (chapter) {
+      screenElement = (
+        <WarmupScreen
+          key={`warmup-${chapter.id}-${screen.runKey}`}
+          title={chapter.title}
+          initialRound={() => createWarmupRound(chapter.warmups)}
+          backLabel={en.warmup.backToChapterButton}
+          onBack={() => setScreen({ kind: "chapter", chapterId: chapter.id })}
+          onComplete={() =>
+            updateProgress((prev) => markWarmupDone(prev, chapter.id))
+          }
+        />
+      );
     }
-    return (
-      <WarmupScreen
-        key={`warmup-${chapter.id}-${screen.runKey}`}
-        title={chapter.title}
-        initialRound={() => createWarmupRound(chapter.warmups)}
-        backLabel={en.warmup.backToChapterButton}
-        onBack={() => setScreen({ kind: "chapter", chapterId: chapter.id })}
-        onComplete={() =>
-          updateProgress((prev) => markWarmupDone(prev, chapter.id))
-        }
-      />
-    );
-  }
-
-  if (screen.kind === "mixed") {
+  } else if (screen.kind === "mixed") {
     const mixed = MIXED_BY_ID.get(screen.mixedId);
-    if (!mixed) {
-      setScreen({ kind: "map" });
-      return null;
+    if (mixed) {
+      screenElement = (
+        <WarmupScreen
+          key={`mixed-${mixed.id}-${screen.runKey}`}
+          title={mixed.title}
+          initialRound={() => createMixedRound(mixed, MAP_ENTRIES)}
+          backLabel={en.warmup.backToMapButton}
+          onBack={() => setScreen({ kind: "map" })}
+          onComplete={() =>
+            updateProgress((prev) => markMixedDone(prev, mixed.id))
+          }
+        />
+      );
     }
-    return (
-      <WarmupScreen
-        key={`mixed-${mixed.id}-${screen.runKey}`}
-        title={mixed.title}
-        initialRound={() => createMixedRound(mixed, MAP_ENTRIES)}
-        backLabel={en.warmup.backToMapButton}
-        onBack={() => setScreen({ kind: "map" })}
-        onComplete={() =>
-          updateProgress((prev) => markMixedDone(prev, mixed.id))
-        }
-      />
-    );
-  }
-
-  if (screen.kind === "tutorial") {
+  } else if (screen.kind === "tutorial") {
     const tut = TUTORIALS[screen.index] ?? TUTORIALS[0];
     const hasNext = screen.index < TUTORIALS.length - 1;
-    return (
+    screenElement = (
       <PlayScreen
         key={tut.id}
         puzzle={tut.puzzle}
@@ -187,9 +174,7 @@ export function App() {
         onStartPuzzles={() => setScreen({ kind: "map" })}
       />
     );
-  }
-
-  if (screen.kind === "play") {
+  } else if (screen.kind === "play") {
     const chapter = getChapter(screen.chapterId);
     const puzzle = PUZZLE_BY_ID.get(screen.puzzleId) ?? PUZZLES[0];
     const chapterPuzzles = chapter?.puzzles ?? [];
@@ -197,7 +182,7 @@ export function App() {
     const hasNext = idx >= 0 && idx < chapterPuzzles.length - 1;
     const nextPuzzleId = hasNext ? chapterPuzzles[idx + 1] : undefined;
 
-    return (
+    screenElement = (
       <PlayScreen
         key={`${screen.chapterId}-${puzzle.id}`}
         puzzle={puzzle}
@@ -221,52 +206,61 @@ export function App() {
         }
       />
     );
+  } else {
+    const sampleHtml = katex.renderToString(SAMPLE_TEX, {
+      throwOnError: true,
+      displayMode: false,
+    });
+
+    screenElement = (
+      <div className="title-screen-wrapper">
+        <main className="title-screen">
+          <header>
+            <h1 className="title-heading">{en.title}</h1>
+            <p className="title-subtitle">{en.subtitle}</p>
+          </header>
+
+          <section className="sample-card" aria-label={en.sampleLabel}>
+            <div dangerouslySetInnerHTML={{ __html: sampleHtml }} />
+          </section>
+
+          <div className="title-actions">
+            <button
+              type="button"
+              className="play-button"
+              onClick={() => setScreen({ kind: "map" })}
+            >
+              {en.playButton}
+            </button>
+            <button
+              type="button"
+              className="howto-button"
+              onClick={() => setScreen({ kind: "howToPlay" })}
+            >
+              {en.howToPlayButton}
+            </button>
+            <button
+              type="button"
+              className="gallery-button"
+              onClick={() => setScreen({ kind: "gallery" })}
+            >
+              {en.cardGalleryButton}
+            </button>
+          </div>
+
+          <footer className="credit-line">{en.credit}</footer>
+        </main>
+      </div>
+    );
   }
 
-  const sampleHtml = katex.renderToString(SAMPLE_TEX, {
-    throwOnError: true,
-    displayMode: false,
-  });
-
   return (
-    <div className="title-screen-wrapper">
-      <main className="title-screen">
-        <header>
-          <h1 className="title-heading">{en.title}</h1>
-          <p className="title-subtitle">{en.subtitle}</p>
-        </header>
-
-        <section className="sample-card" aria-label={en.sampleLabel}>
-          <div dangerouslySetInnerHTML={{ __html: sampleHtml }} />
-        </section>
-
-        <div className="title-actions">
-          <button
-            type="button"
-            className="play-button"
-            onClick={() => setScreen({ kind: "map" })}
-          >
-            {en.playButton}
-          </button>
-          <button
-            type="button"
-            className="howto-button"
-            onClick={() => setScreen({ kind: "howToPlay" })}
-          >
-            {en.howToPlayButton}
-          </button>
-          <button
-            type="button"
-            className="gallery-button"
-            onClick={() => setScreen({ kind: "gallery" })}
-          >
-            {en.cardGalleryButton}
-          </button>
-        </div>
-
-        <footer className="credit-line">{en.credit}</footer>
-      </main>
-    </div>
+    <>
+      {screenElement}
+      {showBalancing && (
+        <BalancingView onClose={() => setShowBalancing(false)} />
+      )}
+    </>
   );
 }
 
