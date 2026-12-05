@@ -63,7 +63,12 @@ export function App() {
   let screenElement: ReactNode = null;
 
   if (screen.kind === "gallery") {
-    screenElement = <GalleryScreen onBack={() => setScreen({ kind: "title" })} />;
+    screenElement = (
+      <GalleryScreen
+        onBack={() => setScreen({ kind: "title" })}
+        onOpenBalancing={() => setShowBalancing(true)}
+      />
+    );
   } else if (screen.kind === "howToPlay") {
     screenElement = (
       <HowToPlayScreen
@@ -112,6 +117,7 @@ export function App() {
           onSelectPuzzle={(puzzleId) =>
             setScreen({ kind: "play", chapterId: chapter.id, puzzleId })
           }
+          onOpenBalancing={() => setShowBalancing(true)}
         />
       );
     }
@@ -172,6 +178,7 @@ export function App() {
           }
         }}
         onStartPuzzles={() => setScreen({ kind: "map" })}
+        onOpenBalancing={() => setShowBalancing(true)}
       />
     );
   } else if (screen.kind === "play") {
@@ -204,6 +211,7 @@ export function App() {
         onSolved={(earnedStars: StarRating) =>
           updateProgress((prev) => recordStars(prev, puzzle.id, earnedStars))
         }
+        onOpenBalancing={() => setShowBalancing(true)}
       />
     );
   } else {

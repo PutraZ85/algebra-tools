@@ -7,9 +7,10 @@ type GalleryTab = "tools" | "fakes";
 
 interface GalleryScreenProps {
   onBack: () => void;
+  onOpenBalancing: () => void;
 }
 
-export function GalleryScreen({ onBack }: GalleryScreenProps) {
+export function GalleryScreen({ onBack, onOpenBalancing }: GalleryScreenProps) {
   const [activeTab, setActiveTab] = useState<GalleryTab>("tools");
 
   return (
@@ -47,7 +48,22 @@ export function GalleryScreen({ onBack }: GalleryScreenProps) {
 
       <section className="gallery-grid" aria-live="polite">
         {activeTab === "tools"
-          ? TOOLS.map((tool) => <GameCard key={tool.id} kind="tool" card={tool} />)
+          ? TOOLS.map((tool) =>
+              tool.id === "T09" ? (
+                <div key={tool.id} className="card-with-extra">
+                  <GameCard kind="tool" card={tool} />
+                  <button
+                    type="button"
+                    className="howto-balancing-btn"
+                    onClick={onOpenBalancing}
+                  >
+                    {en.balancing.openButton}
+                  </button>
+                </div>
+              ) : (
+                <GameCard key={tool.id} kind="tool" card={tool} />
+              ),
+            )
           : FAKES.map((fake) => <GameCard key={fake.id} kind="fake" card={fake} />)}
       </section>
     </main>

@@ -13,7 +13,7 @@ import {
 import type { Puzzle } from "../engine/types";
 import { en } from "../i18n/en";
 import { GameCard } from "../ui/GameCard";
-import { MathText, RuleLines, Tex, FitTexLine } from "../ui/MathText";
+import { FitTexLine, MathText, RuleLines, Tex } from "../ui/MathText";
 import { Modal } from "../ui/Modal";
 import { ToolMiniCard } from "../ui/ToolMiniCard";
 
@@ -49,7 +49,15 @@ function getCardWithFormalLabel(cardId: string): string {
 
 interface TrailEntry {
   from: string;
+  to: string;
   card: string;
+}
+
+function findMoveSay(puzzle: Puzzle, entry: TrailEntry): string {
+  const match = puzzle.moves.find(
+    (m) => m.from === entry.from && m.to === entry.to && m.card === entry.card,
+  );
+  return match?.say ?? "";
 }
 
 interface FakeModalData {
@@ -62,7 +70,6 @@ interface PlayReducerState {
   trail: TrailEntry[];
   feedback: string;
   feedbackCue: string;
-  highlightTick: number;
   fakeModal: FakeModalData | null;
   solvedStars: 1 | 2 | 3 | null;
 }
@@ -82,7 +89,6 @@ function initState(puzzle: Puzzle): PlayReducerState {
     trail: [],
     feedback: "",
     feedbackCue: "",
-    highlightTick: 0,
     fakeModal: null,
     solvedStars: null,
   };
@@ -96,17 +102,15 @@ function applyEvents(
   let trail = prev.trail;
   let feedback = prev.feedback;
   let feedbackCue = prev.feedbackCue;
-  let highlightTick = prev.highlightTick;
   let fakeModal = prev.fakeModal;
   let solvedStars = prev.solvedStars;
 
   for (const ev of events) {
     switch (ev.kind) {
       case "moved":
-        trail = [...trail, { from: ev.from, card: ev.card }];
+        trail = [...trail, { from: ev.from, to: ev.to, card: ev.card }];
         feedback = en.play.movedBy(getCardLabel(ev.card));
         feedbackCue = "";
-        highlightTick += 1;
         break;
       case "noEffect":
         feedback = en.play.noEffect(getCardWithFormalLabel(ev.card));
@@ -145,7 +149,6 @@ function applyEvents(
     trail,
     feedback,
     feedbackCue,
-    highlightTick,
     fakeModal,
     solvedStars,
   };
@@ -191,6 +194,7 @@ interface PlayScreenProps {
   onNextPuzzle: () => void;
   onStartPuzzles?: () => void;
   onSolved?: (stars: 1 | 2 | 3) => void;
+  onOpenBalancing?: () => void;
 }
 
 export function PlayScreen({
@@ -202,10 +206,13 @@ export function PlayScreen({
   onNextPuzzle,
   onStartPuzzles,
   onSolved,
+  onOpenBalancing,
 }: PlayScreenProps) {
   const reducer = useMemo(() => createReducer(puzzle), [puzzle]);
   const [state, dispatch] = useReducer(reducer, puzzle, initState);
   const [inspectCardId, setInspectCardId] = useState<string | null>(null);
+  const [activeStep, setActiveStep] = useState<TrailEntry | null>(null);
+  const [trailExpanded, setTrailExpanded] = useState(false);
   const reportedSolveRef = useRef(false);
 
   useEffect(() => {
@@ -232,8 +239,8 @@ export function PlayScreen({
   }, [puzzle.hand]);
 
   const currentNode = nodeById.get(state.engine.node);
-  const visibleTrail = state.trail.slice(-3);
-  const collapsedCount = Math.max(0, state.trail.length - 3);
+  const collapsedCount = trailExpanded ? 0 : Math.max(0, state.trail.length - 3);
+  const visibleTrail = trailExpanded ? state.trail : state.trail.slice(-3);
 
   const inspectEntry = inspectCardId ? getCardEntry(inspectCardId) : undefined;
   const activeFake = state.fakeModal ? FAKE_BY_ID.get(state.fakeModal.fakeId) : undefined;
@@ -244,6 +251,18 @@ export function PlayScreen({
   const starsDisplay = "★".repeat(starCount) + "☆".repeat(3 - starCount);
   const currentCoachText = coach?.[state.engine.node];
   const isTutorial = Boolean(coach);
+
+  const activeStepFrom = activeStep ? nodeById.get(activeStep.from) : undefined;
+  const activeStepTo = activeStep ? nodeById.get(activeStep.to) : undefined;
+  const activeStepTool =
+    activeStep && activeStep.card !== "CALC" ? getTool(activeStep.card) : undefined;
+  const activeStepSay = activeStep ? findMoveSay(puzzle, activeStep) : "";
+
+  const handleReset = () => {
+    setTrailExpanded(false);
+    setActiveStep(null);
+    dispatch({ type: "reset" });
+  };
 
   return (
     <main className="play-screen">
@@ -268,16 +287,34 @@ export function PlayScreen({
         {state.trail.length > 0 && (
           <div className="step-trail" aria-label={en.play.yourRouteLabel}>
             {collapsedCount > 0 && (
-              <div className="step-trail-collapsed">
+              <button
+                type="button"
+                className="step-earlier-btn"
+                onClick={() => setTrailExpanded(true)}
+              >
                 {en.play.earlierSteps(collapsedCount)}
-              </div>
+              </button>
             )}
             {visibleTrail.map((entry, idx) => {
               const fromNode = nodeById.get(entry.from);
+              const say = findMoveSay(puzzle, entry);
               return (
-                <div key={`${entry.from}-${idx}`} className="step-trail-item">
-                  {fromNode && <FitTexLine tex={fromNode.tex} className="step-trail-expr" />}
-                  <span className="step-trail-card">{getCardWithFormalLabel(entry.card)}</span>
+                <div key={`${entry.from}-${entry.to}-${idx}`} className="step-trail-block">
+                  {fromNode && (
+                    <div className="step-trail-expr-row">
+                      <FitTexLine tex={fromNode.tex} className="step-trail-expr" />
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    className="step-arrow-btn"
+                    onClick={() => setActiveStep(entry)}
+                  >
+                    <span className="step-arrow-text">
+                      ↓ <strong>{getCardLabel(entry.card)}:</strong>{" "}
+                      {say && <MathText text={say} />}
+                    </span>
+                  </button>
                 </div>
               );
             })}
@@ -321,9 +358,21 @@ export function PlayScreen({
           <div className="solved-route">
             <div className="solved-route-label">{en.play.yourRouteLabel}</div>
             <ol className="solved-route-list">
-              {state.trail.map((entry, idx) => (
-                <li key={`${entry.from}-${idx}`}>{getCardWithFormalLabel(entry.card)}</li>
-              ))}
+              {state.trail.map((entry, idx) => {
+                const say = findMoveSay(puzzle, entry);
+                return (
+                  <li key={`${entry.from}-${entry.to}-${idx}`} className="solved-route-item">
+                    <div className="solved-route-card">
+                      {getCardWithFormalLabel(entry.card)}
+                    </div>
+                    {say && (
+                      <div className="solved-route-say">
+                        <MathText text={say} />
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </div>
 
@@ -331,7 +380,7 @@ export function PlayScreen({
             <button
               type="button"
               className="solved-btn solved-btn--secondary"
-              onClick={() => dispatch({ type: "reset" })}
+              onClick={handleReset}
             >
               {en.play.retryButton}
             </button>
@@ -494,6 +543,62 @@ export function PlayScreen({
         </Modal>
       )}
 
+      {activeStep && (
+        <Modal title={en.play.stepModalTitle} onClose={() => setActiveStep(null)}>
+          <div className="step-modal-content">
+            <h2 className="modal-title">{en.play.stepModalTitle}</h2>
+
+            {activeStepFrom && (
+              <div className="step-modal-expr">
+                <FitTexLine tex={activeStepFrom.tex} className="step-modal-tex" />
+              </div>
+            )}
+
+            <div className="howto-step-action">
+              {activeStep.card === "CALC" ? (
+                <span className="action-btn action-btn--calc howto-calc-pill">
+                  {en.play.calculateButton}
+                </span>
+              ) : (
+                activeStepTool && (
+                  <ToolMiniCard tool={activeStepTool} className="howto-step-card" />
+                )
+              )}
+            </div>
+
+            {activeStepSay && (
+              <p className="step-modal-say">
+                <MathText text={activeStepSay} />
+              </p>
+            )}
+
+            {activeStepTo && (
+              <div className="step-modal-expr step-modal-expr--after">
+                <FitTexLine tex={activeStepTo.tex} className="step-modal-tex" />
+              </div>
+            )}
+
+            {activeStep.card === "T09" && onOpenBalancing && (
+              <button
+                type="button"
+                className="howto-balancing-btn"
+                onClick={onOpenBalancing}
+              >
+                {en.balancing.openButton}
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={() => setActiveStep(null)}
+            >
+              {en.play.closeButton}
+            </button>
+          </div>
+        </Modal>
+      )}
+
       {activeFake && (
         <Modal
           title={activeFake.name}
@@ -553,6 +658,17 @@ export function PlayScreen({
             ) : (
               <GameCard kind="fake" card={inspectEntry.card} />
             )}
+            {inspectEntry.kind === "tool" &&
+              inspectEntry.card.id === "T09" &&
+              onOpenBalancing && (
+                <button
+                  type="button"
+                  className="howto-balancing-btn"
+                  onClick={onOpenBalancing}
+                >
+                  {en.balancing.openButton}
+                </button>
+              )}
             <button
               type="button"
               className="modal-close-btn"

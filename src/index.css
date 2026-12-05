@@ -2244,7 +2244,7 @@ body {
 .balancing-overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 60;
   background: #f6f7fb;
   overflow-y: auto;
   overflow-x: hidden;
@@ -2456,4 +2456,138 @@ body {
 
 .balancing-footer-close {
   max-width: 280px;
+}
+
+/* Task 13b: Redesigned step trail, step modal, two-line route & T09 balancing link */
+.step-earlier-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #4b5563;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.step-earlier-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.step-trail-block {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.step-trail-expr-row {
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #e5e7eb;
+  opacity: 0.78;
+  text-align: center;
+  overflow: hidden;
+}
+
+.step-trail-expr-row .step-trail-expr {
+  text-align: center;
+}
+
+.step-arrow-btn {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.step-arrow-btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.step-arrow-text {
+  display: block;
+}
+
+.step-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-modal-expr {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+  overflow: hidden;
+}
+
+.step-modal-expr--after {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.step-modal-tex {
+  font-size: 1.15rem;
+  color: #111827;
+}
+
+.step-modal-say {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #1f2937;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.solved-route-item {
+  margin-bottom: 8px;
+}
+
+.solved-route-item:last-child {
+  margin-bottom: 0;
+}
+
+.solved-route-card {
+  font-weight: 600;
+  color: #111827;
+}
+
+.solved-route-say {
+  font-size: 0.82rem;
+  color: #4b5563;
+  line-height: 1.35;
+}
+
+.card-with-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }

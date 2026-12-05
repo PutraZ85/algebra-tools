@@ -15,6 +15,7 @@ interface ChapterScreenProps {
   onBack: () => void;
   onStartWarmup: () => void;
   onSelectPuzzle: (puzzleId: string) => void;
+  onOpenBalancing: () => void;
 }
 
 export function ChapterScreen({
@@ -23,6 +24,7 @@ export function ChapterScreen({
   onBack,
   onStartWarmup,
   onSelectPuzzle,
+  onOpenBalancing,
 }: ChapterScreenProps) {
   const tools: ToolCard[] = chapter.tools.map((id) => {
     const tool = getTool(id);
@@ -54,9 +56,22 @@ export function ChapterScreen({
       <section className="chapter-step">
         <h2 className="chapter-step-heading">{en.chapter.stepMeet}</h2>
         <div className="chapter-cards-grid">
-          {tools.map((tool) => (
-            <GameCard key={tool.id} kind="tool" card={tool} />
-          ))}
+          {tools.map((tool) =>
+            tool.id === "T09" ? (
+              <div key={tool.id} className="card-with-extra">
+                <GameCard kind="tool" card={tool} />
+                <button
+                  type="button"
+                  className="howto-balancing-btn"
+                  onClick={onOpenBalancing}
+                >
+                  {en.balancing.openButton}
+                </button>
+              </div>
+            ) : (
+              <GameCard key={tool.id} kind="tool" card={tool} />
+            ),
+          )}
         </div>
       </section>
 

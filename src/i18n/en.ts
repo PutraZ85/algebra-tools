@@ -67,6 +67,7 @@ export const en = {
     calculateButton: "Tidy up",
     undoButton: "Undo",
     earlierSteps: (count: number) => `+${count} earlier`,
+    stepModalTitle: "How did we get here?",
     cardInfoLabel: (name: string) => `Inspect ${name}`,
     cardInfoShort: "i",
     closeButton: "Close",
