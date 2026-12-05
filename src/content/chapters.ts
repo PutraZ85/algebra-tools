@@ -22,8 +22,8 @@ export interface MixedEntry {
   id: string;
   kind: "mixed";
   title: string;
-  from: string[];
-  count: number;
+  intro: string;
+  puzzles: string[];
 }
 
 export type MapEntry = ChapterEntry | MixedEntry;
@@ -47,6 +47,17 @@ const chapterById = new Map<string, ChapterEntry>(
   ]),
 );
 
+const mixedById = new Map<string, MixedEntry>(
+  MAP_ENTRIES.filter((entry): entry is MixedEntry => entry.kind === "mixed").map((m) => [
+    m.id,
+    m,
+  ]),
+);
+
 export function getChapter(id: string): ChapterEntry | undefined {
   return chapterById.get(id);
+}
+
+export function getMixed(id: string): MixedEntry | undefined {
+  return mixedById.get(id);
 }

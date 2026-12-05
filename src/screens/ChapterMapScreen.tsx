@@ -1,7 +1,7 @@
 import { MAP_ENTRIES, type MapEntry } from "../content/chapters";
 import {
-  chapterEarnedStars,
-  chapterMaxStars,
+  entryEarnedStars,
+  entryMaxStars,
   isEntryComplete,
   isEntryUnlocked,
   type Progress,
@@ -68,14 +68,12 @@ export function ChapterMapScreen({
             >
               <span className="map-entry-main">
                 <span className="map-entry-title">{entry.title}</span>
-                {entry.kind === "chapter" && (
-                  <span className="map-entry-stars">
-                    {en.map.starsOf(
-                      chapterEarnedStars(entry, progress),
-                      chapterMaxStars(entry),
-                    )}
-                  </span>
-                )}
+                <span className="map-entry-stars">
+                  {en.map.starsOf(
+                    entryEarnedStars(entry, progress),
+                    entryMaxStars(entry),
+                  )}
+                </span>
               </span>
               <span className={`map-status ${statusClass}`}>{statusLabel}</span>
             </button>

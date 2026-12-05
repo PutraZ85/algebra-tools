@@ -190,6 +190,7 @@ interface PlayScreenProps {
   hasNext: boolean;
   coach?: Record<string, string>;
   tutorialHeader?: string;
+  backToGroupLabel?: string;
   onBackToList: () => void;
   onNextPuzzle: () => void;
   onStartPuzzles?: () => void;
@@ -202,6 +203,7 @@ export function PlayScreen({
   hasNext,
   coach,
   tutorialHeader,
+  backToGroupLabel = en.play.backToChapterButton,
   onBackToList,
   onNextPuzzle,
   onStartPuzzles,
@@ -434,7 +436,7 @@ export function PlayScreen({
                   className="solved-btn solved-btn--secondary"
                   onClick={onBackToList}
                 >
-                  {en.play.backToChapterButton}
+                  {backToGroupLabel}
                 </button>
               </>
             ) : (
@@ -443,7 +445,7 @@ export function PlayScreen({
                 className="solved-btn solved-btn--primary"
                 onClick={onBackToList}
               >
-                {en.play.backToChapterButton}
+                {backToGroupLabel}
               </button>
             )}
           </div>

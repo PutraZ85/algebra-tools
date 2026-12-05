@@ -6,7 +6,6 @@ export type StarRating = 1 | 2 | 3;
 
 export interface Progress {
   warmupsDone: string[];
-  mixedDone: string[];
   bestStars: Record<string, StarRating>;
   unlockAll: boolean;
 }
@@ -19,7 +18,6 @@ export interface StorageLike {
 export function emptyProgress(): Progress {
   return {
     warmupsDone: [],
-    mixedDone: [],
     bestStars: {},
     unlockAll: false,
   };
@@ -78,7 +76,6 @@ export function loadProgress(storage?: StorageLike | null): Progress {
     const obj = parsed as Record<string, unknown>;
     return {
       warmupsDone: sanitizeStringList(obj.warmupsDone),
-      mixedDone: sanitizeStringList(obj.mixedDone),
       bestStars: sanitizeStars(obj.bestStars),
       unlockAll: obj.unlockAll === true,
     };
@@ -107,13 +104,13 @@ export function isPuzzlesUnlocked(chapter: ChapterEntry, progress: Progress): bo
 }
 
 export function isEntryComplete(entry: MapEntry, progress: Progress): boolean {
-  if (entry.kind === "mixed") {
-    return progress.mixedDone.includes(entry.id);
-  }
-  return (
-    isWarmupDone(entry.id, progress) &&
-    entry.puzzles.every((puzzleId) => progress.bestStars[puzzleId] !== undefined)
+  const allPuzzlesDone = entry.puzzles.every(
+    (puzzleId) => progress.bestStars[puzzleId] !== undefined,
   );
+  if (entry.kind === "mixed") {
+    return allPuzzlesDone;
+  }
+  return isWarmupDone(entry.id, progress) && allPuzzlesDone;
 }
 
 export function isEntryUnlocked(
@@ -126,12 +123,12 @@ export function isEntryUnlocked(
   return isEntryComplete(entries[index - 1], progress);
 }
 
-export function chapterEarnedStars(chapter: ChapterEntry, progress: Progress): number {
-  return chapter.puzzles.reduce((sum, id) => sum + (progress.bestStars[id] ?? 0), 0);
+export function entryEarnedStars(entry: MapEntry, progress: Progress): number {
+  return entry.puzzles.reduce((sum, id) => sum + (progress.bestStars[id] ?? 0), 0);
 }
 
-export function chapterMaxStars(chapter: ChapterEntry): number {
-  return chapter.puzzles.length * 3;
+export function entryMaxStars(entry: MapEntry): number {
+  return entry.puzzles.length * 3;
 }
 
 export function markWarmupDone(progress: Progress, chapterId: string): Progress {
@@ -139,31 +136,12 @@ export function markWarmupDone(progress: Progress, chapterId: string): Progress 
     return {
       ...progress,
       warmupsDone: [...progress.warmupsDone],
-      mixedDone: [...progress.mixedDone],
       bestStars: { ...progress.bestStars },
     };
   }
   return {
     ...progress,
     warmupsDone: [...progress.warmupsDone, chapterId],
-    mixedDone: [...progress.mixedDone],
-    bestStars: { ...progress.bestStars },
-  };
-}
-
-export function markMixedDone(progress: Progress, mixedId: string): Progress {
-  if (progress.mixedDone.includes(mixedId)) {
-    return {
-      ...progress,
-      warmupsDone: [...progress.warmupsDone],
-      mixedDone: [...progress.mixedDone],
-      bestStars: { ...progress.bestStars },
-    };
-  }
-  return {
-    ...progress,
-    warmupsDone: [...progress.warmupsDone],
-    mixedDone: [...progress.mixedDone, mixedId],
     bestStars: { ...progress.bestStars },
   };
 }
@@ -178,7 +156,6 @@ export function recordStars(
   return {
     ...progress,
     warmupsDone: [...progress.warmupsDone],
-    mixedDone: [...progress.mixedDone],
     bestStars: { ...progress.bestStars, [puzzleId]: best },
   };
 }
@@ -187,7 +164,6 @@ export function setUnlockAll(progress: Progress, unlockAll: boolean): Progress {
   return {
     ...progress,
     warmupsDone: [...progress.warmupsDone],
-    mixedDone: [...progress.mixedDone],
     bestStars: { ...progress.bestStars },
     unlockAll,
   };

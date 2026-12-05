@@ -1,4 +1,4 @@
-import type { ChapterEntry, MapEntry, MixedEntry, WarmupItem } from "../content/chapters";
+import type { WarmupItem } from "../content/chapters";
 
 export interface WarmupRoundItem {
   item: WarmupItem;
@@ -43,22 +43,6 @@ export function createWarmupRound(
     firstTryCorrect: 0,
     done: queue.length === 0,
   };
-}
-
-export function createMixedRound(
-  mixed: MixedEntry,
-  entries: readonly MapEntry[],
-  rng: () => number = Math.random,
-): WarmupRoundState {
-  const fromSet = new Set(mixed.from);
-  const pool: WarmupItem[] = [];
-  for (const entry of entries) {
-    if (entry.kind === "chapter" && fromSet.has(entry.id)) {
-      pool.push(...(entry as ChapterEntry).warmups);
-    }
-  }
-  const picked = shuffle(pool, rng).slice(0, mixed.count);
-  return createWarmupRound(picked, rng);
 }
 
 export function answerWarmup(

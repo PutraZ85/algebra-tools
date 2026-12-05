@@ -40,35 +40,17 @@ describe("chapters content", () => {
     }
   });
 
-  it("validates tools, puzzles, warm-up options, progressive unlocking, and mixed sources", () => {
+  it("validates tools, puzzles, warm-up options, progressive unlocking, and mixed entries", () => {
     const introducedTools = new Set<string>();
-    const seenChapters = new Set<string>();
     const puzzleCounts = new Map<string, number>();
 
     for (const entry of MAP_ENTRIES) {
+      expect(entry.intro.trim().length, `${entry.id} intro must be non-empty`).toBeGreaterThan(0);
+
       if (entry.kind === "chapter") {
         for (const toolId of entry.tools) {
           expect(TOOL_IDS.has(toolId), `${entry.id} references unknown tool ${toolId}`).toBe(true);
           introducedTools.add(toolId);
-        }
-
-        for (const puzzleId of entry.puzzles) {
-          const puzzle = PUZZLE_BY_ID.get(puzzleId);
-          expect(puzzle, `${entry.id} references unknown puzzle ${puzzleId}`).toBeDefined();
-          puzzleCounts.set(puzzleId, (puzzleCounts.get(puzzleId) ?? 0) + 1);
-
-          if (puzzle) {
-            for (const handCard of puzzle.hand) {
-              expect(
-                TOOL_IDS.has(handCard),
-                `${entry.id}/${puzzleId} hand card ${handCard} must be a valid tool`,
-              ).toBe(true);
-              expect(
-                introducedTools.has(handCard),
-                `${entry.id}/${puzzleId} hand card ${handCard} not yet introduced`,
-              ).toBe(true);
-            }
-          }
         }
 
         for (const item of entry.warmups) {
@@ -85,15 +67,26 @@ describe("chapters content", () => {
             ).toBe(true);
           }
         }
-
-        seenChapters.add(entry.id);
       } else {
-        expect(entry.count, `${entry.id} count must be >= 1`).toBeGreaterThanOrEqual(1);
-        for (const fromId of entry.from) {
-          expect(
-            seenChapters.has(fromId),
-            `${entry.id} "from" chapter ${fromId} must appear earlier`,
-          ).toBe(true);
+        expect(entry.puzzles, `${entry.id} must have 4 puzzles`).toHaveLength(4);
+      }
+
+      for (const puzzleId of entry.puzzles) {
+        const puzzle = PUZZLE_BY_ID.get(puzzleId);
+        expect(puzzle, `${entry.id} references unknown puzzle ${puzzleId}`).toBeDefined();
+        puzzleCounts.set(puzzleId, (puzzleCounts.get(puzzleId) ?? 0) + 1);
+
+        if (puzzle) {
+          for (const handCard of puzzle.hand) {
+            expect(
+              TOOL_IDS.has(handCard),
+              `${entry.id}/${puzzleId} hand card ${handCard} must be a valid tool`,
+            ).toBe(true);
+            expect(
+              introducedTools.has(handCard),
+              `${entry.id}/${puzzleId} hand card ${handCard} not yet introduced`,
+            ).toBe(true);
+          }
         }
       }
     }
@@ -101,13 +94,14 @@ describe("chapters content", () => {
     for (const puzzle of PUZZLES) {
       expect(
         puzzleCounts.get(puzzle.id) ?? 0,
-        `puzzle ${puzzle.id} must appear in exactly one chapter`,
+        `puzzle ${puzzle.id} must appear in exactly one chapter or mixed entry`,
       ).toBe(1);
     }
   });
 
   it("renders every warm-up tex and every why $...$ segment with KaTeX", () => {
     for (const entry of MAP_ENTRIES) {
+      assertValidMixedField(`${entry.id}.intro`, entry.intro);
       if (entry.kind !== "chapter") continue;
       for (const item of entry.warmups) {
         expect(

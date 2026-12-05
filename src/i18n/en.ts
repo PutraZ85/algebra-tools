@@ -59,7 +59,6 @@ export const en = {
     firstTrySummary: (correct: number, total: number) =>
       `${correct} of ${total} right first time`,
     backToChapterButton: "Back to chapter",
-    backToMapButton: "Back to chapters",
   },
   play: {
     backButton: "Back",
@@ -88,6 +87,7 @@ export const en = {
     nextTutorialButton: "Next tutorial",
     startChapter1Button: "Start Chapter 1",
     backToChapterButton: "Back to chapter",
+    backToRoundButton: "Back to round",
     tutorialHeader: (current: number, total: number, title: string) =>
       `Tutorial ${current} of ${total}: ${title}`,
     coachLabel: "Coach",

@@ -1,5 +1,5 @@
 {
- "version": "0.7",
+ "version": "0.8",
  "puzzles": [
   {
    "id": "P1-01",
@@ -1561,6 +1561,1125 @@
    ],
    "solutions": [
     12
+   ]
+  },
+  {
+   "id": "M1-01",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $4 \\times 37 \\times 25$",
+   "start": "n1",
+   "targets": [
+    "n4"
+   ],
+   "par": 1,
+   "hand": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "4 \\times 37 \\times 25",
+     "js": "4*37*25"
+    },
+    {
+     "id": "n2",
+     "tex": "4 \\times 25 \\times 37",
+     "js": "4*25*37"
+    },
+    {
+     "id": "n3",
+     "tex": "100 \\times 37",
+     "js": "100*37"
+    },
+    {
+     "id": "n4",
+     "tex": "3700",
+     "js": "3700"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T01",
+     "say": "Swap $37$ and $25$ so $4$ and $25$ sit together."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "$4 \\times 25 = 100$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC",
+     "say": "$100 \\times 37 = 3700$."
+    }
+   ]
+  },
+  {
+   "id": "M1-02",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $12 \\times 99$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T01",
+    "T03",
+    "T04",
+    "T05",
+    "T07"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "12 \\times 99",
+     "js": "12*99"
+    },
+    {
+     "id": "n2",
+     "tex": "12 \\times (100 - 1)",
+     "js": "12*(100-1)"
+    },
+    {
+     "id": "n3",
+     "tex": "12 \\times 100 - 12 \\times 1",
+     "js": "12*100-12*1"
+    },
+    {
+     "id": "n4",
+     "tex": "1200 - 12",
+     "js": "1200-12"
+    },
+    {
+     "id": "n5",
+     "tex": "1188",
+     "js": "1188"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T05",
+     "say": "Write $99$ as $100 - 1$."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T03",
+     "say": "Multiply $12$ into both terms of the bracket."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC",
+     "say": "$12 \\times 100 = 1200$ and $12 \\times 1 = 12$."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC",
+     "say": "$1200 - 12 = 1188$."
+    }
+   ]
+  },
+  {
+   "id": "M1-03",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $38 \\times 7 + 62 \\times 7$",
+   "start": "n1",
+   "targets": [
+    "n4"
+   ],
+   "par": 1,
+   "hand": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "38 \\times 7 + 62 \\times 7",
+     "js": "38*7+62*7"
+    },
+    {
+     "id": "n2",
+     "tex": "(38 + 62) \\times 7",
+     "js": "(38+62)*7"
+    },
+    {
+     "id": "n3",
+     "tex": "100 \\times 7",
+     "js": "100*7"
+    },
+    {
+     "id": "n4",
+     "tex": "700",
+     "js": "700"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T04",
+     "say": "Both terms share the factor $7$: take it out."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "$38 + 62 = 100$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC",
+     "say": "$100 \\times 7 = 700$."
+    }
+   ]
+  },
+  {
+   "id": "M1-04",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Expand and simplify $6(x + 4) - 2(x + 3)$",
+   "start": "n1",
+   "targets": [
+    "n3"
+   ],
+   "par": 1,
+   "hand": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T07"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "6(x + 4) - 2(x + 3)",
+     "js": "6*(x+4)-2*(x+3)"
+    },
+    {
+     "id": "n2",
+     "tex": "6x + 24 - 2x - 6",
+     "js": "6*x+24-2*x-6"
+    },
+    {
+     "id": "n3",
+     "tex": "4x + 18",
+     "js": "4*x+18"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T03",
+     "say": "Open both brackets. The $-2$ multiplies both $x$ and $3$."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "Collect like terms: $6x - 2x = 4x$ and $24 - 6 = 18$."
+    }
+   ]
+  },
+  {
+   "id": "M2-01",
+   "tier": 2,
+   "kind": "solve",
+   "goal": "Solve $3x + 8 = 29$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T04",
+    "T07",
+    "T09",
+    "T11"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "3x + 8 = 29",
+     "lhs": "3*x+8",
+     "rhs": "29"
+    },
+    {
+     "id": "n2",
+     "tex": "3x + 8 \\textcolor{#2563eb}{- 8} = 29 \\textcolor{#2563eb}{- 8}",
+     "lhs": "3*x+8-8",
+     "rhs": "29-8"
+    },
+    {
+     "id": "n3",
+     "tex": "3x = 21",
+     "lhs": "3*x",
+     "rhs": "21"
+    },
+    {
+     "id": "n4",
+     "tex": "\\frac{3x}{\\textcolor{#2563eb}{3}} = \\frac{21}{\\textcolor{#2563eb}{3}}",
+     "lhs": "3*x/3",
+     "rhs": "21/3"
+    },
+    {
+     "id": "n5",
+     "tex": "x = 7",
+     "lhs": "x",
+     "rhs": "7"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T09",
+     "say": "Subtract $8$ from both sides."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "On the left $+8 - 8 = 0$; on the right $29 - 8 = 21$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T09",
+     "say": "Divide both sides by $3$."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC",
+     "say": "On the left $\\frac{3x}{3} = x$; on the right $\\frac{21}{3} = 7$."
+    }
+   ],
+   "solutions": [
+    7
+   ]
+  },
+  {
+   "id": "M2-02",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Simplify $\\frac{y^7 \\times y^2}{y^4}$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T04",
+    "T09",
+    "T11",
+    "T12",
+    "T13"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{y^7 \\times y^2}{y^4}",
+     "js": "y**7*y**2/y**4"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{y^{7+2}}{y^4}",
+     "js": "y**(7+2)/y**4"
+    },
+    {
+     "id": "n3",
+     "tex": "\\frac{y^9}{y^4}",
+     "js": "y**9/y**4"
+    },
+    {
+     "id": "n4",
+     "tex": "y^{9-4}",
+     "js": "y**(9-4)"
+    },
+    {
+     "id": "n5",
+     "tex": "y^5",
+     "js": "y**5"
+    },
+    {
+     "id": "n6",
+     "tex": "y^{7-4} \\times y^2",
+     "js": "y**(7-4)*y**2"
+    },
+    {
+     "id": "n7",
+     "tex": "y^3 \\times y^2",
+     "js": "y**3*y**2"
+    },
+    {
+     "id": "n8",
+     "tex": "y^{3+2}",
+     "js": "y**(3+2)"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T11",
+     "say": "Same base multiplied on top: add the indices."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "$7 + 2 = 9$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T12",
+     "say": "Same base divided: subtract the indices."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC",
+     "say": "$9 - 4 = 5$."
+    },
+    {
+     "from": "n1",
+     "to": "n6",
+     "card": "T12",
+     "say": "Divide $y^7$ by $y^4$ first: subtract the indices."
+    },
+    {
+     "from": "n6",
+     "to": "n7",
+     "card": "CALC",
+     "say": "$7 - 4 = 3$."
+    },
+    {
+     "from": "n7",
+     "to": "n8",
+     "card": "T11",
+     "say": "Same base multiplied: add the indices."
+    },
+    {
+     "from": "n8",
+     "to": "n5",
+     "card": "CALC",
+     "say": "$3 + 2 = 5$."
+    }
+   ]
+  },
+  {
+   "id": "M2-03",
+   "tier": 2,
+   "kind": "solve",
+   "goal": "Solve $\\frac{3}{4}x = 9$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T04",
+    "T08",
+    "T09",
+    "T13"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{3}{4}x = 9",
+     "lhs": "(3/4)*x",
+     "rhs": "9"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{3}{4}x \\textcolor{#2563eb}{\\div \\frac{3}{4}} = 9 \\textcolor{#2563eb}{\\div \\frac{3}{4}}",
+     "lhs": "(3/4)*x/(3/4)",
+     "rhs": "9/(3/4)"
+    },
+    {
+     "id": "n3",
+     "tex": "x = 9 \\div \\frac{3}{4}",
+     "lhs": "x",
+     "rhs": "9/(3/4)"
+    },
+    {
+     "id": "n4",
+     "tex": "x = 9 \\times \\frac{4}{3}",
+     "lhs": "x",
+     "rhs": "9*(4/3)"
+    },
+    {
+     "id": "n5",
+     "tex": "x = 12",
+     "lhs": "x",
+     "rhs": "12"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T09",
+     "say": "Divide both sides by $\\frac{3}{4}$."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "On the left $\\frac{3}{4}x \\div \\frac{3}{4} = x$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T08",
+     "say": "Dividing by $\\frac{3}{4}$ is multiplying by its reciprocal $\\frac{4}{3}$."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC",
+     "say": "$9 \\times \\frac{4}{3} = 12$."
+    }
+   ],
+   "solutions": [
+    12
+   ]
+  },
+  {
+   "id": "M2-04",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $(5^2)^3 \\div 5^4$",
+   "start": "n1",
+   "targets": [
+    "n6"
+   ],
+   "par": 2,
+   "hand": [
+    "T01",
+    "T05",
+    "T11",
+    "T12",
+    "T13"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "(5^2)^3 \\div 5^4",
+     "js": "(5**2)**3/5**4"
+    },
+    {
+     "id": "n2",
+     "tex": "5^{2 \\times 3} \\div 5^4",
+     "js": "5**(2*3)/5**4"
+    },
+    {
+     "id": "n3",
+     "tex": "5^6 \\div 5^4",
+     "js": "5**6/5**4"
+    },
+    {
+     "id": "n4",
+     "tex": "5^{6-4}",
+     "js": "5**(6-4)"
+    },
+    {
+     "id": "n5",
+     "tex": "5^2",
+     "js": "5**2"
+    },
+    {
+     "id": "n6",
+     "tex": "25",
+     "js": "25"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T13",
+     "say": "Power of a power: multiply the indices."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "$2 \\times 3 = 6$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T12",
+     "say": "Same base divided: subtract the indices."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC",
+     "say": "$6 - 4 = 2$."
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "card": "CALC",
+     "say": "$5^2 = 25$."
+    }
+   ]
+  },
+  {
+   "id": "M3-01",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $101 \\times 99$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T04",
+    "T05",
+    "T17",
+    "T18"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "101 \\times 99",
+     "js": "101*99"
+    },
+    {
+     "id": "n2",
+     "tex": "(100 + 1)(100 - 1)",
+     "js": "(100+1)*(100-1)"
+    },
+    {
+     "id": "n3",
+     "tex": "100^2 - 1^2",
+     "js": "100**2-1**2"
+    },
+    {
+     "id": "n4",
+     "tex": "10\\,000 - 1",
+     "js": "10000-1"
+    },
+    {
+     "id": "n5",
+     "tex": "9999",
+     "js": "9999"
+    },
+    {
+     "id": "n6",
+     "tex": "100(100 - 1) + 1(100 - 1)",
+     "js": "100*(100-1)+1*(100-1)"
+    },
+    {
+     "id": "n7",
+     "tex": "100 \\times 100 - 100 + 100 - 1",
+     "js": "100*100-100+100-1"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T05",
+     "say": "Write $101$ as $100 + 1$ and $99$ as $100 - 1$."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T18",
+     "say": "$(a + b)(a - b) = a^2 - b^2$ with $a = 100$, $b = 1$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC",
+     "say": "$100^2 = 10\\,000$ and $1^2 = 1$."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC",
+     "say": "$10\\,000 - 1 = 9999$."
+    },
+    {
+     "from": "n2",
+     "to": "n6",
+     "card": "T03",
+     "say": "Multiply each term of the first bracket into the second bracket."
+    },
+    {
+     "from": "n6",
+     "to": "n7",
+     "card": "T03",
+     "say": "Open both remaining brackets."
+    },
+    {
+     "from": "n7",
+     "to": "n4",
+     "card": "CALC",
+     "say": "$100 \\times 100 = 10\\,000$, and $-100 + 100 = 0$."
+    }
+   ]
+  },
+  {
+   "id": "M3-02",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Simplify $\\frac{x^2 - 25}{x - 5}$",
+   "start": "n1",
+   "targets": [
+    "n3"
+   ],
+   "par": 2,
+   "hand": [
+    "T04",
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{x^2 - 25}{x - 5}",
+     "js": "(x*x-25)/(x-5)"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{(x + 5)(x - 5)}{x - 5}",
+     "js": "(x+5)*(x-5)/(x-5)"
+    },
+    {
+     "id": "n3",
+     "tex": "x + 5",
+     "js": "x+5"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T18",
+     "say": "$x^2 - 25 = x^2 - 5^2$, a difference of squares."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T20",
+     "say": "Top and bottom share the factor $(x - 5)$: cancel it, for $x \\neq 5$."
+    }
+   ]
+  },
+  {
+   "id": "M3-03",
+   "tier": 1,
+   "kind": "simplify",
+   "goal": "Work out $\\frac{3}{8} + \\frac{1}{4}$",
+   "start": "n1",
+   "targets": [
+    "n5"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T04",
+    "T06",
+    "T19",
+    "T20"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{3}{8} + \\frac{1}{4}",
+     "js": "3/8+1/4"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{3}{8} + \\frac{1 \\times 2}{4 \\times 2}",
+     "js": "3/8+(1*2)/(4*2)"
+    },
+    {
+     "id": "n3",
+     "tex": "\\frac{3}{8} + \\frac{2}{8}",
+     "js": "3/8+2/8"
+    },
+    {
+     "id": "n4",
+     "tex": "\\frac{3 + 2}{8}",
+     "js": "(3+2)/8"
+    },
+    {
+     "id": "n5",
+     "tex": "\\frac{5}{8}",
+     "js": "5/8"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T06",
+     "say": "Multiply $\\frac{1}{4}$ by $\\frac{2}{2}$, which is $1$ in disguise, to get eighths."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "CALC",
+     "say": "$1 \\times 2 = 2$ and $4 \\times 2 = 8$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "T19",
+     "say": "Same denominator: add the numerators."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "CALC",
+     "say": "$3 + 2 = 5$."
+    }
+   ]
+  },
+  {
+   "id": "M3-04",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Factorise $x^2 + 10x + 25$",
+   "start": "n1",
+   "targets": [
+    "n2"
+   ],
+   "par": 1,
+   "hand": [
+    "T03",
+    "T04",
+    "T05",
+    "T17",
+    "T18"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "x^2 + 10x + 25",
+     "js": "x*x+10*x+25"
+    },
+    {
+     "id": "n2",
+     "tex": "(x + 5)^2",
+     "js": "(x+5)**2"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T17",
+     "say": "$x^2 + 2(5)x + 5^2$ is a perfect square: $(x + 5)^2$."
+    }
+   ]
+  },
+  {
+   "id": "M4-01",
+   "tier": 2,
+   "kind": "solve",
+   "goal": "Solve $x^2 - 7x = 0$",
+   "start": "n1",
+   "targets": [
+    "n3"
+   ],
+   "par": 2,
+   "hand": [
+    "T03",
+    "T04",
+    "T08",
+    "T10",
+    "T18"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "x^2 - 7x = 0",
+     "lhs": "x*x-7*x",
+     "rhs": "0"
+    },
+    {
+     "id": "n2",
+     "tex": "x(x - 7) = 0",
+     "lhs": "x*(x-7)",
+     "rhs": "0"
+    },
+    {
+     "id": "n3",
+     "tex": "x = 0 \\text{ or } x = 7",
+     "lhs": "x*(x-7)",
+     "rhs": "0"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T04",
+     "say": "Both terms share the factor $x$: take it out."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T10",
+     "say": "A product is zero, so $x = 0$ or $x - 7 = 0$."
+    }
+   ],
+   "solutions": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "M4-02",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Simplify $(3x^2)^3$",
+   "start": "n1",
+   "targets": [
+    "n4"
+   ],
+   "par": 2,
+   "hand": [
+    "T11",
+    "T13",
+    "T14",
+    "T15",
+    "T17"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "(3x^2)^3",
+     "js": "(3*x**2)**3"
+    },
+    {
+     "id": "n2",
+     "tex": "3^3 (x^2)^3",
+     "js": "3**3*(x**2)**3"
+    },
+    {
+     "id": "n3",
+     "tex": "3^3 x^6",
+     "js": "3**3*x**6"
+    },
+    {
+     "id": "n4",
+     "tex": "27x^6",
+     "js": "27*x**6"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T14",
+     "say": "Cube both factors inside the bracket."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T13",
+     "say": "Power of a power: $2 \\times 3 = 6$."
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "card": "CALC",
+     "say": "$3^3 = 27$."
+    }
+   ]
+  },
+  {
+   "id": "M4-03",
+   "tier": 2,
+   "kind": "simplify",
+   "goal": "Write $\\frac{1}{\\sqrt{x}}$ as a single power of $x$",
+   "start": "n1",
+   "targets": [
+    "n3"
+   ],
+   "par": 2,
+   "hand": [
+    "T11",
+    "T12",
+    "T13",
+    "T15",
+    "T16"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "\\frac{1}{\\sqrt{x}}",
+     "js": "1/sqrt(x)"
+    },
+    {
+     "id": "n2",
+     "tex": "\\frac{1}{x^{1/2}}",
+     "js": "1/x**(1/2)"
+    },
+    {
+     "id": "n3",
+     "tex": "x^{-1/2}",
+     "js": "x**(-1/2)"
+    },
+    {
+     "id": "n4",
+     "tex": "\\left(\\sqrt{x}\\right)^{-1}",
+     "js": "sqrt(x)**(-1)"
+    },
+    {
+     "id": "n5",
+     "tex": "\\left(x^{1/2}\\right)^{-1}",
+     "js": "(x**(1/2))**(-1)"
+    },
+    {
+     "id": "n6",
+     "tex": "x^{\\frac{1}{2} \\times (-1)}",
+     "js": "x**((1/2)*(-1))"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T16",
+     "say": "A square root is the power $\\frac{1}{2}$."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T15",
+     "say": "A power on the bottom moves to the top with its sign flipped."
+    },
+    {
+     "from": "n1",
+     "to": "n4",
+     "card": "T15",
+     "say": "One over something is that thing to the power $-1$."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "card": "T16",
+     "say": "A square root is the power $\\frac{1}{2}$."
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "card": "T13",
+     "say": "Power of a power: multiply the indices."
+    },
+    {
+     "from": "n6",
+     "to": "n3",
+     "card": "CALC",
+     "say": "$\\frac{1}{2} \\times (-1) = -\\frac{1}{2}$."
+    }
+   ],
+   "samples": [
+    {
+     "x": 0.6
+    },
+    {
+     "x": 1.9
+    },
+    {
+     "x": 4.3
+    }
+   ]
+  },
+  {
+   "id": "M4-04",
+   "tier": 2,
+   "kind": "solve",
+   "goal": "Solve $4x^2 - 9 = 0$",
+   "start": "n1",
+   "targets": [
+    "n3"
+   ],
+   "par": 2,
+   "hand": [
+    "T04",
+    "T10",
+    "T14",
+    "T16",
+    "T17",
+    "T18"
+   ],
+   "nodes": [
+    {
+     "id": "n1",
+     "tex": "4x^2 - 9 = 0",
+     "lhs": "4*x*x-9",
+     "rhs": "0"
+    },
+    {
+     "id": "n2",
+     "tex": "(2x + 3)(2x - 3) = 0",
+     "lhs": "(2*x+3)*(2*x-3)",
+     "rhs": "0"
+    },
+    {
+     "id": "n3",
+     "tex": "x = -\\frac{3}{2} \\text{ or } x = \\frac{3}{2}",
+     "lhs": "(2*x+3)*(2*x-3)",
+     "rhs": "0"
+    }
+   ],
+   "moves": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "card": "T18",
+     "say": "$4x^2 = (2x)^2$ and $9 = 3^2$, a difference of squares."
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "card": "T10",
+     "say": "A product is zero, so $2x + 3 = 0$ or $2x - 3 = 0$."
+    }
+   ],
+   "solutions": [
+    1.5,
+    -1.5
    ]
   }
  ]

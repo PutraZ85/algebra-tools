@@ -1,5 +1,5 @@
 {
- "version": "0.4",
+ "version": "0.5",
  "question": "Which property could help here?",
  "chapters": [
   {
@@ -158,11 +158,13 @@
    "id": "M1",
    "kind": "mixed",
    "title": "Mixed round 1",
-   "from": [
-    "C1",
-    "C2"
+   "puzzles": [
+    "M1-01",
+    "M1-02",
+    "M1-03",
+    "M1-04"
    ],
-   "count": 6
+   "intro": "Four new puzzles using every card you have met so far. Your hand mixes cards from different chapters: spot which one fits."
   },
   {
    "id": "C3",
@@ -297,13 +299,13 @@
    "id": "M2",
    "kind": "mixed",
    "title": "Mixed round 2",
-   "from": [
-    "C1",
-    "C2",
-    "C3",
-    "C4"
+   "puzzles": [
+    "M2-01",
+    "M2-02",
+    "M2-03",
+    "M2-04"
    ],
-   "count": 6
+   "intro": "Four new puzzles using every card you have met so far. Your hand mixes cards from different chapters: spot which one fits."
   },
   {
    "id": "C5",
@@ -438,15 +440,13 @@
    "id": "M3",
    "kind": "mixed",
    "title": "Mixed round 3",
-   "from": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5",
-    "C6"
+   "puzzles": [
+    "M3-01",
+    "M3-02",
+    "M3-03",
+    "M3-04"
    ],
-   "count": 6
+   "intro": "Four new puzzles using every card you have met so far. Your hand mixes cards from different chapters: spot which one fits."
   },
   {
    "id": "C7",
@@ -596,17 +596,13 @@
    "id": "M4",
    "kind": "mixed",
    "title": "Final mixed round",
-   "from": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5",
-    "C6",
-    "C7",
-    "C8"
+   "puzzles": [
+    "M4-01",
+    "M4-02",
+    "M4-03",
+    "M4-04"
    ],
-   "count": 8
+   "intro": "Four new puzzles using every card you have met so far. Your hand mixes cards from different chapters: spot which one fits."
   }
  ]
 }
