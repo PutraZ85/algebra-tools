@@ -1,5 +1,5 @@
 {
- "version": "0.4",
+ "version": "0.5",
  "tutorials": [
   {
    "id": "TUT-1",
@@ -158,8 +158,8 @@
      },
      {
       "id": "n2",
-      "tex": "4x = 23 - 3",
-      "lhs": "4*x",
+      "tex": "4x + 3 \\textcolor{#2563eb}{- 3} = 23 \\textcolor{#2563eb}{- 3}",
+      "lhs": "4*x+3-3",
       "rhs": "23-3"
      },
      {
@@ -170,8 +170,8 @@
      },
      {
       "id": "n4",
-      "tex": "x = \\frac{20}{4}",
-      "lhs": "x",
+      "tex": "\\frac{4x}{\\textcolor{#2563eb}{4}} = \\frac{20}{\\textcolor{#2563eb}{4}}",
+      "lhs": "4*x/4",
       "rhs": "20/4"
      },
      {
@@ -208,11 +208,11 @@
     ]
    },
    "coach": {
-    "n1": "An equation is a balance. Which card does the same thing to both sides? Moving $+3$ across as $-3$ is a shortcut for this same move.",
-    "n2": "Anything to tidy up?",
-    "n3": "$x$ is multiplied by $4$. What can you do to both sides? The cancelling that follows is tidied for you.",
-    "n4": "Last step: anything to tidy up?",
-    "n5": "Keeping both sides balanced works for every equation, including matrix equations later, where moving things across does not."
+    "n1": "An equation is a balance. Which card does the same thing to both sides?",
+    "n2": "See the blue $-3$ on both sides: the balance is kept. This is what moving $+3$ across as $-3$ really means. Now tidy up.",
+    "n3": "$x$ is multiplied by $4$. What can you do to both sides?",
+    "n4": "Both sides are divided by $4$. Tidy up.",
+    "n5": "Doing the same thing to both sides works for every equation, including matrix equations later, where moving things across does not."
    }
   },
   {
