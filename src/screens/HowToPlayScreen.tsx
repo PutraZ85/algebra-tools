@@ -78,37 +78,6 @@ export function HowToPlayScreen({
         <p className="howto-intro">
           <MathText text={HOW_TO_PLAY.intro} />
         </p>
-        <div className="howto-actions">
-          <button
-            type="button"
-            className="howto-tutorial-btn"
-            onClick={() => onStartTutorial(0)}
-          >
-            {en.howToPlay.tryTutorialButton}
-          </button>
-        </div>
-
-        <div className="howto-tutorial-list">
-          {TUTORIALS.map((tut, idx) => (
-            <button
-              key={tut.id}
-              type="button"
-              className="howto-tutorial-item"
-              onClick={() => onStartTutorial(idx)}
-            >
-              <span className="howto-tutorial-num">{idx + 1}.</span>
-              <span className="howto-tutorial-title">{tut.title}</span>
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className="howto-balancing-btn"
-          onClick={onOpenBalancing}
-        >
-          {en.balancing.openButton}
-        </button>
       </section>
 
       <section className="howto-section">
@@ -324,14 +293,44 @@ export function HowToPlayScreen({
         </ul>
       </section>
 
-      <div className="howto-footer-actions">
+      <section className="howto-section">
         <button
           type="button"
-          className="howto-tutorial-btn"
-          onClick={() => onStartTutorial(0)}
+          className="howto-balancing-btn"
+          onClick={onOpenBalancing}
         >
-          {en.howToPlay.tryTutorialButton}
+          {en.balancing.openButton}
         </button>
+      </section>
+
+      <section className="howto-section">
+        <h2 className="howto-section-heading">{en.howToPlay.readyHeading}</h2>
+        <div className="howto-actions">
+          <button
+            type="button"
+            className="howto-tutorial-btn"
+            onClick={() => onStartTutorial(0)}
+          >
+            {en.howToPlay.tryTutorialButton}
+          </button>
+        </div>
+
+        <div className="howto-tutorial-list">
+          {TUTORIALS.map((tut, idx) => (
+            <button
+              key={tut.id}
+              type="button"
+              className="howto-tutorial-item"
+              onClick={() => onStartTutorial(idx)}
+            >
+              <span className="howto-tutorial-num">{idx + 1}.</span>
+              <span className="howto-tutorial-title">{tut.title}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <div className="howto-footer-actions">
         <button type="button" className="back-button howto-footer-back" onClick={onBack}>
           {en.howToPlay.backButton}
         </button>

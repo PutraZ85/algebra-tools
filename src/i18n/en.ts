@@ -100,6 +100,7 @@ export const en = {
     examplesHeading: "Watch it work",
     warmupHeading: "Try a warm-up",
     scoringHeading: "Scoring",
+    readyHeading: "Ready? Try the tutorial",
     stepBackButton: "Back",
     stepNextButton: "Next",
     stepCounter: (current: number, total: number) => `Step ${current} of ${total}`,
