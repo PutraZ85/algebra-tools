@@ -83,8 +83,11 @@ export const en = {
     yourRouteLabel: "Your route",
     retryButton: "Retry",
     nextPuzzleButton: "Next puzzle",
-    startPuzzlesButton: "Start the puzzles",
+    nextTutorialButton: "Next tutorial",
+    startChapter1Button: "Start Chapter 1",
     backToChapterButton: "Back to chapter",
+    tutorialHeader: (current: number, total: number, title: string) =>
+      `Tutorial ${current} of ${total}: ${title}`,
     coachLabel: "Coach",
   },
   howToPlay: {
@@ -98,6 +101,8 @@ export const en = {
     stepBackButton: "Back",
     stepNextButton: "Next",
     stepCounter: (current: number, total: number) => `Step ${current} of ${total}`,
+    questionCounter: (current: number, total: number) => `Question ${current} of ${total}`,
     tryAgainButton: "Try again",
+    anotherQuestionButton: "Another question",
   },
 } as const;

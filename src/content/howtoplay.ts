@@ -24,6 +24,7 @@ export interface WorkedExample {
 }
 
 export interface WarmupExample {
+  id: string;
   tex: string;
   options: string[];
   answer: string;
@@ -35,7 +36,7 @@ export interface HowToPlayContent {
   intro: string;
   flow: FlowItem[];
   examples: WorkedExample[];
-  warmupExample: WarmupExample;
+  warmupExamples: WarmupExample[];
   scoring: string[];
 }
 

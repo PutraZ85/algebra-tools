@@ -1,12 +1,19 @@
 import tutorialData from "./tutorial.json";
 import type { Puzzle } from "../engine/types";
 
-interface TutorialFile {
+export interface TutorialEntry {
+  id: string;
+  title: string;
   puzzle: Puzzle;
   coach: Record<string, string>;
 }
 
+interface TutorialFile {
+  version: string;
+  tutorials: TutorialEntry[];
+}
+
 const data = tutorialData as TutorialFile;
 
-export const TUTORIAL_PUZZLE: Puzzle = data.puzzle;
-export const TUTORIAL_COACH: Record<string, string> = data.coach;
+export const TUTORIALS_VERSION: string = data.version;
+export const TUTORIALS: readonly TutorialEntry[] = data.tutorials;

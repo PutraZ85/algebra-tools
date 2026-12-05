@@ -42,28 +42,37 @@ describe("howtoplay content", () => {
       }
     }
 
-    expect(
-      () =>
-        katex.renderToString(HOW_TO_PLAY.warmupExample.tex, {
-          throwOnError: true,
-          displayMode: true,
-        }),
-      "warmupExample.tex failed KaTeX render",
-    ).not.toThrow();
-    assertValidMixedField("warmupExample.why", HOW_TO_PLAY.warmupExample.why);
+    for (const w of HOW_TO_PLAY.warmupExamples) {
+      expect(
+        () => katex.renderToString(w.tex, { throwOnError: true, displayMode: true }),
+        `warmupExamples[${w.id}].tex failed KaTeX render`,
+      ).not.toThrow();
+      assertValidMixedField(`warmupExamples[${w.id}].why`, w.why);
+    }
 
     for (const [idx, line] of HOW_TO_PLAY.scoring.entries()) {
       assertValidMixedField(`scoring[${idx}]`, line);
     }
   });
 
-  it("validates cards, step rules, effects, and algebraic equivalence across all steps", () => {
-    const { warmupExample } = HOW_TO_PLAY;
-    expect(warmupExample.options.includes(warmupExample.answer)).toBe(true);
-    for (const opt of warmupExample.options) {
-      expect(TOOL_IDS.has(opt), `warmupExample option ${opt} must exist`).toBe(true);
-    }
+  it("has 9 unique warmupExamples with valid tool options and answers", () => {
+    expect(HOW_TO_PLAY.warmupExamples).toHaveLength(9);
 
+    const ids = new Set<string>();
+    for (const w of HOW_TO_PLAY.warmupExamples) {
+      expect(ids.has(w.id), `duplicate warmupExample id ${w.id}`).toBe(false);
+      ids.add(w.id);
+
+      expect(w.options.includes(w.answer), `${w.id} answer ${w.answer} must be in options`).toBe(
+        true,
+      );
+      for (const opt of w.options) {
+        expect(TOOL_IDS.has(opt), `${w.id} option ${opt} must be a valid tool id`).toBe(true);
+      }
+    }
+  });
+
+  it("validates cards, step rules, effects, and algebraic equivalence across all steps", () => {
     for (const ex of HOW_TO_PLAY.examples) {
       expect(ex.steps.length, `${ex.id} must have steps`).toBeGreaterThan(1);
       expect(ex.steps[0].card, `${ex.id} first step must have no card`).toBeUndefined();

@@ -2,19 +2,25 @@ import { useState } from "react";
 import { getTool } from "../content/cards";
 import { WARMUP_QUESTION } from "../content/chapters";
 import { HOW_TO_PLAY } from "../content/howtoplay";
+import { TUTORIALS } from "../content/tutorial";
 import { stars } from "../engine/scoring";
+import { shuffle } from "../game/warmup";
 import { en } from "../i18n/en";
 import { FitTexLine, MathText } from "../ui/MathText";
 import { ToolMiniCard } from "../ui/ToolMiniCard";
 
 interface HowToPlayScreenProps {
   onBack: () => void;
-  onStartTutorial: () => void;
+  onStartTutorial: (index?: number) => void;
 }
 
 export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProps) {
   const [exampleIdx, setExampleIdx] = useState(0);
   const [stepIdx, setStepIdx] = useState(0);
+  const [warmupIdx, setWarmupIdx] = useState(0);
+  const [warmupOptions, setWarmupOptions] = useState<string[]>(() =>
+    shuffle(HOW_TO_PLAY.warmupExamples[0].options),
+  );
   const [warmupChoice, setWarmupChoice] = useState<string | null>(null);
 
   const example = HOW_TO_PLAY.examples[exampleIdx];
@@ -33,12 +39,25 @@ export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProp
     ? "★".repeat(earnedStars) + "☆".repeat(3 - earnedStars)
     : "";
 
-  const { warmupExample } = HOW_TO_PLAY;
+  const warmupExamples = HOW_TO_PLAY.warmupExamples;
+  const warmupExample = warmupExamples[warmupIdx];
   const warmupCorrect = warmupChoice === warmupExample.answer;
 
   const selectExample = (idx: number) => {
     setExampleIdx(idx);
     setStepIdx(0);
+  };
+
+  const handleTryAgain = () => {
+    setWarmupChoice(null);
+    setWarmupOptions(shuffle(warmupExample.options));
+  };
+
+  const handleAnotherQuestion = () => {
+    const nextIdx = (warmupIdx + 1) % warmupExamples.length;
+    setWarmupIdx(nextIdx);
+    setWarmupChoice(null);
+    setWarmupOptions(shuffle(warmupExamples[nextIdx].options));
   };
 
   return (
@@ -58,10 +77,24 @@ export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProp
           <button
             type="button"
             className="howto-tutorial-btn"
-            onClick={onStartTutorial}
+            onClick={() => onStartTutorial(0)}
           >
             {en.howToPlay.tryTutorialButton}
           </button>
+        </div>
+
+        <div className="howto-tutorial-list">
+          {TUTORIALS.map((tut, idx) => (
+            <button
+              key={tut.id}
+              type="button"
+              className="howto-tutorial-item"
+              onClick={() => onStartTutorial(idx)}
+            >
+              <span className="howto-tutorial-num">{idx + 1}.</span>
+              <span className="howto-tutorial-title">{tut.title}</span>
+            </button>
+          ))}
         </div>
       </section>
 
@@ -196,13 +229,16 @@ export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProp
       <section className="howto-section">
         <h2 className="howto-section-heading">{en.howToPlay.warmupHeading}</h2>
         <div className="howto-warmup-box">
+          <div className="howto-warmup-counter">
+            {en.howToPlay.questionCounter(warmupIdx + 1, warmupExamples.length)}
+          </div>
           <p className="warmup-question">{WARMUP_QUESTION}</p>
           <div className="current-expr-card">
             <FitTexLine tex={warmupExample.tex} className="current-expr-tex" />
           </div>
 
           <div className="hand-grid">
-            {warmupExample.options.map((optId) => {
+            {warmupOptions.map((optId) => {
               const tool = getTool(optId);
               if (!tool) {
                 throw new Error(`Unknown tool id in howtoplay warmup: ${optId}`);
@@ -243,13 +279,22 @@ export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProp
                   <MathText text={warmupExample.why} />
                 </div>
               </div>
-              <button
-                type="button"
-                className="howto-try-again-btn"
-                onClick={() => setWarmupChoice(null)}
-              >
-                {en.howToPlay.tryAgainButton}
-              </button>
+              <div className="howto-warmup-actions">
+                <button
+                  type="button"
+                  className="howto-try-again-btn"
+                  onClick={handleTryAgain}
+                >
+                  {en.howToPlay.tryAgainButton}
+                </button>
+                <button
+                  type="button"
+                  className="howto-another-btn"
+                  onClick={handleAnotherQuestion}
+                >
+                  {en.howToPlay.anotherQuestionButton}
+                </button>
+              </div>
             </>
           )}
         </div>
@@ -270,7 +315,7 @@ export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProp
         <button
           type="button"
           className="howto-tutorial-btn"
-          onClick={onStartTutorial}
+          onClick={() => onStartTutorial(0)}
         >
           {en.howToPlay.tryTutorialButton}
         </button>

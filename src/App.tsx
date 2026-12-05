@@ -8,7 +8,7 @@ import {
   type MixedEntry,
 } from "./content/chapters";
 import { PUZZLES } from "./content/puzzles";
-import { TUTORIAL_COACH, TUTORIAL_PUZZLE } from "./content/tutorial";
+import { TUTORIALS } from "./content/tutorial";
 import {
   loadProgress,
   markMixedDone,
@@ -37,7 +37,7 @@ type Screen =
   | { kind: "warmup"; chapterId: string; runKey: number }
   | { kind: "mixed"; mixedId: string; runKey: number }
   | { kind: "play"; chapterId: string; puzzleId: string }
-  | { kind: "tutorial"; returnTo: "howToPlay" | "map" };
+  | { kind: "tutorial"; index: number; returnTo: "howToPlay" | "map" };
 
 const SAMPLE_TEX = "a(b+c) = ab + ac";
 const PUZZLE_BY_ID = new Map(PUZZLES.map((p) => [p.id, p]));
@@ -66,8 +66,8 @@ export function App() {
     return (
       <HowToPlayScreen
         onBack={() => setScreen({ kind: "title" })}
-        onStartTutorial={() =>
-          setScreen({ kind: "tutorial", returnTo: "howToPlay" })
+        onStartTutorial={(index = 0) =>
+          setScreen({ kind: "tutorial", index, returnTo: "howToPlay" })
         }
       />
     );
@@ -78,7 +78,9 @@ export function App() {
       <ChapterMapScreen
         progress={progress}
         onBack={() => setScreen({ kind: "title" })}
-        onStartTutorial={() => setScreen({ kind: "tutorial", returnTo: "map" })}
+        onStartTutorial={() =>
+          setScreen({ kind: "tutorial", index: 0, returnTo: "map" })
+        }
         onSelectEntry={(entry: MapEntry) => {
           if (entry.kind === "chapter") {
             setScreen({ kind: "chapter", chapterId: entry.id });
@@ -159,14 +161,29 @@ export function App() {
   }
 
   if (screen.kind === "tutorial") {
+    const tut = TUTORIALS[screen.index] ?? TUTORIALS[0];
+    const hasNext = screen.index < TUTORIALS.length - 1;
     return (
       <PlayScreen
-        key={TUTORIAL_PUZZLE.id}
-        puzzle={TUTORIAL_PUZZLE}
-        coach={TUTORIAL_COACH}
-        hasNext={false}
+        key={tut.id}
+        puzzle={tut.puzzle}
+        coach={tut.coach}
+        tutorialHeader={en.play.tutorialHeader(
+          screen.index + 1,
+          TUTORIALS.length,
+          tut.title,
+        )}
+        hasNext={hasNext}
         onBackToList={() => setScreen({ kind: screen.returnTo })}
-        onNextPuzzle={() => {}}
+        onNextPuzzle={() => {
+          if (hasNext) {
+            setScreen({
+              kind: "tutorial",
+              index: screen.index + 1,
+              returnTo: screen.returnTo,
+            });
+          }
+        }}
         onStartPuzzles={() => setScreen({ kind: "map" })}
       />
     );

@@ -1,46 +1,270 @@
 {
- "version": "0.1",
+ "version": "0.2",
  "intro": "Every step in algebra uses a property, such as the Distributive property. In this game each property is a card. You do not need to memorise them: every card shows an example, and you can open the full card at any time. What you practise is noticing which property fits.",
  "flow": [
-  {"title":"1. Meet the cards","text":"Each chapter starts by showing its new cards. Tap a card to flip it and see examples."},
-  {"title":"2. Warm-up","text":"You see an expression and answer one question: which property could help here? A missed question comes back at the end, so you finish every warm-up."},
-  {"title":"3. Puzzles","text":"Reach the answer by tapping property cards, using as few as you can."},
-  {"title":"Mixed rounds","text":"Every few chapters, a mixed round asks the warm-up question about all the cards you have met so far."}
+  {
+   "title": "1. Meet the cards",
+   "text": "Each chapter starts by showing its new cards. Tap a card to flip it and see examples."
+  },
+  {
+   "title": "2. Warm-up",
+   "text": "You see an expression and answer one question: which property could help here? A missed question comes back at the end, so you finish every warm-up."
+  },
+  {
+   "title": "3. Puzzles",
+   "text": "Reach the answer by tapping property cards, using as few as you can."
+  },
+  {
+   "title": "Mixed rounds",
+   "text": "Every few chapters, a mixed round asks the warm-up question about all the cards you have met so far."
+  }
  ],
  "examples": [
-  {"id":"E1","title":"Example 1: make a friendly pair","goal":"Work out $25 \\times 13 \\times 4$","best":1,
-   "steps":[
-    {"tex":"25 \\times 13 \\times 4","js":"25*13*4","note":"$25 \\times 13$ is awkward in your head. But $25 \\times 4 = 100$, a friendly number."},
-    {"card":"T01","tex":"25 \\times 4 \\times 13","js":"25*4*13","note":"Tap The Swapper (Commutative property) to bring $25$ and $4$ together. This costs 1 move."},
-    {"card":"CALC","tex":"100 \\times 13","js":"100*13","note":"Now the numbers are friendly. Tap Calculate. It is free."},
-    {"card":"CALC","tex":"1300","js":"1300","note":"Calculate again. Done in 1 move, which matches Best: 3 stars."}]},
-  {"id":"E2","title":"Example 2: an algebra expression","goal":"Simplify $4(x + 3) + 2x$","best":3,
-   "steps":[
-    {"tex":"4(x + 3) + 2x","js":"4*(x+3)+2*x","note":"A number sits in front of a bracket. That is the signal for The Distributor."},
-    {"card":"T03","tex":"4x + 12 + 2x","js":"4*x+12+2*x","note":"The Distributor (Distributive property) multiplies $4$ into both terms."},
-    {"card":"T01","tex":"4x + 2x + 12","js":"4*x+2*x+12","note":"$4x$ and $2x$ are like terms. The Swapper moves them side by side."},
-    {"card":"T04","tex":"(4 + 2)x + 12","js":"(4+2)*x+12","note":"They share the factor $x$. The Collector pulls it out."},
-    {"card":"CALC","tex":"6x + 12","js":"6*x+12","note":"Calculate $4 + 2$. Finished in 3 moves, and every step has a name."}]},
-  {"id":"E3","title":"Example 3: when Calculate will not work yet","goal":"Work out $9 \\times 101$","best":2,
-   "steps":[
-    {"tex":"9 \\times 101","js":"9*101","note":"Can we just calculate?"},
-    {"card":"CALC","effect":"noCalc","tex":"9 \\times 101","js":"9*101","note":"Tapping Calculate now shows: No friendly calculation here yet. It costs nothing, but nothing happens either."},
-    {"card":"T05","tex":"9 \\times (100 + 1)","js":"9*(100+1)","note":"Ghost Zero (Additive identity) rewrites $101$ as $100 + 1$, next to a friendly number."},
-    {"card":"T03","tex":"9 \\times 100 + 9 \\times 1","js":"9*100+9*1","note":"The Distributor multiplies $9$ into the bracket."},
-    {"card":"CALC","tex":"900 + 9","js":"900+9","note":"$9 \\times 100$ and $9 \\times 1$ are friendly now."},
-    {"card":"CALC","tex":"909","js":"909","note":"Done in 2 moves."}]},
-  {"id":"E4","title":"Example 4: a card that does not help","goal":"Expand $3(x + 5)$","best":1,
-   "steps":[
-    {"tex":"3(x + 5)","js":"3*(x+5)","note":"Suppose you tap a card without looking first."},
-    {"card":"T04","effect":"noEffect","tex":"3(x + 5)","js":"3*(x+5)","note":"The Collector doesn't help here. +1 move. Look for: two terms that share the same factor. The move still counts, so look before you tap."},
-    {"card":"T03","tex":"3x + 15","js":"3*x+15","note":"A number in front of a bracket is the signal for The Distributor. Total 2 moves, one more than Best: 2 stars."}]}
+  {
+   "id": "E1",
+   "title": "Example 1: make a friendly pair",
+   "goal": "Work out $25 \\times 13 \\times 4$",
+   "best": 1,
+   "steps": [
+    {
+     "tex": "25 \\times 13 \\times 4",
+     "js": "25*13*4",
+     "note": "$25 \\times 13$ is awkward in your head. But $25 \\times 4 = 100$, a friendly number."
+    },
+    {
+     "card": "T01",
+     "tex": "25 \\times 4 \\times 13",
+     "js": "25*4*13",
+     "note": "Tap The Swapper (Commutative property) to bring $25$ and $4$ together. This costs 1 move."
+    },
+    {
+     "card": "CALC",
+     "tex": "100 \\times 13",
+     "js": "100*13",
+     "note": "Now the numbers are friendly. Tap Calculate. It is free."
+    },
+    {
+     "card": "CALC",
+     "tex": "1300",
+     "js": "1300",
+     "note": "Calculate again. Done in 1 move, which matches Best: 3 stars."
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "title": "Example 2: an algebra expression",
+   "goal": "Simplify $4(x + 3) + 2x$",
+   "best": 3,
+   "steps": [
+    {
+     "tex": "4(x + 3) + 2x",
+     "js": "4*(x+3)+2*x",
+     "note": "A number sits in front of a bracket. That is the signal for The Distributor."
+    },
+    {
+     "card": "T03",
+     "tex": "4x + 12 + 2x",
+     "js": "4*x+12+2*x",
+     "note": "The Distributor (Distributive property) multiplies $4$ into both terms."
+    },
+    {
+     "card": "T01",
+     "tex": "4x + 2x + 12",
+     "js": "4*x+2*x+12",
+     "note": "$4x$ and $2x$ are like terms. The Swapper moves them side by side."
+    },
+    {
+     "card": "T04",
+     "tex": "(4 + 2)x + 12",
+     "js": "(4+2)*x+12",
+     "note": "They share the factor $x$. The Collector pulls it out."
+    },
+    {
+     "card": "CALC",
+     "tex": "6x + 12",
+     "js": "6*x+12",
+     "note": "Calculate $4 + 2$. Finished in 3 moves, and every step has a name."
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "title": "Example 3: when Calculate will not work yet",
+   "goal": "Work out $9 \\times 101$",
+   "best": 2,
+   "steps": [
+    {
+     "tex": "9 \\times 101",
+     "js": "9*101",
+     "note": "Can we just calculate?"
+    },
+    {
+     "card": "CALC",
+     "effect": "noCalc",
+     "tex": "9 \\times 101",
+     "js": "9*101",
+     "note": "Tapping Calculate now shows: No friendly calculation here yet. It costs nothing, but nothing happens either."
+    },
+    {
+     "card": "T05",
+     "tex": "9 \\times (100 + 1)",
+     "js": "9*(100+1)",
+     "note": "Ghost Zero (Additive identity) rewrites $101$ as $100 + 1$, next to a friendly number."
+    },
+    {
+     "card": "T03",
+     "tex": "9 \\times 100 + 9 \\times 1",
+     "js": "9*100+9*1",
+     "note": "The Distributor multiplies $9$ into the bracket."
+    },
+    {
+     "card": "CALC",
+     "tex": "900 + 9",
+     "js": "900+9",
+     "note": "$9 \\times 100$ and $9 \\times 1$ are friendly now."
+    },
+    {
+     "card": "CALC",
+     "tex": "909",
+     "js": "909",
+     "note": "Done in 2 moves."
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "title": "Example 4: a card that does not help",
+   "goal": "Expand $3(x + 5)$",
+   "best": 1,
+   "steps": [
+    {
+     "tex": "3(x + 5)",
+     "js": "3*(x+5)",
+     "note": "Suppose you tap a card without looking first."
+    },
+    {
+     "card": "T04",
+     "effect": "noEffect",
+     "tex": "3(x + 5)",
+     "js": "3*(x+5)",
+     "note": "The Collector doesn't help here. +1 move. Look for: two terms that share the same factor. The move still counts, so look before you tap."
+    },
+    {
+     "card": "T03",
+     "tex": "3x + 15",
+     "js": "3*x+15",
+     "note": "A number in front of a bracket is the signal for The Distributor. Total 2 moves, one more than Best: 2 stars."
+    }
+   ]
+  }
  ],
- "warmupExample": {"tex":"15 + 36 + 85","options":["T01","T02","T07"],"answer":"T01","why":"$15$ and $85$ make $100$. Swap them so they sit side by side."},
  "scoring": [
   "Every card you play is 1 move, even one that does not help.",
   "Best is the fewest moves possible. Match it for 3 stars, up to 2 more for 2 stars, otherwise 1 star.",
   "Calculate is free, but only works on friendly numbers.",
   "Undo takes you back a step, but the move still counts.",
   "Stuck? Tap the i on any card to read the full card with more examples."
+ ],
+ "warmupExamples": [
+  {
+   "id": "H1",
+   "tex": "15 + 36 + 85",
+   "answer": "T01",
+   "options": [
+    "T01",
+    "T03",
+    "T07"
+   ],
+   "why": "$15$ and $85$ make $100$. Swap them so they sit side by side."
+  },
+  {
+   "id": "H2",
+   "tex": "4 \\times 17 \\times 25",
+   "answer": "T01",
+   "options": [
+    "T01",
+    "T03",
+    "T11"
+   ],
+   "why": "$4 \\times 25 = 100$. Swap $17$ and $25$ to bring the friendly pair together."
+  },
+  {
+   "id": "H3",
+   "tex": "72 - 15 + 15",
+   "answer": "T07",
+   "options": [
+    "T07",
+    "T01",
+    "T04"
+   ],
+   "why": "$-15$ and $+15$ cancel to zero, leaving $72$."
+  },
+  {
+   "id": "H4",
+   "tex": "8 \\times 102",
+   "answer": "T05",
+   "options": [
+    "T05",
+    "T04",
+    "T01"
+   ],
+   "why": "$102$ is next to the friendly $100$: rewrite it as $100 + 2$."
+  },
+  {
+   "id": "H5",
+   "tex": "5 \\times (20 + 3)",
+   "answer": "T03",
+   "options": [
+    "T03",
+    "T04",
+    "T05"
+   ],
+   "why": "A number in front of a bracket: multiply $5$ into both terms, $100 + 15$."
+  },
+  {
+   "id": "H6",
+   "tex": "13 \\times 6 + 13 \\times 4",
+   "answer": "T04",
+   "options": [
+    "T04",
+    "T03",
+    "T01"
+   ],
+   "why": "Both terms share the factor $13$, and $6 + 4 = 10$."
+  },
+  {
+   "id": "H7",
+   "tex": "3^2 \\times 3^5",
+   "answer": "T11",
+   "options": [
+    "T11",
+    "T13",
+    "T03"
+   ],
+   "why": "Same base $3$ multiplied: add the indices to get $3^7$."
+  },
+  {
+   "id": "H8",
+   "tex": "\\frac{x^6}{x^2}",
+   "answer": "T12",
+   "options": [
+    "T12",
+    "T20",
+    "T11"
+   ],
+   "why": "Same base divided: subtract the indices to get $x^4$."
+  },
+  {
+   "id": "H9",
+   "tex": "\\frac{2}{9} + \\frac{5}{9}",
+   "answer": "T19",
+   "options": [
+    "T19",
+    "T06",
+    "T20"
+   ],
+   "why": "The denominators already match: add the numerators."
+  }
  ]
 }

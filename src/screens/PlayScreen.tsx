@@ -186,6 +186,7 @@ interface PlayScreenProps {
   puzzle: Puzzle;
   hasNext: boolean;
   coach?: Record<string, string>;
+  tutorialHeader?: string;
   onBackToList: () => void;
   onNextPuzzle: () => void;
   onStartPuzzles?: () => void;
@@ -196,6 +197,7 @@ export function PlayScreen({
   puzzle,
   hasNext,
   coach,
+  tutorialHeader,
   onBackToList,
   onNextPuzzle,
   onStartPuzzles,
@@ -254,6 +256,9 @@ export function PlayScreen({
             {en.play.movesBest(state.engine.strokes, puzzle.par)}
           </div>
         </div>
+        {tutorialHeader && (
+          <div className="play-tutorial-header">{tutorialHeader}</div>
+        )}
         <div className="play-goal">
           <MathText text={puzzle.goal} />
         </div>
@@ -334,13 +339,41 @@ export function PlayScreen({
               {en.play.retryButton}
             </button>
             {isTutorial ? (
-              <button
-                type="button"
-                className="solved-btn solved-btn--primary"
-                onClick={onStartPuzzles ?? onBackToList}
-              >
-                {en.play.startPuzzlesButton}
-              </button>
+              hasNext ? (
+                <>
+                  <button
+                    type="button"
+                    className="solved-btn solved-btn--primary"
+                    onClick={onNextPuzzle}
+                  >
+                    {en.play.nextTutorialButton}
+                  </button>
+                  <button
+                    type="button"
+                    className="solved-btn solved-btn--secondary"
+                    onClick={onBackToList}
+                  >
+                    {en.play.backButton}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="solved-btn solved-btn--primary"
+                    onClick={onStartPuzzles ?? onBackToList}
+                  >
+                    {en.play.startChapter1Button}
+                  </button>
+                  <button
+                    type="button"
+                    className="solved-btn solved-btn--secondary"
+                    onClick={onBackToList}
+                  >
+                    {en.play.backButton}
+                  </button>
+                </>
+              )
             ) : hasNext ? (
               <>
                 <button

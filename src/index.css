@@ -2124,3 +2124,85 @@ body {
   max-width: 340px;
   min-height: 46px;
 }
+
+/* Task 11: Tutorial header, How to Play tutorial list & warm-up cycling */
+.play-tutorial-header {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+.howto-tutorial-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .howto-tutorial-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.howto-tutorial-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.howto-tutorial-item:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.howto-tutorial-num {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.howto-warmup-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4b5563;
+  text-align: center;
+}
+
+.howto-warmup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.howto-another-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.howto-another-btn:hover {
+  background: #1d4ed8;
+}
