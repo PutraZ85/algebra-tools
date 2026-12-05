@@ -1,5 +1,5 @@
 {
- "version": "0.2",
+ "version": "0.3",
  "tutorials": [
   {
    "id": "TUT-1",
@@ -72,14 +72,14 @@
    "coach": {
     "n1": "$98$ is awkward, but $100$ is friendly. Tap Ghost Zero to rewrite $98$ as $100 - 2$.",
     "n2": "Now tap The Distributor to multiply $7$ into the bracket.",
-    "n3": "These numbers are friendly now. Tap Calculate. It is free.",
-    "n4": "Tap Calculate once more.",
+    "n3": "These numbers are friendly now. Tap Tidy up. It is free.",
+    "n4": "Tap Tidy up once more.",
     "n5": "That is the whole game: reach the answer using as few property cards as you can. Every card you played was a property you now know by name."
    }
   },
   {
    "id": "TUT-2",
-   "title": "Two places to act",
+   "title": "Only ideas count",
    "puzzle": {
     "id": "TUT-2",
     "tier": 2,
@@ -87,9 +87,9 @@
     "goal": "Simplify $2(x + 1) + 3(x + 5)$",
     "start": "n1",
     "targets": [
-     "n7"
+     "n3"
     ],
-    "par": 4,
+    "par": 1,
     "hand": [
      "T01",
      "T03",
@@ -103,31 +103,11 @@
      },
      {
       "id": "n2",
-      "tex": "2x + 2 + 3(x + 5)",
-      "js": "2*x+2+3*(x+5)"
-     },
-     {
-      "id": "n3",
-      "tex": "2(x + 1) + 3x + 15",
-      "js": "2*(x+1)+3*x+15"
-     },
-     {
-      "id": "n4",
       "tex": "2x + 2 + 3x + 15",
       "js": "2*x+2+3*x+15"
      },
      {
-      "id": "n5",
-      "tex": "2x + 3x + 2 + 15",
-      "js": "2*x+3*x+2+15"
-     },
-     {
-      "id": "n6",
-      "tex": "(2 + 3)x + 2 + 15",
-      "js": "(2+3)*x+2+15"
-     },
-     {
-      "id": "n7",
+      "id": "n3",
       "tex": "5x + 17",
       "js": "5*x+17"
      }
@@ -139,45 +119,16 @@
       "card": "T03"
      },
      {
-      "from": "n1",
-      "to": "n3",
-      "card": "T03"
-     },
-     {
       "from": "n2",
-      "to": "n4",
-      "card": "T03"
-     },
-     {
-      "from": "n3",
-      "to": "n4",
-      "card": "T03"
-     },
-     {
-      "from": "n4",
-      "to": "n5",
-      "card": "T01"
-     },
-     {
-      "from": "n5",
-      "to": "n6",
-      "card": "T04"
-     },
-     {
-      "from": "n6",
-      "to": "n7",
+      "to": "n3",
       "card": "CALC"
      }
     ]
    },
    "coach": {
-    "n1": "Two brackets this time. The Distributor can open either one: tap it, and the game asks you where.",
-    "n2": "Now open the other bracket the same way. Made a wrong move? Undo takes you back, but the move still counts.",
-    "n3": "Now open the other bracket the same way. Made a wrong move? Undo takes you back, but the move still counts.",
-    "n4": "$2x$ and $3x$ are like terms, but they are apart. Which card moves terms next to each other?",
-    "n5": "$2x$ and $3x$ share the factor $x$. Which card pulls a common factor out?",
-    "n6": "The numbers are friendly now.",
-    "n7": "Choosing where a card acts is part of the game. Both brackets had to be opened, and the order did not matter."
+    "n1": "Two brackets. One tap of The Distributor opens both, just as you would on paper.",
+    "n2": "$2x$ and $3x$ are like terms, and $2 + 15$ is friendly. Tidy up does both, for free.",
+    "n3": "Housekeeping like collecting like terms is free. Only the property you had to notice counts as a move."
    }
   },
   {
@@ -190,12 +141,9 @@
     "goal": "Solve $4x + 3 = 23$",
     "start": "n1",
     "targets": [
-     "n6"
+     "n5"
     ],
-    "par": 3,
-    "solutions": [
-     5
-    ],
+    "par": 2,
     "hand": [
      "T07",
      "T08",
@@ -210,30 +158,24 @@
      },
      {
       "id": "n2",
-      "tex": "4x + 3 - 3 = 23 - 3",
-      "lhs": "4*x+3-3",
-      "rhs": "23-3"
-     },
-     {
-      "id": "n3",
       "tex": "4x = 23 - 3",
       "lhs": "4*x",
       "rhs": "23-3"
      },
      {
-      "id": "n4",
+      "id": "n3",
       "tex": "4x = 20",
       "lhs": "4*x",
       "rhs": "20"
      },
      {
-      "id": "n5",
+      "id": "n4",
       "tex": "x = \\frac{20}{4}",
       "lhs": "x",
       "rhs": "20/4"
      },
      {
-      "id": "n6",
+      "id": "n5",
       "tex": "x = 5",
       "lhs": "x",
       "rhs": "5"
@@ -248,32 +190,29 @@
      {
       "from": "n2",
       "to": "n3",
-      "card": "T07"
+      "card": "CALC"
      },
      {
       "from": "n3",
       "to": "n4",
-      "card": "CALC"
+      "card": "T09"
      },
      {
       "from": "n4",
       "to": "n5",
-      "card": "T08"
-     },
-     {
-      "from": "n5",
-      "to": "n6",
       "card": "CALC"
      }
+    ],
+    "solutions": [
+     5
     ]
    },
    "coach": {
-    "n1": "An equation is a balance. Which card lets you do the same thing to both sides?",
-    "n2": "Look at the left side: $+3$ and $-3$ sit together.",
-    "n3": "Anything friendly to work out?",
-    "n4": "$x$ is stuck to $4$. Which card undoes a multiplication?",
-    "n5": "Last step: anything friendly?",
-    "n6": "Equations use the same cards as expressions. You just keep both sides balanced."
+    "n1": "An equation is a balance. Which card does the same thing to both sides? Moving $+3$ across as $-3$ is a shortcut for this same move.",
+    "n2": "Anything to tidy up?",
+    "n3": "$x$ is multiplied by $4$. What can you do to both sides?",
+    "n4": "Last step: anything to tidy up?",
+    "n5": "Keeping both sides balanced works for every equation, including matrix equations later, where moving things across does not."
    }
   },
   {

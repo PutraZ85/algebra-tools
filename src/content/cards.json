@@ -1,5 +1,5 @@
 {
- "version": "0.2",
+ "version": "0.3",
  "tools": [
   {
    "id": "T01",
@@ -116,7 +116,7 @@
    "lets": "Undo a multiplication, or turn division into multiplication.",
    "level1": "$6 \\div \\frac{2}{3} = 6 \\times \\frac{3}{2} = 9$",
    "level2": "$\\frac{2}{3}x = 8$: multiply both sides by $\\frac{3}{2}$, so $x = 12$",
-   "level3": "Matrix equations: $AX = B$ gives $X = A^{-1}B$ (multiply on the left).",
+   "level3": "For a matrix equation $AX = B$ you cannot move $A$ across as division. Multiply both sides on the left by $A^{-1}$: $X = A^{-1}B$.",
    "watchOut": "Never flip zero. Dividing both sides by $x$ can lose the solution $x = 0$.",
    "useWhen": "Use it to undo a multiplication, for example to free $x$ from $5x$.",
    "example": "\\frac{1}{5} \\times 5x = x"
@@ -130,7 +130,7 @@
    "rule": "a = b \\;\\Rightarrow\\; a + c = b + c, \\;\\; ac = bc",
    "lets": "Keep an equation balanced while you change it.",
    "level1": "$\\square + 7 = 15$, so $\\square = 8$",
-   "level2": "$3x + 4 = 19$, so $x = 5$",
+   "level2": "$3x + 4 = 19$: subtract $4$ from both sides, so $3x = 19 - 4$. Moving $+4$ across as $-4$ is a shortcut for exactly this.",
    "level3": "Changing the subject: $v^2 = u^2 + 2as$ gives $s = \\frac{v^2 - u^2}{2a}$",
    "watchOut": "Squaring both sides can create fake solutions: $\\sqrt{x + 2} = x$ gives $x = 2$ and $x = -1$, but only $x = 2$ works.",
    "useWhen": "Use it in an equation: do the same thing to both sides.",
@@ -425,6 +425,26 @@
     "T10"
    ],
    "realNote": "Expand and rearrange to $x^2 - 3x - 4 = 0$, so $(x - 4)(x + 1) = 0$: $x = 4$ or $x = -1$."
+  },
+  {
+   "id": "F13",
+   "name": "Moving a term across without changing its sign",
+   "rule": "x + 5 = 12 \\;\\Rightarrow\\; x = 12 + 5",
+   "counter": "$x = 17$ gives $17 + 5 = 22$, not $12$",
+   "realTools": [
+    "T09"
+   ],
+   "realNote": "Subtract $5$ from both sides: $x = 12 - 5 = 7$."
+  },
+  {
+   "id": "F14",
+   "name": "Moving a multiplier across as subtraction",
+   "rule": "3x = 12 \\;\\Rightarrow\\; x = 12 - 3",
+   "counter": "$x = 9$ gives $3 \\times 9 = 27$, not $12$",
+   "realTools": [
+    "T09"
+   ],
+   "realNote": "Divide both sides by $3$: $x = \\frac{12}{3} = 4$."
   }
  ]
 }

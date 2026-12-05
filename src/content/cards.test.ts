@@ -16,18 +16,18 @@ function assertValidMixedField(label: string, value: string): void {
 }
 
 describe("cards content", () => {
-  it("has exactly 20 unique tools T01..T20 and 12 unique fakes F01..F12", () => {
+  it("has exactly 20 unique tools T01..T20 and 14 unique fakes F01..F14", () => {
     expect(TOOLS).toHaveLength(20);
-    expect(FAKES).toHaveLength(12);
+    expect(FAKES).toHaveLength(14);
 
     const expectedToolIds = Array.from({ length: 20 }, (_, i) => `T${String(i + 1).padStart(2, "0")}`);
-    const expectedFakeIds = Array.from({ length: 12 }, (_, i) => `F${String(i + 1).padStart(2, "0")}`);
+    const expectedFakeIds = Array.from({ length: 14 }, (_, i) => `F${String(i + 1).padStart(2, "0")}`);
 
     const toolIds = TOOLS.map((t) => t.id);
     const fakeIds = FAKES.map((f) => f.id);
 
     expect(new Set(toolIds).size).toBe(20);
-    expect(new Set(fakeIds).size).toBe(12);
+    expect(new Set(fakeIds).size).toBe(14);
     expect(toolIds).toEqual(expectedToolIds);
     expect(fakeIds).toEqual(expectedFakeIds);
   });

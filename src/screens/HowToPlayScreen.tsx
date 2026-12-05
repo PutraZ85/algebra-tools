@@ -178,7 +178,7 @@ export function HowToPlayScreen({ onBack, onStartTutorial }: HowToPlayScreenProp
           {step.effect === "noEffect" && stepTool && (
             <div className="play-feedback" role="status">
               <div>
-                {en.play.noEffect(`${stepTool.name} (${stepTool.formalEn})`)}
+                {en.play.noEffect(`${stepTool.name} · ${stepTool.formalEn}`)}
               </div>
               <div className="play-feedback-cue">
                 <strong>{en.play.lookForPrefix}</strong>

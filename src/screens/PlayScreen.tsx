@@ -42,7 +42,7 @@ function getCardWithFormalLabel(cardId: string): string {
   const entry = getCardEntry(cardId);
   if (!entry) return cardId;
   if (entry.kind === "tool") {
-    return `${entry.card.name} (${entry.card.formalEn})`;
+    return `${entry.card.name} · ${entry.card.formalEn}`;
   }
   return entry.card.name;
 }
@@ -276,7 +276,7 @@ export function PlayScreen({
               const fromNode = nodeById.get(entry.from);
               return (
                 <div key={`${entry.from}-${idx}`} className="step-trail-item">
-                  {fromNode && <Tex tex={fromNode.tex} className="step-trail-expr" />}
+                  {fromNode && <FitTexLine tex={fromNode.tex} className="step-trail-expr" />}
                   <span className="step-trail-card">{getCardWithFormalLabel(entry.card)}</span>
                 </div>
               );
@@ -284,10 +284,7 @@ export function PlayScreen({
           </div>
         )}
 
-        <div
-          key={state.highlightTick}
-          className={`current-expr-card${state.highlightTick > 0 ? " is-highlighted" : ""}`}
-        >
+        <div className="current-expr-card">
           {currentNode && <FitTexLine tex={currentNode.tex} className="current-expr-tex" />}
         </div>
 

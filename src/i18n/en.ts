@@ -30,6 +30,7 @@ export const en = {
   },
   map: {
     title: "Shortcut Hunt",
+    tidyHint: "Tidy up is free: friendly arithmetic and collecting like terms.",
     backButton: "Back",
     tutorialPrompt: "New here? Try the tutorial",
     statusLocked: "Locked",
@@ -63,7 +64,7 @@ export const en = {
   play: {
     backButton: "Back",
     movesBest: (moves: number, best: number) => `Moves ${moves} · Best ${best}`,
-    calculateButton: "Calculate",
+    calculateButton: "Tidy up",
     undoButton: "Undo",
     earlierSteps: (count: number) => `+${count} earlier`,
     cardInfoLabel: (name: string) => `Inspect ${name}`,
@@ -74,7 +75,7 @@ export const en = {
     movedBy: (name: string) => `Moved with ${name}.`,
     noEffect: (name: string) => `${name} doesn't help here. +1 move`,
     lookForPrefix: "Look for: ",
-    noCalc: "No friendly calculation here yet. Try a property card first.",
+    noCalc: "Nothing to tidy up yet. Try a property card first.",
     chooseTitle: (name: string) => `Where should ${name} act?`,
     fakePenalty: "+2 moves",
     wrongResultLabel: "Wrong result:",

@@ -7,8 +7,8 @@ describe("puzzles content", () => {
     expect(validateAll(PUZZLES)).toEqual([]);
   });
 
-  it("contains 20 puzzles: P1-01..P1-08 in tier 1 and P2-01..P2-12 in tier 2", () => {
-    expect(PUZZLES).toHaveLength(20);
+  it("contains 23 puzzles: P1-01..P1-10 in tier 1 and P2-01..P2-13 in tier 2", () => {
+    expect(PUZZLES).toHaveLength(23);
 
     const expectedIds = [
       "P1-01",
@@ -19,6 +19,8 @@ describe("puzzles content", () => {
       "P1-06",
       "P1-07",
       "P1-08",
+      "P1-09",
+      "P1-10",
       "P2-01",
       "P2-02",
       "P2-03",
@@ -31,11 +33,12 @@ describe("puzzles content", () => {
       "P2-10",
       "P2-11",
       "P2-12",
+      "P2-13",
     ];
     expect(PUZZLES.map((p) => p.id).sort()).toEqual([...expectedIds].sort());
 
-    expect(PUZZLES.filter((p) => p.tier === 1)).toHaveLength(8);
-    expect(PUZZLES.filter((p) => p.tier === 2)).toHaveLength(12);
+    expect(PUZZLES.filter((p) => p.tier === 1)).toHaveLength(10);
+    expect(PUZZLES.filter((p) => p.tier === 2)).toHaveLength(13);
   });
 
   it("contains no fake cards in any hand, no fake moves, and no trap nodes", () => {

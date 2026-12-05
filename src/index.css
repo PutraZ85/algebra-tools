@@ -663,6 +663,9 @@ body {
 
 .play-stage {
   flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -670,6 +673,9 @@ body {
 }
 
 .step-trail {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -683,6 +689,9 @@ body {
 }
 
 .step-trail-item {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -691,15 +700,17 @@ body {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid #e5e7eb;
-  opacity: 0.72;
+  opacity: 0.78;
+  overflow: hidden;
 }
 
 .step-trail-expr {
-  display: block;
+  flex: 1 1 0;
+  min-width: 0;
   font-size: 0.85rem;
   color: #374151;
-  overflow-x: auto;
-  min-width: 0;
+  text-align: left;
+  overflow: hidden;
 }
 
 .step-trail-expr .katex-display {
@@ -707,6 +718,7 @@ body {
 }
 
 .step-trail-card {
+  flex: 0 1 auto;
   font-size: 0.76rem;
   font-weight: 700;
   color: #1d4ed8;
@@ -715,9 +727,9 @@ body {
   padding: 3px 8px;
   text-align: right;
   line-height: 1.25;
-  max-width: 65%;
+  max-width: 55%;
   white-space: normal;
-  flex-shrink: 1;
+  overflow-wrap: break-word;
 }
 
 .current-expr-card {
@@ -729,21 +741,6 @@ body {
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
   text-align: center;
   overflow: hidden;
-}
-
-.current-expr-card.is-highlighted {
-  animation: expr-pulse 0.45s ease;
-}
-
-@keyframes expr-pulse {
-  0% {
-    border-color: #2563eb;
-    background-color: #eff6ff;
-  }
-  100% {
-    border-color: #cbd5e1;
-    background-color: #ffffff;
-  }
 }
 
 .current-expr-tex {
@@ -2205,4 +2202,22 @@ body {
 
 .howto-another-btn:hover {
   background: #1d4ed8;
+}
+
+/* Task 12: Map tidyHint & PlayScreen overflow safety */
+.map-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 220px;
+}
+
+.map-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.play-screen {
+  overflow-x: hidden;
 }

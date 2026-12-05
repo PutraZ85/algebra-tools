@@ -29,7 +29,10 @@ export function ChapterMapScreen({
         <button type="button" className="back-button" onClick={onBack}>
           {en.map.backButton}
         </button>
-        <h1 className="map-heading">{en.map.title}</h1>
+        <div className="map-title-group">
+          <h1 className="map-heading">{en.map.title}</h1>
+          <p className="map-hint">{en.map.tidyHint}</p>
+        </div>
       </header>
 
       <button

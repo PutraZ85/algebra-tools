@@ -1,5 +1,5 @@
 {
- "version": "0.2",
+ "version": "0.3",
  "question": "Which property could help here?",
  "chapters": [
   {
@@ -13,7 +13,9 @@
     "T07"
    ],
    "puzzles": [
-    "P1-01"
+    "P1-01",
+    "P1-09",
+    "P1-10"
    ],
    "warmups": [
     {
@@ -172,7 +174,8 @@
     "T09"
    ],
    "puzzles": [
-    "P2-03"
+    "P2-03",
+    "P2-13"
    ],
    "warmups": [
     {
