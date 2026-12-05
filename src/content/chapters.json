@@ -1,5 +1,5 @@
 {
- "version": "0.3",
+ "version": "0.4",
  "question": "Which property could help here?",
  "chapters": [
   {
@@ -168,7 +168,7 @@
    "id": "C3",
    "kind": "chapter",
    "title": "Balancing equations",
-   "intro": "An equation is a balance. Do the same to both sides, and undo a multiplication with its reciprocal.",
+   "intro": "An equation is a balance: decide what to do to both sides. To divide by a fraction, multiply by its reciprocal.",
    "tools": [
     "T08",
     "T09"
@@ -192,7 +192,7 @@
     },
     {
      "id": "W3-2",
-     "tex": "\\frac{1}{4} \\times 4x",
+     "tex": "x = 10 \\div \\frac{2}{5}",
      "answer": "T08",
      "options": [
       "T08",
@@ -200,7 +200,7 @@
       "T04",
       "T01"
      ],
-     "why": "$\\frac{1}{4}$ and $4$ are reciprocals: their product is $1$."
+     "why": "Dividing by $\\frac{2}{5}$ is the same as multiplying by its reciprocal $\\frac{5}{2}$."
     },
     {
      "id": "W3-3",

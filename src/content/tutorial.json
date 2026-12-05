@@ -1,5 +1,5 @@
 {
- "version": "0.3",
+ "version": "0.4",
  "tutorials": [
   {
    "id": "TUT-1",
@@ -145,8 +145,8 @@
     ],
     "par": 2,
     "hand": [
-     "T07",
-     "T08",
+     "T03",
+     "T04",
      "T09"
     ],
     "nodes": [
@@ -210,7 +210,7 @@
    "coach": {
     "n1": "An equation is a balance. Which card does the same thing to both sides? Moving $+3$ across as $-3$ is a shortcut for this same move.",
     "n2": "Anything to tidy up?",
-    "n3": "$x$ is multiplied by $4$. What can you do to both sides?",
+    "n3": "$x$ is multiplied by $4$. What can you do to both sides? The cancelling that follows is tidied for you.",
     "n4": "Last step: anything to tidy up?",
     "n5": "Keeping both sides balanced works for every equation, including matrix equations later, where moving things across does not."
    }

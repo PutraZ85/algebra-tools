@@ -1,5 +1,5 @@
 {
- "version": "0.3",
+ "version": "0.4",
  "tools": [
   {
    "id": "T01",
@@ -113,13 +113,13 @@
    "formalEn": "Multiplicative inverse (reciprocal)",
    "formalBm": "Songsangan darab (salingan)",
    "rule": "a \\times \\frac{1}{a} = 1, \\quad a \\neq 0",
-   "lets": "Undo a multiplication, or turn division into multiplication.",
+   "lets": "Turn dividing by a number into multiplying by its reciprocal.",
    "level1": "$6 \\div \\frac{2}{3} = 6 \\times \\frac{3}{2} = 9$",
    "level2": "$\\frac{2}{3}x = 8$: multiply both sides by $\\frac{3}{2}$, so $x = 12$",
    "level3": "For a matrix equation $AX = B$ you cannot move $A$ across as division. Multiply both sides on the left by $A^{-1}$: $X = A^{-1}B$.",
    "watchOut": "Never flip zero. Dividing both sides by $x$ can lose the solution $x = 0$.",
-   "useWhen": "Use it to undo a multiplication, for example to free $x$ from $5x$.",
-   "example": "\\frac{1}{5} \\times 5x = x"
+   "useWhen": "Use it when you divide by a fraction: multiply by its reciprocal instead.",
+   "example": "6 \\div \\frac{2}{3} = 6 \\times \\frac{3}{2}"
   },
   {
    "id": "T09",
@@ -128,13 +128,13 @@
    "formalEn": "Properties of equality (same move on both sides)",
    "formalBm": "Sifat kesamaan",
    "rule": "a = b \\;\\Rightarrow\\; a + c = b + c, \\;\\; ac = bc",
-   "lets": "Keep an equation balanced while you change it.",
+   "lets": "Decide what to do to both sides of an equation.",
    "level1": "$\\square + 7 = 15$, so $\\square = 8$",
    "level2": "$3x + 4 = 19$: subtract $4$ from both sides, so $3x = 19 - 4$. Moving $+4$ across as $-4$ is a shortcut for exactly this.",
    "level3": "Changing the subject: $v^2 = u^2 + 2as$ gives $s = \\frac{v^2 - u^2}{2a}$",
    "watchOut": "Squaring both sides can create fake solutions: $\\sqrt{x + 2} = x$ gives $x = 2$ and $x = -1$, but only $x = 2$ works.",
    "useWhen": "Use it in an equation: do the same thing to both sides.",
-   "example": "x + 3 - 3 = 7 - 3"
+   "example": "x + 3 = 7 \\;\\Rightarrow\\; x = 7 - 3"
   },
   {
    "id": "T10",
