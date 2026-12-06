@@ -22,7 +22,7 @@ import {
 import type { Puzzle } from "../engine/types";
 import { en } from "../i18n/en";
 import { CardIcon, getGroupTheme } from "../ui/CardIcon";
-import { GameCard } from "../ui/GameCard";
+import { CardZoom } from "../ui/CardZoom";
 import { FitTexLine, MathText, RuleLines, Tex } from "../ui/MathText";
 import { Modal } from "../ui/Modal";
 import { ToolMiniCard } from "../ui/ToolMiniCard";
@@ -252,7 +252,6 @@ export function PlayScreen({
   const reportedSolveRef = useRef(false);
   const routeStripRef = useRef<HTMLDivElement>(null);
   const handBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
-  const playZoomBtnRef = useRef<HTMLButtonElement>(null);
   const returnFocusIdRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -354,24 +353,14 @@ export function PlayScreen({
   };
 
   useEffect(() => {
-    if (pulledCardId && !state.engine.solved) {
-      playZoomBtnRef.current?.focus();
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          event.preventDefault();
-          setPulledCardId(null);
-        }
-      };
-      window.addEventListener("keydown", onKeyDown);
-      return () => window.removeEventListener("keydown", onKeyDown);
+    if (!pulledCardId) {
+      const focusId = returnFocusIdRef.current;
+      if (focusId) {
+        returnFocusIdRef.current = null;
+        handBtnRefs.current.get(focusId)?.focus();
+      }
     }
-
-    const focusId = returnFocusIdRef.current;
-    if (focusId) {
-      returnFocusIdRef.current = null;
-      handBtnRefs.current.get(focusId)?.focus();
-    }
-  }, [pulledCardId, state.engine.solved]);
+  }, [pulledCardId]);
 
   const handleCalculate = () => {
     returnFocusIdRef.current = null;
@@ -931,61 +920,14 @@ export function PlayScreen({
       )}
 
       {pulledEntry && (
-        <div
-          className="card-zoom-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={pulledEntry.card.name}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) handleReturnToHand();
-          }}
-        >
-          <div className="card-zoom-stage">
-            {pulledEntry.kind === "tool" ? (
-              <GameCard
-                kind="tool"
-                card={pulledEntry.card}
-                className="game-card--zoomed"
-                onCardClick={handleReturnToHand}
-              />
-            ) : (
-              <GameCard
-                kind="fake"
-                card={pulledEntry.card}
-                className="game-card--zoomed"
-                onCardClick={handleReturnToHand}
-              />
-            )}
-            <div className="card-zoom-actions">
-              <button
-                ref={playZoomBtnRef}
-                type="button"
-                className="card-zoom-play-btn btn-primary"
-                onClick={handlePlayPulled}
-              >
-                {en.play.playCardButton}
-              </button>
-              <button
-                type="button"
-                className="card-zoom-back-btn"
-                onClick={handleReturnToHand}
-              >
-                {en.play.backToHandButton}
-              </button>
-              {pulledEntry.kind === "tool" &&
-                pulledEntry.card.id === "T09" &&
-                onOpenBalancing && (
-                  <button
-                    type="button"
-                    className="howto-balancing-btn"
-                    onClick={onOpenBalancing}
-                  >
-                    {en.balancing.openButton}
-                  </button>
-                )}
-            </div>
-          </div>
-        </div>
+        <CardZoom
+          entry={pulledEntry}
+          playLabel={en.play.playCardButton}
+          onPlay={handlePlayPulled}
+          closeLabel={en.play.backToHandButton}
+          onClose={handleReturnToHand}
+          onOpenBalancing={onOpenBalancing}
+        />
       )}
     </main>
   );
