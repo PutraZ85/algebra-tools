@@ -32,6 +32,19 @@ describe("cards content", () => {
     expect(fakeIds).toEqual(expectedFakeIds);
   });
 
+  it("gives every tool a non-empty formalShort of at most 24 characters", () => {
+    for (const tool of TOOLS) {
+      expect(
+        tool.formalShort.trim().length,
+        `${tool.id}.formalShort must be non-empty`,
+      ).toBeGreaterThan(0);
+      expect(
+        tool.formalShort.length,
+        `${tool.id}.formalShort ("${tool.formalShort}") must be at most 24 characters`,
+      ).toBeLessThanOrEqual(24);
+    }
+  });
+
   it("resolves every fake card's realTools ids to existing tools", () => {
     for (const fake of FAKES) {
       expect(fake.realTools.length, `${fake.id} should reference at least one real tool`).toBeGreaterThan(0);

@@ -65,7 +65,7 @@ export function ToolMiniCard({
             <CardIcon id={tool.id} size={20} color={theme.ink} />
           </span>
           <span className="hand-card-name">{tool.name}</span>
-          <span className="hand-card-formal">{tool.formalEn}</span>
+          <span className="hand-card-formal">{tool.formalShort}</span>
           <RuleLines tex={tool.example} className="hand-card-example" />
         </button>
       </div>

@@ -1038,16 +1038,16 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-/* Play Screen (card table layout) */
+/* Play Screen (compact centred card table) */
 .play-screen {
   width: 100%;
-  max-width: 880px;
+  max-width: 520px;
   min-height: 100svh;
   margin: 0 auto;
-  padding: 10px 14px 12px;
+  padding: 12px 14px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   overflow-x: hidden;
 }
 
@@ -1259,20 +1259,18 @@ button:focus-visible {
 
 /* Center stage: field, coach, feedback, working toggle & trail */
 .play-table-center {
-  flex: 1 1 auto;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .play-field {
   width: 100%;
-  min-height: 112px;
-  padding: 18px 16px;
+  min-height: 140px;
+  padding: 20px 16px;
   border-radius: 16px;
   background: var(--surface);
   border: 2px solid var(--line);
@@ -1477,11 +1475,15 @@ button:focus-visible {
   color: var(--accent);
 }
 
-/* Bottom controls: fanned hand + Tidy up / Undo bar */
+/* Bottom controls: always-fanned hand + Tidy up / Undo bar */
 .play-controls {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+}
+
+.play-controls .action-bar {
   margin-top: auto;
 }
 
@@ -1490,16 +1492,16 @@ button:focus-visible {
   justify-content: center;
   align-items: flex-end;
   width: 100%;
-  padding: 18px 2px 10px;
-  min-height: 178px;
+  padding: 20px 2px 10px;
+  min-height: 184px;
   overflow: visible;
 }
 
 .hand-card {
   position: relative;
-  width: 112px;
-  flex: 0 0 112px;
-  height: 150px;
+  width: 114px;
+  flex: 0 0 114px;
+  height: 154px;
   background: var(--card);
   color: var(--card-ink);
   border: 3px solid var(--card-frame, #e9a43c);
@@ -1512,26 +1514,26 @@ button:focus-visible {
 }
 
 .hand-fan[data-count="2"] .hand-card {
-  width: 122px;
-  flex-basis: 122px;
+  width: 124px;
+  flex-basis: 124px;
 }
 
 .hand-fan[data-count="2"] .hand-card + .hand-card {
-  margin-left: 10px;
+  margin-left: -10px;
 }
 
 .hand-fan[data-count="3"] .hand-card {
-  width: 118px;
-  flex-basis: 118px;
+  width: 120px;
+  flex-basis: 120px;
 }
 
 .hand-fan[data-count="3"] .hand-card + .hand-card {
-  margin-left: -12px;
+  margin-left: -18px;
 }
 
 .hand-fan[data-count="4"] .hand-card {
-  width: 116px;
-  flex-basis: 116px;
+  width: 118px;
+  flex-basis: 118px;
 }
 
 .hand-fan[data-count="4"] .hand-card + .hand-card {
@@ -1539,25 +1541,25 @@ button:focus-visible {
 }
 
 .hand-fan[data-count="5"] .hand-card {
-  width: 112px;
-  flex-basis: 112px;
+  width: 114px;
+  flex-basis: 114px;
 }
 
 .hand-fan[data-count="5"] .hand-card + .hand-card {
-  margin-left: -56px;
+  margin-left: -58px;
 }
 
 .hand-fan[data-count="6"] .hand-card {
-  width: 108px;
-  flex-basis: 108px;
+  width: 110px;
+  flex-basis: 110px;
 }
 
 .hand-fan[data-count="6"] .hand-card + .hand-card {
-  margin-left: -62px;
+  margin-left: -64px;
 }
 
 .hand-card--selected {
-  transform: translateY(-16px) rotate(0deg) scale(1.04);
+  transform: translateY(-18px) rotate(0deg) scale(1.05);
   z-index: 25;
   box-shadow: 0 0 0 3px var(--accent), 0 12px 26px rgba(242, 181, 74, 0.38);
 }
@@ -1643,13 +1645,10 @@ button:focus-visible {
 }
 
 .hand-card-formal {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 0.62rem;
+  display: block;
+  font-size: 0.63rem;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.18;
   color: var(--card-muted);
 }
 
@@ -1665,39 +1664,92 @@ button:focus-visible {
 }
 
 @media (min-width: 720px) {
+  .play-screen {
+    padding: 20px 16px 24px;
+    gap: 14px;
+  }
+
+  .play-controls {
+    flex: 0 0 auto;
+    gap: 14px;
+  }
+
+  .play-controls .action-bar {
+    margin-top: 0;
+  }
+
   .hand-fan {
-    gap: 10px;
-    padding: 18px 4px 8px;
+    padding: 22px 4px 12px;
+    min-height: 208px;
   }
 
-  .hand-fan[data-count] .hand-card {
-    flex: 1 1 0;
-    width: auto;
-    max-width: 146px;
-    min-width: 104px;
-    height: 158px;
-    margin-left: 0;
-    transform: none;
+  .hand-card {
+    width: 130px;
+    flex-basis: 130px;
+    height: 174px;
   }
 
-  .hand-fan[data-count] .hand-card + .hand-card {
-    margin-left: 0;
+  .hand-fan[data-count="2"] .hand-card {
+    width: 136px;
+    flex-basis: 136px;
   }
 
-  .hand-fan[data-count] .hand-card--selected {
-    transform: translateY(-14px) scale(1.03);
+  .hand-fan[data-count="2"] .hand-card + .hand-card {
+    margin-left: -12px;
+  }
+
+  .hand-fan[data-count="3"] .hand-card {
+    width: 134px;
+    flex-basis: 134px;
+  }
+
+  .hand-fan[data-count="3"] .hand-card + .hand-card {
+    margin-left: -20px;
+  }
+
+  .hand-fan[data-count="4"] .hand-card {
+    width: 132px;
+    flex-basis: 132px;
+  }
+
+  .hand-fan[data-count="4"] .hand-card + .hand-card {
+    margin-left: -36px;
+  }
+
+  .hand-fan[data-count="5"] .hand-card {
+    width: 130px;
+    flex-basis: 130px;
+  }
+
+  .hand-fan[data-count="5"] .hand-card + .hand-card {
+    margin-left: -50px;
+  }
+
+  .hand-fan[data-count="6"] .hand-card {
+    width: 126px;
+    flex-basis: 126px;
+  }
+
+  .hand-fan[data-count="6"] .hand-card + .hand-card {
+    margin-left: -60px;
+  }
+
+  .hand-card-icon-circle {
+    width: 36px;
+    height: 36px;
   }
 
   .hand-card-name {
-    font-size: 0.84rem;
+    font-size: 0.85rem;
   }
 
   .hand-card-formal {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
 
   .hand-card-example {
     font-size: 0.74rem;
+    padding: 4px 5px;
   }
 }
 

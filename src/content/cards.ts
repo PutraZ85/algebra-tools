@@ -7,6 +7,7 @@ export interface ToolCard {
   group: CardGroup;
   name: string;
   formalEn: string;
+  formalShort: string;
   formalBm: string;
   rule: string;
   lets: string;
