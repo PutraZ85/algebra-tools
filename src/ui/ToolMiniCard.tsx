@@ -6,7 +6,10 @@ import { MathText, RuleLines } from "./MathText";
 interface ToolMiniCardProps {
   tool: ToolCard;
   showLets?: boolean;
+  variant?: "default" | "hand";
+  selected?: boolean;
   className?: string;
+  style?: CSSProperties;
   disabled?: boolean;
   onClick?: () => void;
   onInfo?: () => void;
@@ -17,7 +20,10 @@ interface ToolMiniCardProps {
 export function ToolMiniCard({
   tool,
   showLets = false,
+  variant = "default",
+  selected = false,
   className,
+  style,
   disabled = false,
   onClick,
   onInfo,
@@ -29,7 +35,42 @@ export function ToolMiniCard({
     "--card-frame": theme.frame,
     "--card-tint": theme.tint,
     "--card-group-ink": theme.ink,
+    ...style,
   } as CSSProperties;
+
+  if (variant === "hand") {
+    return (
+      <div
+        className={`hand-card${selected ? " hand-card--selected" : ""}${className ? ` ${className}` : ""}`}
+        style={cardVars}
+      >
+        {onInfo && (
+          <button
+            type="button"
+            className="hand-card-info"
+            aria-label={infoLabel}
+            onClick={onInfo}
+          >
+            <span className="hand-card-info-dot">{infoShort}</span>
+          </button>
+        )}
+        <button
+          type="button"
+          className="hand-card-play"
+          disabled={disabled}
+          aria-pressed={selected}
+          onClick={onClick}
+        >
+          <span className="hand-card-icon-circle">
+            <CardIcon id={tool.id} size={20} color={theme.ink} />
+          </span>
+          <span className="hand-card-name">{tool.name}</span>
+          <span className="hand-card-formal">{tool.formalEn}</span>
+          <RuleLines tex={tool.example} className="hand-card-example" />
+        </button>
+      </div>
+    );
+  }
 
   const body = (
     <span className="mini-card-inner">

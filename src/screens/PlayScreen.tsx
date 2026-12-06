@@ -1,5 +1,14 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { FAKES, getTool, type FakeCard, type ToolCard } from "../content/cards";
+import { MAP_ENTRIES } from "../content/chapters";
+import { TUTORIALS } from "../content/tutorial";
 import {
   calculate,
   cancelChoice,
@@ -12,6 +21,7 @@ import {
 } from "../engine/game";
 import type { Puzzle } from "../engine/types";
 import { en } from "../i18n/en";
+import { CardIcon, getGroupTheme } from "../ui/CardIcon";
 import { GameCard } from "../ui/GameCard";
 import { FitTexLine, MathText, RuleLines, Tex } from "../ui/MathText";
 import { Modal } from "../ui/Modal";
@@ -185,6 +195,28 @@ function createReducer(puzzle: Puzzle) {
   };
 }
 
+function SweepIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="sweep-icon"
+    >
+      <path d="M19 3L11 11" />
+      <path d="M9 9l6 6" />
+      <path d="M8.5 11.5L3 17l4 4 5.5-5.5" />
+      <path d="M5.5 18.5L8 16" />
+    </svg>
+  );
+}
+
 interface PlayScreenProps {
   puzzle: Puzzle;
   hasNext: boolean;
@@ -210,12 +242,16 @@ export function PlayScreen({
   onSolved,
   onOpenBalancing,
 }: PlayScreenProps) {
+  const isTutorial = Boolean(coach);
   const reducer = useMemo(() => createReducer(puzzle), [puzzle]);
   const [state, dispatch] = useReducer(reducer, puzzle, initState);
+  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
+  const [showWorking, setShowWorking] = useState<boolean>(() => isTutorial);
   const [inspectCardId, setInspectCardId] = useState<string | null>(null);
   const [activeStep, setActiveStep] = useState<TrailEntry | null>(null);
   const [trailExpanded, setTrailExpanded] = useState(false);
   const reportedSolveRef = useRef(false);
+  const routeStripRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (state.engine.solved && state.solvedStars && !reportedSolveRef.current) {
@@ -225,6 +261,32 @@ export function PlayScreen({
       reportedSolveRef.current = false;
     }
   }, [state.engine.solved, state.solvedStars, onSolved]);
+
+  const headerInfo = useMemo(() => {
+    if (tutorialHeader || isTutorial) {
+      const tutIdx = TUTORIALS.findIndex((t) => t.puzzle.id === puzzle.id);
+      if (tutIdx >= 0) {
+        return {
+          kicker: TUTORIALS[tutIdx].title,
+          title: en.play.tutorialOf(tutIdx + 1, TUTORIALS.length),
+        };
+      }
+      return {
+        kicker: "",
+        title: tutorialHeader ?? puzzle.id,
+      };
+    }
+
+    const entry = MAP_ENTRIES.find((e) => e.puzzles.includes(puzzle.id));
+    if (entry) {
+      const idx = entry.puzzles.indexOf(puzzle.id);
+      return {
+        kicker: entry.title,
+        title: en.play.puzzleOf(idx + 1, entry.puzzles.length),
+      };
+    }
+    return { kicker: "", title: puzzle.id };
+  }, [isTutorial, puzzle.id, tutorialHeader]);
 
   const nodeById = useMemo(
     () => new Map(puzzle.nodes.map((n) => [n.id, n])),
@@ -240,10 +302,24 @@ export function PlayScreen({
     return entries.sort((a, b) => a.card.name.localeCompare(b.card.name));
   }, [puzzle.hand]);
 
+  const routeCards = useMemo(
+    () => state.trail.filter((entry) => entry.card !== "CALC"),
+    [state.trail],
+  );
+
+  useEffect(() => {
+    const el = routeStripRef.current;
+    if (el) {
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [routeCards.length]);
+
   const currentNode = nodeById.get(state.engine.node);
   const collapsedCount = trailExpanded ? 0 : Math.max(0, state.trail.length - 3);
   const visibleTrail = trailExpanded ? state.trail : state.trail.slice(-3);
 
+  const selectedEntry =
+    selectedCardId && !state.engine.solved ? getCardEntry(selectedCardId) : undefined;
   const inspectEntry = inspectCardId ? getCardEntry(inspectCardId) : undefined;
   const activeFake = state.fakeModal ? FAKE_BY_ID.get(state.fakeModal.fakeId) : undefined;
   const fakeTrapNode =
@@ -252,7 +328,6 @@ export function PlayScreen({
   const starCount = state.solvedStars ?? 1;
   const starsDisplay = "★".repeat(starCount) + "☆".repeat(3 - starCount);
   const currentCoachText = coach?.[state.engine.node];
-  const isTutorial = Boolean(coach);
 
   const activeStepFrom = activeStep ? nodeById.get(activeStep.from) : undefined;
   const activeStepTo = activeStep ? nodeById.get(activeStep.to) : undefined;
@@ -260,81 +335,236 @@ export function PlayScreen({
     activeStep && activeStep.card !== "CALC" ? getTool(activeStep.card) : undefined;
   const activeStepSay = activeStep ? findMoveSay(puzzle, activeStep) : "";
 
+  const handlePlayCardId = (cardId: string) => {
+    setSelectedCardId(null);
+    dispatch({ type: "playCard", cardId });
+  };
+
+  const handleHandCardClick = (cardId: string) => {
+    if (selectedCardId === cardId) {
+      handlePlayCardId(cardId);
+    } else {
+      setSelectedCardId(cardId);
+    }
+  };
+
+  const handleFieldClick = () => {
+    if (selectedCardId && !state.engine.solved) {
+      handlePlayCardId(selectedCardId);
+    }
+  };
+
+  const handleCalculate = () => {
+    setSelectedCardId(null);
+    dispatch({ type: "calculate" });
+  };
+
+  const handleUndo = () => {
+    setSelectedCardId(null);
+    dispatch({ type: "undo" });
+  };
+
   const handleReset = () => {
+    setSelectedCardId(null);
     setTrailExpanded(false);
+    setShowWorking(isTutorial);
     setActiveStep(null);
     dispatch({ type: "reset" });
   };
 
   return (
     <main className="play-screen">
-      <header className="play-top">
-        <div className="play-top-row">
-          <button type="button" className="back-button" onClick={onBackToList}>
-            {en.play.backButton}
-          </button>
-          <div className="play-counter">
-            {en.play.movesBest(state.engine.strokes, puzzle.par)}
-          </div>
+      <header className="play-table-header">
+        <button
+          type="button"
+          className="play-back-circle"
+          aria-label={en.play.backButton}
+          onClick={onBackToList}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div className="play-header-titles">
+          {headerInfo.kicker && (
+            <span className="play-header-kicker">{headerInfo.kicker}</span>
+          )}
+          <h1 className="play-header-title">{headerInfo.title}</h1>
         </div>
-        {tutorialHeader && (
-          <div className="play-tutorial-header">{tutorialHeader}</div>
-        )}
-        <div className="play-goal">
-          <MathText text={puzzle.goal} />
+
+        <div className="play-counter-pill">
+          <span>{en.play.movesPrefix} </span>
+          <strong className="play-counter-accent">{state.engine.strokes}</strong>
+          <span> {en.play.bestSuffix(puzzle.par)}</span>
         </div>
       </header>
 
-      <section className="play-stage">
-        {state.trail.length > 0 && (
-          <div className="step-trail" aria-label={en.play.yourRouteLabel}>
-            {collapsedCount > 0 && (
-              <button
-                type="button"
-                className="step-earlier-btn"
-                onClick={() => setTrailExpanded(true)}
-              >
-                {en.play.earlierSteps(collapsedCount)}
-              </button>
+      <div className="play-goal">
+        <MathText text={puzzle.goal} />
+      </div>
+
+      <section className="play-route-section" aria-label={en.play.yourRouteLabel}>
+        <div className="play-route-label">{en.play.yourRouteLabel}</div>
+        <div ref={routeStripRef} className="play-route-strip">
+          {routeCards.map((entry, idx) => {
+            const tool = getTool(entry.card);
+            const theme = getGroupTheme(tool ? tool.group : "mistake");
+            const cardVars = {
+              "--card-frame": theme.frame,
+              "--card-tint": theme.tint,
+              "--card-group-ink": theme.ink,
+            } as CSSProperties;
+
+            return (
+              <div key={`${entry.from}-${entry.to}-${idx}`} className="route-item">
+                {idx > 0 && (
+                  <span className="route-arrow" aria-hidden="true">
+                    →
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className="route-card"
+                  style={cardVars}
+                  onClick={() => setActiveStep(entry)}
+                >
+                  <span className="route-card-badge">{idx + 1}</span>
+                  <span className="route-card-icon-circle">
+                    <CardIcon
+                      id={tool ? tool.id : "MISTAKE"}
+                      size={18}
+                      color={theme.ink}
+                    />
+                  </span>
+                  <span className="route-card-name">{getCardLabel(entry.card)}</span>
+                </button>
+              </div>
+            );
+          })}
+
+          {!state.engine.solved && (
+            <div className="route-item">
+              {routeCards.length > 0 && (
+                <span className="route-arrow" aria-hidden="true">
+                  →
+                </span>
+              )}
+              <div className="route-next-slot" aria-hidden="true">
+                {en.play.nextCardSlot}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="play-table-center">
+        {selectedEntry ? (
+          <button
+            type="button"
+            className="play-field play-field--armed"
+            onClick={handleFieldClick}
+          >
+            {currentNode && (
+              <FitTexLine tex={currentNode.tex} className="play-field-tex" />
             )}
-            {visibleTrail.map((entry, idx) => {
-              const fromNode = nodeById.get(entry.from);
-              const say = findMoveSay(puzzle, entry);
-              return (
-                <div key={`${entry.from}-${entry.to}-${idx}`} className="step-trail-block">
-                  {fromNode && (
-                    <div className="step-trail-expr-row">
-                      <FitTexLine tex={fromNode.tex} className="step-trail-expr" />
-                    </div>
-                  )}
-                  <button
-                    type="button"
-                    className="step-arrow-btn"
-                    onClick={() => setActiveStep(entry)}
-                  >
-                    <span className="step-arrow-text">
-                      ↓ <strong>{getCardLabel(entry.card)}:</strong>{" "}
-                      {say && <MathText text={say} />}
-                    </span>
-                  </button>
-                </div>
-              );
-            })}
+            <span className="play-field-prompt">
+              {en.play.tapFieldToPlay(selectedEntry.card.name)}
+            </span>
+          </button>
+        ) : (
+          <div className="play-field">
+            {currentNode && (
+              <FitTexLine tex={currentNode.tex} className="play-field-tex" />
+            )}
           </div>
         )}
 
-        <div className="current-expr-card">
-          {currentNode && <FitTexLine tex={currentNode.tex} className="current-expr-tex" />}
-        </div>
+        {!state.engine.solved && currentCoachText && (
+          <div className="coach-box" aria-label={en.play.coachLabel}>
+            <MathText text={currentCoachText} />
+          </div>
+        )}
 
-        <div className="play-feedback" role="status" aria-live="polite">
-          {state.feedback && <div>{state.feedback}</div>}
-          {state.feedbackCue && (
-            <div className="play-feedback-cue">
-              <strong>{en.play.lookForPrefix}</strong>
-              <MathText text={state.feedbackCue} />
-            </div>
-          )}
+        {(state.feedback || state.feedbackCue) && !state.engine.solved && (
+          <div className="play-feedback" role="status" aria-live="polite">
+            {state.feedback && <div>{state.feedback}</div>}
+            {state.feedbackCue && (
+              <div className="play-feedback-cue">
+                <strong>{en.play.lookForPrefix}</strong>
+                <MathText text={state.feedbackCue} />
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="play-working-section">
+          <button
+            type="button"
+            className="working-toggle-btn"
+            aria-expanded={showWorking}
+            onClick={() => setShowWorking((open) => !open)}
+          >
+            <span>{showWorking ? en.play.hideWorking : en.play.showWorking}</span>
+            <span className="working-toggle-chevron" aria-hidden="true">
+              {showWorking ? "▴" : "▾"}
+            </span>
+          </button>
+
+          {showWorking &&
+            (state.trail.length === 0 ? (
+              <div className="step-trail step-trail--empty">
+                {en.play.workingEmpty}
+              </div>
+            ) : (
+              <div className="step-trail" aria-label={en.play.yourRouteLabel}>
+                {collapsedCount > 0 && (
+                  <button
+                    type="button"
+                    className="step-earlier-btn"
+                    onClick={() => setTrailExpanded(true)}
+                  >
+                    {en.play.earlierSteps(collapsedCount)}
+                  </button>
+                )}
+                {visibleTrail.map((entry, idx) => {
+                  const fromNode = nodeById.get(entry.from);
+                  const say = findMoveSay(puzzle, entry);
+                  return (
+                    <div
+                      key={`${entry.from}-${entry.to}-${idx}`}
+                      className="step-trail-block"
+                    >
+                      {fromNode && (
+                        <div className="step-trail-expr-row">
+                          <FitTexLine tex={fromNode.tex} className="step-trail-expr" />
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        className="step-arrow-btn"
+                        onClick={() => setActiveStep(entry)}
+                      >
+                        <span className="step-arrow-text">
+                          ↓ <strong>{getCardLabel(entry.card)}:</strong>{" "}
+                          {say && <MathText text={say} />}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
         </div>
       </section>
 
@@ -363,7 +593,10 @@ export function PlayScreen({
               {state.trail.map((entry, idx) => {
                 const say = findMoveSay(puzzle, entry);
                 return (
-                  <li key={`${entry.from}-${entry.to}-${idx}`} className="solved-route-item">
+                  <li
+                    key={`${entry.from}-${entry.to}-${idx}`}
+                    className="solved-route-item"
+                  >
                     <div className="solved-route-card">
                       {getCardWithFormalLabel(entry.card)}
                     </div>
@@ -452,59 +685,87 @@ export function PlayScreen({
         </section>
       ) : (
         <section className="play-controls">
-          {currentCoachText && (
-            <div className="coach-box" aria-label={en.play.coachLabel}>
-              <MathText text={currentCoachText} />
-            </div>
-          )}
-          <div className="hand-grid">
-            {sortedHand.map((entry) =>
-              entry.kind === "tool" ? (
-                <ToolMiniCard
+          <div className="hand-fan" data-count={sortedHand.length}>
+            {sortedHand.map((entry, idx) => {
+              const total = sortedHand.length;
+              const mid = (total - 1) / 2;
+              const offset = idx - mid;
+              const fanStyle = {
+                "--fan-rot": `${(offset * 2.4).toFixed(2)}deg`,
+                "--fan-y": `${Math.round(offset * offset * 1.8)}px`,
+                "--fan-z": idx + 1,
+              } as CSSProperties;
+              const isSelected = selectedCardId === entry.card.id;
+
+              if (entry.kind === "tool") {
+                return (
+                  <ToolMiniCard
+                    key={entry.card.id}
+                    tool={entry.card}
+                    variant="hand"
+                    selected={isSelected}
+                    style={fanStyle}
+                    onClick={() => handleHandCardClick(entry.card.id)}
+                    onInfo={() => setInspectCardId(entry.card.id)}
+                    infoLabel={en.play.cardInfoLabel(entry.card.name)}
+                    infoShort={en.play.cardInfoShort}
+                  />
+                );
+              }
+
+              const mistakeTheme = getGroupTheme("mistake");
+              const fakeStyle = {
+                "--card-frame": mistakeTheme.frame,
+                "--card-tint": mistakeTheme.tint,
+                "--card-group-ink": mistakeTheme.ink,
+                ...fanStyle,
+              } as CSSProperties;
+
+              return (
+                <div
                   key={entry.card.id}
-                  tool={entry.card}
-                  showLets
-                  onClick={() => dispatch({ type: "playCard", cardId: entry.card.id })}
-                  onInfo={() => setInspectCardId(entry.card.id)}
-                  infoLabel={en.play.cardInfoLabel(entry.card.name)}
-                  infoShort={en.play.cardInfoShort}
-                />
-              ) : (
-                <div key={entry.card.id} className="mini-card">
+                  className={`hand-card${isSelected ? " hand-card--selected" : ""}`}
+                  style={fakeStyle}
+                >
                   <button
                     type="button"
-                    className="mini-card-play"
-                    onClick={() => dispatch({ type: "playCard", cardId: entry.card.id })}
-                  >
-                    <span className="mini-card-name">{entry.card.name}</span>
-                    <RuleLines tex={entry.card.rule} className="mini-card-example" />
-                  </button>
-                  <button
-                    type="button"
-                    className="mini-card-info"
+                    className="hand-card-info"
                     aria-label={en.play.cardInfoLabel(entry.card.name)}
                     onClick={() => setInspectCardId(entry.card.id)}
                   >
-                    {en.play.cardInfoShort}
+                    <span className="hand-card-info-dot">{en.play.cardInfoShort}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="hand-card-play"
+                    aria-pressed={isSelected}
+                    onClick={() => handleHandCardClick(entry.card.id)}
+                  >
+                    <span className="hand-card-icon-circle">
+                      <CardIcon id="MISTAKE" size={20} color={mistakeTheme.ink} />
+                    </span>
+                    <span className="hand-card-name">{entry.card.name}</span>
+                    <RuleLines tex={entry.card.rule} className="hand-card-example" />
                   </button>
                 </div>
-              ),
-            )}
+              );
+            })}
           </div>
 
           <div className="action-bar">
             <button
               type="button"
               className="action-btn action-btn--calc"
-              onClick={() => dispatch({ type: "calculate" })}
+              onClick={handleCalculate}
             >
-              {en.play.calculateButton}
+              <SweepIcon />
+              <span>{en.play.calculateButton}</span>
             </button>
             <button
               type="button"
               className="action-btn action-btn--undo"
               disabled={state.engine.history.length === 0}
-              onClick={() => dispatch({ type: "undo" })}
+              onClick={handleUndo}
             >
               {en.play.undoButton}
             </button>
@@ -530,7 +791,9 @@ export function PlayScreen({
                   className="choose-option-btn"
                   onClick={() => dispatch({ type: "choose", toNodeId: nodeId })}
                 >
-                  {optNode && <FitTexLine tex={optNode.tex} className="choose-option-tex" />}
+                  {optNode && (
+                    <FitTexLine tex={optNode.tex} className="choose-option-tex" />
+                  )}
                 </button>
               );
             })}

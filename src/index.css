@@ -1038,64 +1038,227 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-/* Play Screen (same layout, navy table theme colours) */
+/* Play Screen (card table layout) */
 .play-screen {
   width: 100%;
-  max-width: 760px;
+  max-width: 880px;
   min-height: 100svh;
   margin: 0 auto;
-  padding: 14px 14px 20px;
+  padding: 10px 14px 12px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
   overflow-x: hidden;
 }
 
-.play-top {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.play-top-row {
+.play-table-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
 }
 
-.play-counter {
-  font-size: 0.92rem;
+.play-back-circle {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.play-back-circle:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.play-header-titles {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.play-header-kicker {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.play-header-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.play-tutorial-header {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 6px 12px;
-}
-
-.play-goal {
-  font-size: 1rem;
+.play-counter-pill {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 14px;
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+
+.play-counter-accent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.play-goal {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.35;
+  padding: 0 2px;
   overflow-x: auto;
 }
 
-.play-stage {
+/* Route row (64 x 88 played cards + dashed next-card slot) */
+.play-route-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.play-route-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-left: 2px;
+}
+
+.play-route-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.route-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.route-arrow {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.route-card {
+  position: relative;
+  width: 64px;
+  height: 88px;
+  flex: 0 0 64px;
+  border: 2px solid var(--card-frame, #e9a43c);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--card-ink);
+  padding: 16px 4px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.route-card:hover {
+  border-color: var(--accent);
+}
+
+.route-card-badge {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--card-ink);
+  color: var(--card);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.route-card-icon-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--card-tint, #fdefd6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.route-card-name {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--card-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.route-next-slot {
+  width: 64px;
+  height: 88px;
+  flex: 0 0 64px;
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(19, 36, 58, 0.55);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Center stage: field, coach, feedback, working toggle & trail */
+.play-table-center {
   flex: 1 1 auto;
   width: 100%;
   max-width: 100%;
@@ -1103,7 +1266,114 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.play-field {
+  width: 100%;
+  min-height: 112px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  color: var(--text);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  overflow: hidden;
+  font: inherit;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.play-field--armed {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: #172c46;
+  box-shadow: 0 0 0 3px rgba(242, 181, 74, 0.22), 0 10px 26px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+}
+
+.play-field--armed:hover {
+  background: #1c3554;
+}
+
+.play-field-tex {
+  display: block;
+  font-size: clamp(1.35rem, 6vw, 1.95rem);
+  color: var(--text);
+}
+
+.play-field-tex .katex-display {
+  margin: 0;
+}
+
+.play-field-prompt {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Light-blue both-sides highlight on dark field and trail (>= 7.8:1 on --surface) */
+.play-field [style*="color:#2563eb"],
+.play-field [style*="color: #2563eb"],
+.play-field [style*="rgb(37, 99, 235)"],
+.step-trail [style*="color:#2563eb"],
+.step-trail [style*="color: #2563eb"],
+.step-trail [style*="rgb(37, 99, 235)"] {
+  color: #8ab8ff !important;
+}
+
+.play-feedback {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.35;
+}
+
+.play-feedback-cue {
+  margin-top: 3px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.play-working-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.working-toggle-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.working-toggle-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.working-toggle-chevron {
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .step-trail {
@@ -1113,6 +1383,16 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.step-trail--empty {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
 }
 
 .step-earlier-btn {
@@ -1150,10 +1430,9 @@ button:focus-visible {
   max-width: 100%;
   padding: 6px 12px;
   border-radius: 10px;
-  background: var(--card);
+  background: var(--surface);
   border: 1px solid var(--line);
-  color: var(--card-ink);
-  opacity: 0.88;
+  color: var(--text);
   text-align: center;
   overflow: hidden;
 }
@@ -1162,7 +1441,7 @@ button:focus-visible {
   flex: 1 1 0;
   min-width: 0;
   font-size: 0.88rem;
-  color: var(--card-ink);
+  color: var(--text);
   text-align: center;
   overflow: hidden;
 }
@@ -1198,58 +1477,227 @@ button:focus-visible {
   color: var(--accent);
 }
 
-.current-expr-card {
+/* Bottom controls: fanned hand + Tidy up / Undo bar */
+.play-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.hand-fan {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   width: 100%;
-  padding: 22px 16px;
-  border-radius: 16px;
+  padding: 18px 2px 10px;
+  min-height: 178px;
+  overflow: visible;
+}
+
+.hand-card {
+  position: relative;
+  width: 112px;
+  flex: 0 0 112px;
+  height: 150px;
   background: var(--card);
-  border: 2px solid var(--accent);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color: var(--card-ink);
+  border: 3px solid var(--card-frame, #e9a43c);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
+  transform: translateY(var(--fan-y, 0px)) rotate(var(--fan-rot, 0deg));
+  transform-origin: center bottom;
+  z-index: var(--fan-z, 1);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.hand-fan[data-count="2"] .hand-card {
+  width: 122px;
+  flex-basis: 122px;
+}
+
+.hand-fan[data-count="2"] .hand-card + .hand-card {
+  margin-left: 10px;
+}
+
+.hand-fan[data-count="3"] .hand-card {
+  width: 118px;
+  flex-basis: 118px;
+}
+
+.hand-fan[data-count="3"] .hand-card + .hand-card {
+  margin-left: -12px;
+}
+
+.hand-fan[data-count="4"] .hand-card {
+  width: 116px;
+  flex-basis: 116px;
+}
+
+.hand-fan[data-count="4"] .hand-card + .hand-card {
+  margin-left: -42px;
+}
+
+.hand-fan[data-count="5"] .hand-card {
+  width: 112px;
+  flex-basis: 112px;
+}
+
+.hand-fan[data-count="5"] .hand-card + .hand-card {
+  margin-left: -56px;
+}
+
+.hand-fan[data-count="6"] .hand-card {
+  width: 108px;
+  flex-basis: 108px;
+}
+
+.hand-fan[data-count="6"] .hand-card + .hand-card {
+  margin-left: -62px;
+}
+
+.hand-card--selected {
+  transform: translateY(-16px) rotate(0deg) scale(1.04);
+  z-index: 25;
+  box-shadow: 0 0 0 3px var(--accent), 0 12px 26px rgba(242, 181, 74, 0.38);
+}
+
+.hand-card-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  z-index: 3;
+}
+
+.hand-card-info-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--example-bg);
+  border: 1px solid #cfc6b2;
+  color: var(--card-ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hand-card-info:hover .hand-card-info-dot {
+  background: #e5decb;
+  border-color: var(--card-ink);
+}
+
+.hand-card-play {
+  width: 100%;
+  height: 100%;
+  padding: 10px 6px 6px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--card-ink);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
   text-align: center;
   overflow: hidden;
 }
 
-.current-expr-tex {
+.hand-card-play:hover {
+  background: rgba(19, 32, 47, 0.03);
+}
+
+.hand-card-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--card-tint, #fdefd6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hand-card-name {
   display: block;
-  font-size: clamp(1.2rem, 5vw, 1.65rem);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--card-ink);
 }
 
-.current-expr-tex .katex-display {
-  margin: 0;
-}
-
-.play-feedback {
-  min-height: 24px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--accent);
-  text-align: center;
-}
-
-.play-feedback-cue {
-  margin-top: 4px;
-  font-size: 0.86rem;
+.hand-card-formal {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.62rem;
   font-weight: 500;
-  color: var(--text);
+  line-height: 1.15;
+  color: var(--card-muted);
 }
 
-/* Bottom controls & ToolMiniCard */
-.play-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.hand-card-example {
+  margin-top: auto;
+  width: 100%;
+  padding: 3px 4px;
+  border-radius: 6px;
+  background: var(--example-bg);
+  color: var(--card-ink);
+  font-size: 0.68rem;
+  overflow: hidden;
 }
 
-.hand-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
+@media (min-width: 720px) {
+  .hand-fan {
+    gap: 10px;
+    padding: 18px 4px 8px;
+  }
 
-@media (min-width: 560px) {
-  .hand-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hand-fan[data-count] .hand-card {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 146px;
+    min-width: 104px;
+    height: 158px;
+    margin-left: 0;
+    transform: none;
+  }
+
+  .hand-fan[data-count] .hand-card + .hand-card {
+    margin-left: 0;
+  }
+
+  .hand-fan[data-count] .hand-card--selected {
+    transform: translateY(-14px) scale(1.03);
+  }
+
+  .hand-card-name {
+    font-size: 0.84rem;
+  }
+
+  .hand-card-formal {
+    font-size: 0.68rem;
+  }
+
+  .hand-card-example {
+    font-size: 0.74rem;
   }
 }
 
@@ -1402,12 +1850,20 @@ button:focus-visible {
 
 .action-btn {
   min-height: 48px;
-  padding: 12px 16px;
+  padding: 10px 16px;
   border-radius: 12px;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sweep-icon {
+  flex-shrink: 0;
 }
 
 .action-btn--calc {
@@ -1439,14 +1895,14 @@ button:focus-visible {
 /* Coach box in tutorial mode */
 .coach-box {
   width: 100%;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-radius: 12px;
   background: #fef6dc;
   border: 2px solid var(--accent);
   color: var(--card-ink);
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.4;
   text-align: left;
 }
 
@@ -2450,6 +2906,8 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .game-card-inner,
+  .hand-card,
+  .play-field,
   .unlock-toggle-track,
   .unlock-toggle-thumb {
     transition: none;
