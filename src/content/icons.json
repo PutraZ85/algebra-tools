@@ -1,0 +1,33 @@
+{
+ "version": "0.1",
+ "note": "Line icons on a 40x40 grid, drawn as stroke paths (stroke-width 3, round caps and joins, no fill). dashed: true means stroke-dasharray 5 4.",
+ "groups": {
+  "number": {"label": "MOVES", "frame": "#E9A43C", "pill": "#F5C36B", "pillInk": "#3D2600", "tint": "#FDEFD6", "ink": "#B26E0B"},
+  "index": {"label": "POWERS", "frame": "#6D4FD0", "pill": "#6D4FD0", "pillInk": "#FFFFFF", "tint": "#E8E2FA", "ink": "#4F35A8"},
+  "pattern": {"label": "PATTERNS", "frame": "#1A9C90", "pill": "#0F7A71", "pillInk": "#FFFFFF", "tint": "#D6F1EE", "ink": "#0F6F66"},
+  "mistake": {"label": "MISTAKE", "frame": "#C93A52", "pill": "#C93A52", "pillInk": "#FFFFFF", "tint": "#FBE3E7", "ink": "#A12A40"}
+ },
+ "icons": {
+  "T01": {"d": "M8 12h22l-5-5M32 28H10l5 5"},
+  "T02": {"d": "M14 8c-6 6-6 18 0 24M26 8c6 6 6 18 0 24M17 20h6"},
+  "T03": {"d": "M6 20h12M18 20l14-9M18 20l14 9"},
+  "T04": {"d": "M6 11l14 9M6 29l14-9M20 20h14"},
+  "T05": {"d": "M20 8a12 12 0 1 0 0.01 0", "dashed": true},
+  "T06": {"d": "M8 14c4-4 20-4 24 0v6c0 6-6 10-12 10S8 26 8 20zM20 14v12"},
+  "T07": {"d": "M10 26l12-14 8 7-12 14H10zM16 19l8 7"},
+  "T08": {"d": "M10 14a10 10 0 0 1 18-2M30 26a10 10 0 0 1-18 2M28 6v6h-6M12 34v-6h6"},
+  "T09": {"d": "M20 6v26M8 12h24M8 12l-5 10h10zM32 12l-5 10h10zM13 32h14"},
+  "T10": {"d": "M20 8a12 12 0 1 0 0.01 0M12 28L28 12"},
+  "T11": {"d": "M6 14h14v14H6zM20 8h14v14H20zM27 26v8M23 30h8"},
+  "T12": {"d": "M6 14h14v14H6zM20 8h14v14H20zM23 30h8"},
+  "T13": {"d": "M14 26h12v8H14zM16 16h8v8h-8zM18 8h4v6h-4z"},
+  "T14": {"d": "M8 20h10M22 12h10M22 28h10M18 20l4-8M18 20l4 8"},
+  "T15": {"d": "M12 6h16v28H12zM20 11v8M17 14l3-3 3 3M20 29v-8M17 26l3 3 3-3"},
+  "T16": {"d": "M6 22l4-2 5 12 8-24h11"},
+  "T17": {"d": "M8 8h24v24H8zM20 8v24M8 20h24"},
+  "T18": {"d": "M8 8h24v24H8zM8 8l24 24"},
+  "T19": {"d": "M6 20h12M24 20h12M12 12v4M12 24v4M30 12v4M30 24v4"},
+  "T20": {"d": "M12 12a4 4 0 1 0 0.01 0M12 28a4 4 0 1 0 0.01 0M15 14l17 12M15 26l17-12"},
+  "MISTAKE": {"d": "M20 4l-6 10 8 4-6 10 4 8"}
+ }
+}

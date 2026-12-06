@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import type { ToolCard } from "../content/cards";
+import { CardIcon, getGroupTheme } from "./CardIcon";
 import { MathText, RuleLines } from "./MathText";
 
 interface ToolMiniCardProps {
@@ -22,22 +24,39 @@ export function ToolMiniCard({
   infoLabel,
   infoShort = "i",
 }: ToolMiniCardProps) {
+  const theme = getGroupTheme(tool.group);
+  const cardVars = {
+    "--card-frame": theme.frame,
+    "--card-tint": theme.tint,
+    "--card-group-ink": theme.ink,
+  } as CSSProperties;
+
   const body = (
-    <>
-      <span className="mini-card-name">{tool.name}</span>
-      <span className="mini-card-formal">{tool.formalEn}</span>
+    <span className="mini-card-inner">
+      <span className="mini-card-head">
+        <span className="mini-card-icon-circle">
+          <CardIcon id={tool.id} size={20} color={theme.ink} />
+        </span>
+        <span className="mini-card-titles">
+          <span className="mini-card-name">{tool.name}</span>
+          <span className="mini-card-formal">{tool.formalEn}</span>
+        </span>
+      </span>
       <RuleLines tex={tool.example} className="mini-card-example" />
       {showLets && (
         <span className="mini-card-lets">
           <MathText text={tool.lets} />
         </span>
       )}
-    </>
+    </span>
   );
 
   if (onInfo) {
     return (
-      <div className={`mini-card${className ? ` ${className}` : ""}`}>
+      <div
+        className={`mini-card${className ? ` ${className}` : ""}`}
+        style={cardVars}
+      >
         <button
           type="button"
           className="mini-card-play"
@@ -63,6 +82,7 @@ export function ToolMiniCard({
       <button
         type="button"
         className={`warmup-option${className ? ` ${className}` : ""}`}
+        style={cardVars}
         disabled={disabled}
         onClick={onClick}
       >
@@ -72,7 +92,10 @@ export function ToolMiniCard({
   }
 
   return (
-    <div className={`mini-card mini-card--static${className ? ` ${className}` : ""}`}>
+    <div
+      className={`mini-card mini-card--static${className ? ` ${className}` : ""}`}
+      style={cardVars}
+    >
       <div className="mini-card-play">{body}</div>
     </div>
   );

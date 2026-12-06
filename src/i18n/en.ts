@@ -22,6 +22,7 @@ export const en = {
     watchOutLabel: "Watch out",
     useWhenLabel: "Look for",
     mistakeLabel: "MISTAKE",
+    wrongRuleLabel: "✗ WRONG RULE",
     rightWayLabel: "The right way:",
     theMistakeLabel: "The mistake:",
     whyItFailsLabel: "Why it fails:",

@@ -125,10 +125,8 @@ export function BalancingView({ onClose }: BalancingViewProps) {
                 </h3>
 
                 <div className="balancing-wrong-box">
-                  <span className="mistake-rule-strike">
-                    <FitTexLine tex={br.wrong.tex} className="balancing-wrong-tex" />
-                    <span className="mistake-strike-line" aria-hidden="true" />
-                  </span>
+                  <span className="wrong-rule-tag">{en.card.wrongRuleLabel}</span>
+                  <FitTexLine tex={br.wrong.tex} className="balancing-wrong-tex" />
                   <span className="balancing-wrong-note">
                     <MathText text={br.wrong.note} />
                   </span>
