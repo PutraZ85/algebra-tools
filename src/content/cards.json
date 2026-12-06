@@ -1,5 +1,5 @@
 {
- "version": "0.6",
+ "version": "0.7",
  "tools": [
   {
    "id": "T01",
@@ -62,7 +62,7 @@
    "level3": "$\\frac{d}{dx}\\left[(x - 2)e^x\\right] = e^x + (x - 2)e^x = e^x(x - 1)$. Collecting makes the turning point obvious.",
    "watchOut": "Take out the highest common factor, or you will need a second move.",
    "useWhen": "Use it when two terms share the same factor.",
-   "example": "6x + 9 = 3(2x + 3)",
+   "example": "3 \\times 2x + 3 \\times 3 = 3(2x + 3)",
    "formalShort": "Common factor"
   },
   {
@@ -222,7 +222,7 @@
    "level3": "$(2e^x)^3 = 8e^{3x}$",
    "watchOut": "Products and quotients only: $(a + b)^2 \\neq a^2 + b^2$.",
    "useWhen": "Use it when a power applies to a product or a quotient in brackets.",
-   "example": "(2x)^3 = 8x^3",
+   "example": "(2x)^3 = 2^3 x^3 = 8x^3",
    "formalShort": "Power of a product"
   },
   {
@@ -282,11 +282,11 @@
    "rule": "a^2 - b^2 = (a + b)(a - b)",
    "lets": "Factorise a difference of squares straight away.",
    "level1": "$51 \\times 49 = (50 + 1)(50 - 1) = 2500 - 1 = 2499$",
-   "level2": "$x^2 - 9 = (x + 3)(x - 3)$",
+   "level2": "$x^2 - 9 = x^2 - 3^2 = (x + 3)(x - 3)$",
    "level3": "$\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2} = \\lim_{x \\to 2} (x + 2) = 4$",
    "watchOut": "A sum of squares $a^2 + b^2$ does not factorise over the real numbers.",
    "useWhen": "Use it when one square is subtracted from another.",
-   "example": "x^2 - 9 = (x + 3)(x - 3)",
+   "example": "x^2 - 3^2 = (x + 3)(x - 3)",
    "formalShort": "Difference of squares"
   },
   {
