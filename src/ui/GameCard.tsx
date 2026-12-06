@@ -5,8 +5,8 @@ import { CardIcon, getGroupTheme, type CardGroupKey } from "./CardIcon";
 import { MathText, RuleLines } from "./MathText";
 
 type GameCardProps =
-  | { kind: "tool"; card: ToolCard }
-  | { kind: "fake"; card: FakeCard };
+  | { kind: "tool"; card: ToolCard; className?: string; onCardClick?: () => void }
+  | { kind: "fake"; card: FakeCard; className?: string; onCardClick?: () => void };
 
 function resolveRealTools(ids: string[]): ToolCard[] {
   return ids.map((id) => {
@@ -20,9 +20,14 @@ function resolveRealTools(ids: string[]): ToolCard[] {
 
 export function GameCard(props: GameCardProps) {
   const [flipped, setFlipped] = useState(false);
+  const customClick = props.onCardClick;
 
-  const toggleFlip = () => {
-    setFlipped((prev) => !prev);
+  const handleClick = () => {
+    if (customClick) {
+      customClick();
+    } else {
+      setFlipped((prev) => !prev);
+    }
   };
 
   const isFake = props.kind === "fake";
@@ -40,10 +45,10 @@ export function GameCard(props: GameCardProps) {
   return (
     <button
       type="button"
-      className={`game-card${flipped ? " is-flipped" : ""}`}
+      className={`game-card${flipped && !customClick ? " is-flipped" : ""}${props.className ? ` ${props.className}` : ""}`}
       style={cardVars}
-      aria-pressed={flipped}
-      onClick={toggleFlip}
+      aria-pressed={customClick ? undefined : flipped}
+      onClick={handleClick}
     >
       <span className="game-card-inner">
         <span

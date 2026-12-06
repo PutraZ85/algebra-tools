@@ -245,13 +245,15 @@ export function PlayScreen({
   const isTutorial = Boolean(coach);
   const reducer = useMemo(() => createReducer(puzzle), [puzzle]);
   const [state, dispatch] = useReducer(reducer, puzzle, initState);
-  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
+  const [pulledCardId, setPulledCardId] = useState<string | null>(null);
   const [showWorking, setShowWorking] = useState<boolean>(() => isTutorial);
-  const [inspectCardId, setInspectCardId] = useState<string | null>(null);
   const [activeStep, setActiveStep] = useState<TrailEntry | null>(null);
   const [trailExpanded, setTrailExpanded] = useState(false);
   const reportedSolveRef = useRef(false);
   const routeStripRef = useRef<HTMLDivElement>(null);
+  const handBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const playZoomBtnRef = useRef<HTMLButtonElement>(null);
+  const returnFocusIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (state.engine.solved && state.solvedStars && !reportedSolveRef.current) {
@@ -318,9 +320,8 @@ export function PlayScreen({
   const collapsedCount = trailExpanded ? 0 : Math.max(0, state.trail.length - 3);
   const visibleTrail = trailExpanded ? state.trail : state.trail.slice(-3);
 
-  const selectedEntry =
-    selectedCardId && !state.engine.solved ? getCardEntry(selectedCardId) : undefined;
-  const inspectEntry = inspectCardId ? getCardEntry(inspectCardId) : undefined;
+  const pulledEntry =
+    pulledCardId && !state.engine.solved ? getCardEntry(pulledCardId) : undefined;
   const activeFake = state.fakeModal ? FAKE_BY_ID.get(state.fakeModal.fakeId) : undefined;
   const fakeTrapNode =
     state.fakeModal?.trapNode ? nodeById.get(state.fakeModal.trapNode) : undefined;
@@ -335,37 +336,58 @@ export function PlayScreen({
     activeStep && activeStep.card !== "CALC" ? getTool(activeStep.card) : undefined;
   const activeStepSay = activeStep ? findMoveSay(puzzle, activeStep) : "";
 
-  const handlePlayCardId = (cardId: string) => {
-    setSelectedCardId(null);
+  const handlePullCard = (cardId: string) => {
+    returnFocusIdRef.current = cardId;
+    setPulledCardId(cardId);
+  };
+
+  const handleReturnToHand = () => {
+    setPulledCardId(null);
+  };
+
+  const handlePlayPulled = () => {
+    if (!pulledCardId) return;
+    const cardId = pulledCardId;
+    returnFocusIdRef.current = null;
+    setPulledCardId(null);
     dispatch({ type: "playCard", cardId });
   };
 
-  const handleHandCardClick = (cardId: string) => {
-    if (selectedCardId === cardId) {
-      handlePlayCardId(cardId);
-    } else {
-      setSelectedCardId(cardId);
+  useEffect(() => {
+    if (pulledCardId && !state.engine.solved) {
+      playZoomBtnRef.current?.focus();
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          setPulledCardId(null);
+        }
+      };
+      window.addEventListener("keydown", onKeyDown);
+      return () => window.removeEventListener("keydown", onKeyDown);
     }
-  };
 
-  const handleFieldClick = () => {
-    if (selectedCardId && !state.engine.solved) {
-      handlePlayCardId(selectedCardId);
+    const focusId = returnFocusIdRef.current;
+    if (focusId) {
+      returnFocusIdRef.current = null;
+      handBtnRefs.current.get(focusId)?.focus();
     }
-  };
+  }, [pulledCardId, state.engine.solved]);
 
   const handleCalculate = () => {
-    setSelectedCardId(null);
+    returnFocusIdRef.current = null;
+    setPulledCardId(null);
     dispatch({ type: "calculate" });
   };
 
   const handleUndo = () => {
-    setSelectedCardId(null);
+    returnFocusIdRef.current = null;
+    setPulledCardId(null);
     dispatch({ type: "undo" });
   };
 
   const handleReset = () => {
-    setSelectedCardId(null);
+    returnFocusIdRef.current = null;
+    setPulledCardId(null);
     setTrailExpanded(false);
     setShowWorking(isTutorial);
     setActiveStep(null);
@@ -469,26 +491,11 @@ export function PlayScreen({
       </section>
 
       <section className="play-table-center">
-        {selectedEntry ? (
-          <button
-            type="button"
-            className="play-field play-field--armed"
-            onClick={handleFieldClick}
-          >
-            {currentNode && (
-              <FitTexLine tex={currentNode.tex} className="play-field-tex" />
-            )}
-            <span className="play-field-prompt">
-              {en.play.tapFieldToPlay(selectedEntry.card.name)}
-            </span>
-          </button>
-        ) : (
-          <div className="play-field">
-            {currentNode && (
-              <FitTexLine tex={currentNode.tex} className="play-field-tex" />
-            )}
-          </div>
-        )}
+        <div className="play-field">
+          {currentNode && (
+            <FitTexLine tex={currentNode.tex} className="play-field-tex" />
+          )}
+        </div>
 
         {!state.engine.solved && currentCoachText && (
           <div className="coach-box" aria-label={en.play.coachLabel}>
@@ -695,7 +702,26 @@ export function PlayScreen({
                 "--fan-y": `${Math.round(offset * offset * 1.8)}px`,
                 "--fan-z": idx + 1,
               } as CSSProperties;
-              const isSelected = selectedCardId === entry.card.id;
+              const isPulled = pulledCardId === entry.card.id;
+
+              if (isPulled) {
+                return (
+                  <div
+                    key={entry.card.id}
+                    className="hand-card-slot"
+                    style={fanStyle}
+                    aria-hidden="true"
+                  />
+                );
+              }
+
+              const setBtnRef = (el: HTMLButtonElement | null) => {
+                if (el) {
+                  handBtnRefs.current.set(entry.card.id, el);
+                } else {
+                  handBtnRefs.current.delete(entry.card.id);
+                }
+              };
 
               if (entry.kind === "tool") {
                 return (
@@ -703,12 +729,9 @@ export function PlayScreen({
                     key={entry.card.id}
                     tool={entry.card}
                     variant="hand"
-                    selected={isSelected}
+                    buttonRef={setBtnRef}
                     style={fanStyle}
-                    onClick={() => handleHandCardClick(entry.card.id)}
-                    onInfo={() => setInspectCardId(entry.card.id)}
-                    infoLabel={en.play.cardInfoLabel(entry.card.name)}
-                    infoShort={en.play.cardInfoShort}
+                    onClick={() => handlePullCard(entry.card.id)}
                   />
                 );
               }
@@ -724,22 +747,14 @@ export function PlayScreen({
               return (
                 <div
                   key={entry.card.id}
-                  className={`hand-card${isSelected ? " hand-card--selected" : ""}`}
+                  className="hand-card"
                   style={fakeStyle}
                 >
                   <button
-                    type="button"
-                    className="hand-card-info"
-                    aria-label={en.play.cardInfoLabel(entry.card.name)}
-                    onClick={() => setInspectCardId(entry.card.id)}
-                  >
-                    <span className="hand-card-info-dot">{en.play.cardInfoShort}</span>
-                  </button>
-                  <button
+                    ref={setBtnRef}
                     type="button"
                     className="hand-card-play"
-                    aria-pressed={isSelected}
-                    onClick={() => handleHandCardClick(entry.card.id)}
+                    onClick={() => handlePullCard(entry.card.id)}
                   >
                     <span className="hand-card-icon-circle">
                       <CardIcon id="MISTAKE" size={20} color={mistakeTheme.ink} />
@@ -915,34 +930,62 @@ export function PlayScreen({
         </Modal>
       )}
 
-      {inspectEntry && (
-        <Modal title={inspectEntry.card.name} onClose={() => setInspectCardId(null)}>
-          <div className="inspect-modal-content">
-            {inspectEntry.kind === "tool" ? (
-              <GameCard kind="tool" card={inspectEntry.card} />
+      {pulledEntry && (
+        <div
+          className="card-zoom-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={pulledEntry.card.name}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) handleReturnToHand();
+          }}
+        >
+          <div className="card-zoom-stage">
+            {pulledEntry.kind === "tool" ? (
+              <GameCard
+                kind="tool"
+                card={pulledEntry.card}
+                className="game-card--zoomed"
+                onCardClick={handleReturnToHand}
+              />
             ) : (
-              <GameCard kind="fake" card={inspectEntry.card} />
+              <GameCard
+                kind="fake"
+                card={pulledEntry.card}
+                className="game-card--zoomed"
+                onCardClick={handleReturnToHand}
+              />
             )}
-            {inspectEntry.kind === "tool" &&
-              inspectEntry.card.id === "T09" &&
-              onOpenBalancing && (
-                <button
-                  type="button"
-                  className="howto-balancing-btn"
-                  onClick={onOpenBalancing}
-                >
-                  {en.balancing.openButton}
-                </button>
-              )}
-            <button
-              type="button"
-              className="modal-close-btn"
-              onClick={() => setInspectCardId(null)}
-            >
-              {en.play.closeButton}
-            </button>
+            <div className="card-zoom-actions">
+              <button
+                ref={playZoomBtnRef}
+                type="button"
+                className="card-zoom-play-btn btn-primary"
+                onClick={handlePlayPulled}
+              >
+                {en.play.playCardButton}
+              </button>
+              <button
+                type="button"
+                className="card-zoom-back-btn"
+                onClick={handleReturnToHand}
+              >
+                {en.play.backToHandButton}
+              </button>
+              {pulledEntry.kind === "tool" &&
+                pulledEntry.card.id === "T09" &&
+                onOpenBalancing && (
+                  <button
+                    type="button"
+                    className="howto-balancing-btn"
+                    onClick={onOpenBalancing}
+                  >
+                    {en.balancing.openButton}
+                  </button>
+                )}
+            </div>
           </div>
-        </Modal>
+        </div>
       )}
     </main>
   );

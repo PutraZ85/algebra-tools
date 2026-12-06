@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, Ref } from "react";
 import type { ToolCard } from "../content/cards";
 import { CardIcon, getGroupTheme } from "./CardIcon";
 import { MathText, RuleLines } from "./MathText";
@@ -7,7 +7,7 @@ interface ToolMiniCardProps {
   tool: ToolCard;
   showLets?: boolean;
   variant?: "default" | "hand";
-  selected?: boolean;
+  buttonRef?: Ref<HTMLButtonElement>;
   className?: string;
   style?: CSSProperties;
   disabled?: boolean;
@@ -21,7 +21,7 @@ export function ToolMiniCard({
   tool,
   showLets = false,
   variant = "default",
-  selected = false,
+  buttonRef,
   className,
   style,
   disabled = false,
@@ -41,24 +41,14 @@ export function ToolMiniCard({
   if (variant === "hand") {
     return (
       <div
-        className={`hand-card${selected ? " hand-card--selected" : ""}${className ? ` ${className}` : ""}`}
+        className={`hand-card${className ? ` ${className}` : ""}`}
         style={cardVars}
       >
-        {onInfo && (
-          <button
-            type="button"
-            className="hand-card-info"
-            aria-label={infoLabel}
-            onClick={onInfo}
-          >
-            <span className="hand-card-info-dot">{infoShort}</span>
-          </button>
-        )}
         <button
+          ref={buttonRef}
           type="button"
           className="hand-card-play"
           disabled={disabled}
-          aria-pressed={selected}
           onClick={onClick}
         >
           <span className="hand-card-icon-circle">
